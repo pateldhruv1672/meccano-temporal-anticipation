@@ -1,0 +1,82 @@
+# Session handoff
+
+> **Keep this file current.** Update it in every PR (what changed, the current state, what comes next) and at the end of every work session, so the next session can continue without re-reading the history. Newest state first; keep it precise (paths, commits, numbers), not a diary.
+
+**Last updated:** 2026-11-21, 12:05 PT · `main` at `c96b8c6` (PR #24) · next issue: **#8**
+
+## 1. Project in brief
+
+DATA 255 (Section 22, Fall 2026) term project, Group 2: Drashti Shah, Viraat Chaudhary, Naga Sai Haritha Gottumukkala, Dhruvkumar Patel. Proposal: `DATA255_Group2_Project_Proposal.pdf` (not in the repo).
+
+**Question:** how does the amount of past video (temporal context) affect the accuracy and computational cost of predicting the next action on MECCANO?
+- **H1:** an ordered frame sequence beats a single frame, especially at longer horizons.
+- **H2:** gains from more history shrink as older frames are added.
+
+**Design (fixed by the proposal):** frozen ResNet-50 features; single-frame reference vs ResNet-50 + LSTM; Experiment A window 0.5/1/2/4 s, B ordered vs shuffled frames, C horizon 0.25/0.5/1/2 s plus cost; 3 seeds; primary metric class-mean Top-5 recall. A lightweight Transformer is an optional stretch (#18).
+
+## 2. Where everything is
+
+| What | Where |
+|---|---|
+| Repository | https://github.com/pateldhruv1672/meccano-temporal-anticipation (private) |
+| Local clone (Mac) | `/Users/dhruv/SJSU/Deep Learning/meccano-temporal-anticipation` |
+| Environment | `.venv` (uv, Python 3.12.6, torch 2.15.0, torchvision 0.29.2, MPS available); `uv sync` recreates it |
+| Settings | `configs/experiments.yaml`: the only place experiment settings live |
+| Data download | `scripts/download_meccano.py` (standard library only; macOS / Windows / Linux) |
+| Annotations | `data/annotations/` (git-ignored) |
+| Cached features | `data/features/<video>.npy` (frames × 2048, float16) + `<video>.json`; 20 videos, 301,054 frames, 1.1 GB (git-ignored) |
+| Notebooks | `01_feature_extraction.ipynb` (done), `02_experiments.ipynb` (sections 1–4 done), `03_audit.ipynb` (not started) |
+| Results | `results/` (audit tables, figures, `feature_extraction/`, later `runs/`, `predictions/`, `summary.csv`); `results_smoke/` is git-ignored |
+| Plan and tasks | `docs/ACTION_PLAN.md`, GitHub issues #1–#18 in milestones M1–M4 |
+| Data provenance | `docs/DATA.md` (sources, sizes, CRC-32, terms) |
+
+**Machine:** MacBook Pro, Apple M5 (10 cores), 16 GB RAM, macOS 26.5.1, about 27 GB free disk. `ffmpeg` and `gh` (logged in as `pateldhruv1672`) are installed.
+
+## 3. Working rules (keep these)
+
+- **One issue → one branch → one PR.** Branch `issue-<n>-<slug>` from an up-to-date `main`; PR body starts with `Closes #<n>` and lists what changed and the checks run; squash-merge into `main`.
+- **Never delete branches** after merging (no `--delete-branch`, no `git branch -d`), on GitHub or locally.
+- **Run the notebook end to end before every PR:** `cd notebooks && ../.venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 02_experiments.ipynb`. Commit it with its outputs; check that no cell has an error output; look at every new figure before committing.
+- **Quick check first:** `SMOKE=1` runs every cell in minutes (results go to `results_smoke/`).
+- **Settings only in the config.** Notebook code reads `configs/experiments.yaml`.
+- **Test set:** scored once per configuration, only in main runs (`stage="main"`), after hyperparameters are frozen. Tuning runs (`stage="tune"`) never compute test predictions.
+- **Coursework conventions:** describe AI help generically ("an AI coding assistant") in files and commits and do not name specific assistant products. Do not commit dataset files (videos, frames, annotations, features).
+- **Keep this file updated** in each PR.
+
+## 4. Done so far
+
+| Issue | PR / commit | Result |
+|---|---|---|
+| #1 Environment, configs, run records | PR #19 → `a0741de` | `configs/experiments.yaml`; `run_id/save_run/load_run/load_predictions/all_runs` (JSON record + `.npz` val/test probabilities and labels); git commit and config SHA-256 recorded; `SMOKE=1` |
+| #2 Data access and terms | direct commit `88596d1` (before the PR rule) | downloader with HTTP-range per-video download, resume and CRC-32 check, tested on macOS (interrupt and resume) and Linux; **not yet tested on Windows**; `docs/DATA.md`; README teammate setup |
+| #3 Feature cache | PR #20 → `2bd89af` | 301,054 frames (6.97 h), every video aligned (decoded = ffprobe ≥ last annotated frame); 30.3 min on MPS at 166 frames/s; notebook 01 made cross-platform, and the new code path gives bit-identical features on video 0009 |
+| #4 Data audit | PR #21 → `f8060e6` | split 11/2/7 confirmed; imbalance 578:1 (`check_booklet` 1,157 vs `put_objects` 2); 5 classes absent from val, 1 (`put_handlebar`) from test; median duration 1.2 s; about 1/3 of segments overlap the previous one; 146 share a start frame; previous onset median 1.75 s earlier (79% within 4 s) |
+| #5 Samples and leakage | PR #22 → `9fbd215` | shared sample set (≥ 69 native frames before onset); 8 exact-duplicate copies dropped; kept train 5,042 / val 976 / test 2,810, no class lost; split-disjointness and index assertions pass; train-only standardisation (170,327 frames) |
+| #6 Metrics | PR #23 → `c5a2364` | `evaluate`, `per_class_recall`, `confusion`, `ranked` (ties to the lower id); 7 hand-made checks pass; rules frozen in the README |
+| #7 Training loop | PR #24 → `c96b8c6` | `AnticipationHead` (single 1,080,381 params, LSTM 3,181,629); `train_run`: AdamW, warm-up + cosine, label smoothing 0.1, batch 128, 30 epochs, best validation epoch kept; exact repeat with the same seed verified; about 0.1 s/epoch (single) and 2.1 s/epoch (LSTM, 16 frames) on CPU |
+
+All branches are kept: `issue-1-environment`, `issue-3-features`, `issue-4-audit`, `issue-5-samples`, `issue-6-metrics`, `issue-7-training`.
+
+## 5. Decisions and deviations to remember
+
+- **Input frames:** the full 1920×1080 frame is resized to 400×224 (aspect kept, no centre crop), so hands and parts at the frame edges stay visible.
+- **Encoder precision:** float16 weights and inputs on MPS, 2.1× faster than float32 autocast. An earlier one-video smoke run with autocast was discarded.
+- **Window sampling:** 4 frames per second, so 0.5/1/2/4 s windows give 2/4/8/16 frames.
+- **One shared sample set** for every condition. Exact duplicate annotations are counted once.
+- **Training runs on CPU** for bit-exact reproducibility; it is fast enough (about 1 minute for the costliest run).
+- **Test scoring is deferred to the main runs.** Issues #8 and #9 listed test metrics; to keep "test used once", they report validation tuning and diagnostics only, and the 3-seed test runs happen in #10–#12.
+- **Validation is only 2 videos (976 samples, 56 classes):** expect noisy model selection and keep the tuning grid small.
+- **Merge style:** squash. Dhruv may prefer merge commits; ask if unsure.
+
+## 6. Next steps (in order)
+
+1. **#8 Single-frame baseline:** tune lr {3e-4, 1e-3, 3e-3} × dropout {0.3, 0.5} at τa = 1 s, seed 0, on validation; save the chosen values to `results/hparams.json`; plot the training curve.
+2. **#9 LSTM baseline:** the same grid at W = 2 s, τa = 1 s; freeze the values for all windows and the shuffled variant; compare parameter counts.
+3. **#10 Experiment A** (48 ordered LSTM runs plus 12 single-frame runs, `stage="main"`), **#11 Experiment B** (48 shuffled runs), **#12 Experiment C** (horizon curves, latency on MPS and CPU, full recompute vs streaming, FLOPs, training time).
+4. **#13** seed statistics (pooled SD, paired bootstrap) → **#14** error analysis (re-download one test video with the script to show frames) → **#15** `03_audit.ipynb` → **#17** README results and figures.
+5. **#16** needs a teammate who did not write the component; **#18** only if time allows.
+
+## 7. Open items
+
+- A Windows teammate should run `py scripts/download_meccano.py --videos 0009` and report on #2.
+- Cross-member reproduction (#16) cannot be done by the original author.
