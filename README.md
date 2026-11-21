@@ -5,7 +5,7 @@ DATA 255 (Section 22, Fall 2026), Group 2: Drashti Shah, Viraat Chaudhary, Naga 
 
 **Research question.** How does the amount of previous video (temporal context) affect the accuracy and computational cost of predicting the next action?
 
-> Work in progress. Plan and task list: [docs/ACTION_PLAN.md](docs/ACTION_PLAN.md) and the [issues](../../issues).
+> Work in progress. Plan and task list: [docs/ACTION_PLAN.md](docs/ACTION_PLAN.md) and the [issues](../../issues). Current state and next steps: [docs/HANDOFF.md](docs/HANDOFF.md) (updated in every PR).
 
 ## Quick start for teammates
 
