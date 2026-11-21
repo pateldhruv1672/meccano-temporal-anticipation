@@ -1,0 +1,42 @@
+10:00:42 start: 20 of 20 videos to extract on mps
+10:01:47 downloaded 0001: 527 MB in 63 s
+10:03:00 downloaded 0002: 867 MB in 73 s
+10:03:29 encoded 0001: 15128 frames in 102 s (148 frames/s)
+10:04:15 downloaded 0003: 874 MB in 73 s
+10:05:14 downloaded 0004: 588 MB in 59 s
+10:06:17 encoded 0002: 25744 frames in 168 s (154 frames/s)
+10:06:58 downloaded 0005: 333 MB in 39 s
+10:08:28 encoded 0003: 21991 frames in 130 s (169 frames/s)
+10:09:01 downloaded 0006: 321 MB in 32 s
+10:10:11 encoded 0004: 17683 frames in 103 s (172 frames/s)
+10:10:54 encoded 0005: 6759 frames in 43 s (156 frames/s)
+10:11:46 encoded 0006: 8322 frames in 52 s (161 frames/s)
+10:11:55 downloaded 0007: 670 MB in 103 s
+10:12:25 downloaded 0008: 330 MB in 30 s
+10:12:51 downloaded 0009: 295 MB in 23 s
+10:13:44 encoded 0007: 19170 frames in 109 s (176 frames/s)
+10:14:43 downloaded 0010: 609 MB in 59 s
+10:15:08 encoded 0008: 17247 frames in 85 s (204 frames/s)
+10:16:00 downloaded 0011: 581 MB in 50 s
+10:16:00 encoded 0009: 9098 frames in 51 s (178 frames/s)
+10:16:48 downloaded 0012: 484 MB in 47 s
+10:17:46 encoded 0010: 16916 frames in 106 s (160 frames/s)
+10:19:07 downloaded 0013: 472 MB in 80 s
+10:19:19 encoded 0011: 16092 frames in 92 s (175 frames/s)
+10:20:18 downloaded 0014: 493 MB in 59 s
+10:20:19 encoded 0012: 10133 frames in 60 s (168 frames/s)
+10:21:07 downloaded 0015: 536 MB in 47 s
+10:21:25 encoded 0013: 10492 frames in 66 s (159 frames/s)
+10:22:26 encoded 0014: 10045 frames in 60 s (167 frames/s)
+10:22:27 downloaded 0016: 771 MB in 61 s
+10:23:42 encoded 0015: 12923 frames in 76 s (170 frames/s)
+10:23:45 downloaded 0017: 660 MB in 77 s
+10:25:05 downloaded 0018: 1107 MB in 78 s
+10:25:21 encoded 0016: 16653 frames in 99 s (168 frames/s)
+10:26:06 downloaded 0019: 574 MB in 44 s
+10:26:51 encoded 0017: 14369 frames in 89 s (162 frames/s)
+10:28:04 downloaded 0020: 829 MB in 72 s
+10:29:24 encoded 0018: 24587 frames in 153 s (161 frames/s)
+10:30:39 encoded 0019: 11777 frames in 74 s (159 frames/s)
+10:32:18 encoded 0020: 15925 frames in 98 s (162 frames/s)
+10:32:18 done
