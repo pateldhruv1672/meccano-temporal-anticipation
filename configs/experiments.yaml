@@ -1,0 +1,40 @@
+# Single source of truth for every experiment in notebooks/02_experiments.ipynb.
+# Change values here, not in the notebook.
+
+data:
+  fps: 12                     # MECCANO RGB frame rate; features exist for every frame
+  sample_fps: 4               # frames fed to the temporal model per second of history (fixed for all windows)
+  windows_s: [0.5, 1.0, 2.0, 4.0]       # Experiment A: observation-window lengths
+  horizons_s: [0.25, 0.5, 1.0, 2.0]     # Experiment C: anticipation time before action onset
+  # Every condition is evaluated on the SAME samples: segments whose largest window
+  # (4 s) at the largest horizon (2 s) lies fully inside the video.
+
+model:
+  proj_dim: 512               # shared projection of the 2048-d ResNet-50 feature
+  lstm_hidden: 512
+  n_classes: 61
+
+train:
+  device: cpu                 # small heads train fastest and bit-reproducibly on CPU
+  epochs: 30                  # identical training budget for every run
+  batch_size: 128
+  weight_decay: 0.01
+  warmup_epochs: 1            # linear warm-up, then cosine decay to zero
+  label_smoothing: 0.1
+  seeds: [0, 1, 2]
+  select_on: val_cm_top5      # checkpoint = epoch with the best validation class-mean Top-5 recall
+
+tuning:                       # chosen on validation only, at the reference horizon, seed 0; then frozen
+  reference_horizon_s: 1.0
+  reference_window_s: 2.0     # LSTM tuning window (single frame uses its one frame)
+  lr: [0.0003, 0.001, 0.003]
+  dropout: [0.3, 0.5]
+
+eval:
+  topk: 5
+  bootstrap_resamples: 2000   # paired bootstrap over test samples for confidence intervals
+  ci: 0.95
+
+profiling:
+  repeats: 30
+  warmup: 5
