@@ -2,7 +2,7 @@
 
 > **Keep this file current.** Update it in every PR (what changed, the current state, what comes next) and at the end of every work session, so the next session can continue without re-reading the history. Newest state first; keep it precise (paths, commits, numbers), not a diary.
 
-**Last updated:** 2026-11-21, 12:40 PT · `main` after the GPU-training PR · next issue: **#10**
+**Last updated:** 2026-11-21, 13:00 PT · `main` after PR for #10 · next issue: **#11**
 
 ## 1. Project in brief
 
@@ -57,8 +57,9 @@ DATA 255 (Section 22, Fall 2026) term project, Group 2: Drashti Shah, Viraat Cha
 | #8 Single-frame baseline | PR for #8 | grid lr {3e-4, 1e-3, 3e-3} × dropout {0.3, 0.5}, τa = 1 s, seed 0, validation only; **frozen lr 3e-4, dropout 0.3** (val class-mean Top-5 0.212 at epoch 17; grid range 0.163–0.212); `results/hparams.json`, `results/tuning_single.csv`, `results/figures/tuning_single.png`; about 3 s per run |
 | #9 LSTM baseline | PR for #9 | same grid at W = 2 s, τa = 1 s, seed 0, validation only; **frozen lr 1e-3, dropout 0.5** (val class-mean Top-5 0.256 at epoch 6; grid range 0.211–0.256; runner-up lr 3e-4 / dropout 0.5 at 0.251 is steadier); about 41 s per run; `results/tuning_lstm.csv`, `results/figures/tuning_lstm.png`. **All hyperparameters are now frozen in `results/hparams.json`.** |
 | #7 follow-up: train on the Apple GPU | PR (branch `issue-7-gpu-training`) | `train.device: mps` (falls back to cuda, then cpu); data order and frame shuffles still drawn on the CPU; best checkpoint copied to CPU; run records store `device`. Benchmark: LSTM 16 frames 0.94 s vs 2.49 s per 40-step epoch (2.5×), 8 frames 0.51 vs 1.27 s, single frame unchanged. Same-seed repeat on MPS is identical (0.1356 twice). |
+| #10 Experiment A | PR for #10 | 60 main runs on MPS (12 single frame + 48 ordered LSTM), 12.5 min. Test class-mean Top-5: single frame 0.186 / 0.166 / 0.171 / 0.148 at τa 0.25 / 0.5 / 1 / 2 s; best LSTM 0.217 (4 s) / 0.188 (1 s) / 0.181 (4 s) / 0.164 (2 s). Non-monotonic: the 2 s window dips at τa ≤ 1 s. H2: beyond about 1 s, gains are within seed SD at 3 of 4 horizons. Files: `results/summary.csv`, `expA_window_steps.csv`, `expA_window_pairs.csv`, `expA_saturation.csv`, `figures/expA_history_length.png`; statistics helpers `compare()`, `seed_rids()`, `test_hits()`. |
 
-All branches are kept: `issue-1-environment`, `issue-3-features`, `issue-4-audit`, `issue-5-samples`, `issue-6-metrics`, `issue-7-training`, `issue-8-single-frame`, `issue-9-lstm`, `issue-7-gpu-training`.
+All branches are kept: `issue-1-environment`, `issue-3-features`, `issue-4-audit`, `issue-5-samples`, `issue-6-metrics`, `issue-7-training`, `issue-8-single-frame`, `issue-9-lstm`, `issue-7-gpu-training`, `issue-10-exp-a`.
 
 ## 5. Decisions and deviations to remember
 
@@ -73,14 +74,15 @@ All branches are kept: `issue-1-environment`, `issue-3-features`, `issue-4-audit
 - **Notebook size:** `02_experiments.ipynb` is now over 200 KB; when reading it with a size-limited file reader, raise the limit or the JSON will be cut off.
 - **LSTM selection caveat:** the chosen LSTM setting wins on a one-epoch validation peak; the runner-up is within noise. The pre-declared rule was kept; seeds will show the spread. Do not re-tune after seeing test results.
 - **No test predictions exist yet** (only `stage="tune"` runs). The first test scoring happens in #10.
+- **Two H2 readings are reported.** The step rule written before the runs (first failing step) is misleading when the curve dips, so the proposal-faithful reading (shortest window that no longer window beats by > pooled SD) is reported next to it. Both are in the notebook; neither replaces the other.
+- **Test predictions now exist** for all 60 Experiment A runs. Do not change hyperparameters or selection rules from here on.
 
 ## 6. Next steps (in order)
 
-1. **#10 Experiment A:** `stage="main"` runs with the frozen hyperparameters: single frame × 4 horizons × 3 seeds (12) and ordered LSTM × 4 windows × 4 horizons × 3 seeds (48). Expect about 40 s per LSTM run at W = 2 s (about 20 s at 0.5 s, about 65 s at 4 s), so about 40 minutes. Plot validation-selected test class-mean Top-5 against window, one line per horizon, with the single-frame reference; compute pooled seed SD and step gains (H2).
-2. **#11 Experiment B:** shuffled LSTM, same grid (48 runs, about 35 min); ordered vs shuffled per window.
-3. **#12 Experiment C:** horizon curves from the same runs; latency (batch 1, MPS and CPU, full recompute vs streaming), FLOPs, parameters, training time.
-4. **#13** seed statistics (pooled SD, paired bootstrap) → **#14** error analysis (re-download one test video with the script to show frames) → **#15** `03_audit.ipynb` → **#17** README results and figures.
-5. **#16** needs a teammate who did not write the component; **#18** only if time allows.
+1. **#11 Experiment B:** shuffled LSTM, 4 windows × 4 horizons × 3 seeds (48 runs, about 12 minutes on MPS; cells drafted); ordered vs shuffled per window with pooled SD and bootstrap.
+2. **#12 Experiment C:** H1 (each window vs single frame per horizon, with `compare`), horizon curves, latency (batch 1, MPS and CPU, full recompute vs streaming), FLOPs, parameters, training time (main runs only, all on MPS).
+3. **#13** seed statistics write-up (per-seed tables, pooled SD, bootstrap; why no t-test on 3 seeds) → **#14** error analysis (check the 2 s dip and the class-mean vs accuracy trade-off; re-download one test video for frames) → **#15** `03_audit.ipynb` → **#17** README results and figures.
+4. **#16** needs a teammate who did not write the component; **#18** only if time allows.
 
 ## 7. Open items
 
