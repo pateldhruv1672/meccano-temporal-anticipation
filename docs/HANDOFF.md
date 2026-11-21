@@ -2,7 +2,7 @@
 
 > **Keep this file current.** Update it in every PR (what changed, the current state, what comes next) and at the end of every work session, so the next session can continue without re-reading the history. Newest state first; keep it precise (paths, commits, numbers), not a diary.
 
-**Last updated:** 2026-11-21, 12:20 PT · `main` after PR for #8 · next issue: **#9**
+**Last updated:** 2026-11-21, 12:30 PT · `main` after PR for #9 · hyperparameters frozen · next issue: **#10**
 
 ## 1. Project in brief
 
@@ -55,8 +55,9 @@ DATA 255 (Section 22, Fall 2026) term project, Group 2: Drashti Shah, Viraat Cha
 | #6 Metrics | PR #23 → `c5a2364` | `evaluate`, `per_class_recall`, `confusion`, `ranked` (ties to the lower id); 7 hand-made checks pass; rules frozen in the README |
 | #7 Training loop | PR #24 → `c96b8c6` | `AnticipationHead` (single 1,080,381 params, LSTM 3,181,629); `train_run`: AdamW, warm-up + cosine, label smoothing 0.1, batch 128, 30 epochs, best validation epoch kept; exact repeat with the same seed verified; about 0.1 s/epoch (single) and 2.1 s/epoch (LSTM, 16 frames) on CPU |
 | #8 Single-frame baseline | PR for #8 | grid lr {3e-4, 1e-3, 3e-3} × dropout {0.3, 0.5}, τa = 1 s, seed 0, validation only; **frozen lr 3e-4, dropout 0.3** (val class-mean Top-5 0.212 at epoch 17; grid range 0.163–0.212); `results/hparams.json`, `results/tuning_single.csv`, `results/figures/tuning_single.png`; about 3 s per run |
+| #9 LSTM baseline | PR for #9 | same grid at W = 2 s, τa = 1 s, seed 0, validation only; **frozen lr 1e-3, dropout 0.5** (val class-mean Top-5 0.256 at epoch 6; grid range 0.211–0.256; runner-up lr 3e-4 / dropout 0.5 at 0.251 is steadier); about 41 s per run; `results/tuning_lstm.csv`, `results/figures/tuning_lstm.png`. **All hyperparameters are now frozen in `results/hparams.json`.** |
 
-All branches are kept: `issue-1-environment`, `issue-3-features`, `issue-4-audit`, `issue-5-samples`, `issue-6-metrics`, `issue-7-training`, `issue-8-single-frame`.
+All branches are kept: `issue-1-environment`, `issue-3-features`, `issue-4-audit`, `issue-5-samples`, `issue-6-metrics`, `issue-7-training`, `issue-8-single-frame`, `issue-9-lstm`.
 
 ## 5. Decisions and deviations to remember
 
@@ -69,13 +70,16 @@ All branches are kept: `issue-1-environment`, `issue-3-features`, `issue-4-audit
 - **Validation is only 2 videos (976 samples, 56 classes):** expect noisy model selection and keep the tuning grid small.
 - **Merge style:** squash. Dhruv may prefer merge commits; ask if unsure.
 - **Notebook size:** `02_experiments.ipynb` is now over 200 KB; when reading it with a size-limited file reader, raise the limit or the JSON will be cut off.
+- **LSTM selection caveat:** the chosen LSTM setting wins on a one-epoch validation peak; the runner-up is within noise. The pre-declared rule was kept; seeds will show the spread. Do not re-tune after seeing test results.
+- **No test predictions exist yet** (only `stage="tune"` runs). The first test scoring happens in #10.
 
 ## 6. Next steps (in order)
 
-1. **#9 LSTM baseline:** the same grid at W = 2 s, τa = 1 s, seed 0 (validation only); freeze the values for all windows and the shuffled variant; compare parameter counts.
-2. **#10 Experiment A** (48 ordered LSTM runs plus 12 single-frame runs, `stage="main"`), **#11 Experiment B** (48 shuffled runs), **#12 Experiment C** (horizon curves, latency on MPS and CPU, full recompute vs streaming, FLOPs, training time).
-3. **#13** seed statistics (pooled SD, paired bootstrap) → **#14** error analysis (re-download one test video with the script to show frames) → **#15** `03_audit.ipynb` → **#17** README results and figures.
-4. **#16** needs a teammate who did not write the component; **#18** only if time allows.
+1. **#10 Experiment A:** `stage="main"` runs with the frozen hyperparameters: single frame × 4 horizons × 3 seeds (12) and ordered LSTM × 4 windows × 4 horizons × 3 seeds (48). Expect about 40 s per LSTM run at W = 2 s (about 20 s at 0.5 s, about 65 s at 4 s), so about 40 minutes. Plot validation-selected test class-mean Top-5 against window, one line per horizon, with the single-frame reference; compute pooled seed SD and step gains (H2).
+2. **#11 Experiment B:** shuffled LSTM, same grid (48 runs, about 35 min); ordered vs shuffled per window.
+3. **#12 Experiment C:** horizon curves from the same runs; latency (batch 1, MPS and CPU, full recompute vs streaming), FLOPs, parameters, training time.
+4. **#13** seed statistics (pooled SD, paired bootstrap) → **#14** error analysis (re-download one test video with the script to show frames) → **#15** `03_audit.ipynb` → **#17** README results and figures.
+5. **#16** needs a teammate who did not write the component; **#18** only if time allows.
 
 ## 7. Open items
 
