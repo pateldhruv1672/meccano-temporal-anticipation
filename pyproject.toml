@@ -1,0 +1,21 @@
+[project]
+name = "meccano-temporal-anticipation"
+version = "0.1.0"
+description = "How much history does action anticipation need? Temporal-context study on MECCANO."
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "torch>=2.5",
+  "torchvision>=0.20",
+  "numpy",
+  "pandas",
+  "scikit-learn",
+  "scipy",
+  "matplotlib",
+  "seaborn",
+  "pyyaml",
+  "remotezip",
+  "tqdm",
+  "jupyter",
+  "nbconvert",
+  "ipykernel",
+]
