@@ -1,0 +1,13 @@
+{
+ "git_commit": "2bd89af",
+ "config_sha256": "ba156333ce1d50e8b2b5c50edec2b2cb584be2674cdbb087752faecd6f6e3424",
+ "python": "3.12.6",
+ "torch": "2.15.0",
+ "torchvision": "0.29.2",
+ "numpy": "2.5.5",
+ "platform": "macOS-26.5.1-arm64-arm-64bit",
+ "processor": "arm",
+ "train_device": "cpu",
+ "mps_available": true,
+ "smoke": false
+}
