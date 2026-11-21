@@ -14,5 +14,21 @@
    "tune-lr0.001-do0.3_single_last_h1.0_ordered_s0",
    "tune-lr0.003-do0.5_single_last_h1.0_ordered_s0"
   ]
+ },
+ "lstm": {
+  "lr": 0.001,
+  "dropout": 0.5,
+  "selected_on": "val_cm_top5_recall",
+  "window_s": 2.0,
+  "horizon_s": 1.0,
+  "seed": 0,
+  "tuning_runs": [
+   "tune-lr0.001-do0.5_lstm_w2.0_h1.0_ordered_s0",
+   "tune-lr0.0003-do0.5_lstm_w2.0_h1.0_ordered_s0",
+   "tune-lr0.0003-do0.3_lstm_w2.0_h1.0_ordered_s0",
+   "tune-lr0.001-do0.3_lstm_w2.0_h1.0_ordered_s0",
+   "tune-lr0.003-do0.3_lstm_w2.0_h1.0_ordered_s0",
+   "tune-lr0.003-do0.5_lstm_w2.0_h1.0_ordered_s0"
+  ]
  }
 }
