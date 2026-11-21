@@ -2,7 +2,7 @@
 
 > **Keep this file current.** Update it in every PR (what changed, the current state, what comes next) and at the end of every work session, so the next session can continue without re-reading the history. Newest state first; keep it precise (paths, commits, numbers), not a diary.
 
-**Last updated:** 2026-11-21, 12:30 PT · `main` after PR for #9 · hyperparameters frozen · next issue: **#10**
+**Last updated:** 2026-11-21, 12:40 PT · `main` after the GPU-training PR · next issue: **#10**
 
 ## 1. Project in brief
 
@@ -56,8 +56,9 @@ DATA 255 (Section 22, Fall 2026) term project, Group 2: Drashti Shah, Viraat Cha
 | #7 Training loop | PR #24 → `c96b8c6` | `AnticipationHead` (single 1,080,381 params, LSTM 3,181,629); `train_run`: AdamW, warm-up + cosine, label smoothing 0.1, batch 128, 30 epochs, best validation epoch kept; exact repeat with the same seed verified; about 0.1 s/epoch (single) and 2.1 s/epoch (LSTM, 16 frames) on CPU |
 | #8 Single-frame baseline | PR for #8 | grid lr {3e-4, 1e-3, 3e-3} × dropout {0.3, 0.5}, τa = 1 s, seed 0, validation only; **frozen lr 3e-4, dropout 0.3** (val class-mean Top-5 0.212 at epoch 17; grid range 0.163–0.212); `results/hparams.json`, `results/tuning_single.csv`, `results/figures/tuning_single.png`; about 3 s per run |
 | #9 LSTM baseline | PR for #9 | same grid at W = 2 s, τa = 1 s, seed 0, validation only; **frozen lr 1e-3, dropout 0.5** (val class-mean Top-5 0.256 at epoch 6; grid range 0.211–0.256; runner-up lr 3e-4 / dropout 0.5 at 0.251 is steadier); about 41 s per run; `results/tuning_lstm.csv`, `results/figures/tuning_lstm.png`. **All hyperparameters are now frozen in `results/hparams.json`.** |
+| #7 follow-up: train on the Apple GPU | PR (branch `issue-7-gpu-training`) | `train.device: mps` (falls back to cuda, then cpu); data order and frame shuffles still drawn on the CPU; best checkpoint copied to CPU; run records store `device`. Benchmark: LSTM 16 frames 0.94 s vs 2.49 s per 40-step epoch (2.5×), 8 frames 0.51 vs 1.27 s, single frame unchanged. Same-seed repeat on MPS is identical (0.1356 twice). |
 
-All branches are kept: `issue-1-environment`, `issue-3-features`, `issue-4-audit`, `issue-5-samples`, `issue-6-metrics`, `issue-7-training`, `issue-8-single-frame`, `issue-9-lstm`.
+All branches are kept: `issue-1-environment`, `issue-3-features`, `issue-4-audit`, `issue-5-samples`, `issue-6-metrics`, `issue-7-training`, `issue-8-single-frame`, `issue-9-lstm`, `issue-7-gpu-training`.
 
 ## 5. Decisions and deviations to remember
 
@@ -65,7 +66,7 @@ All branches are kept: `issue-1-environment`, `issue-3-features`, `issue-4-audit
 - **Encoder precision:** float16 weights and inputs on MPS, 2.1× faster than float32 autocast. An earlier one-video smoke run with autocast was discarded.
 - **Window sampling:** 4 frames per second, so 0.5/1/2/4 s windows give 2/4/8/16 frames.
 - **One shared sample set** for every condition. Exact duplicate annotations are counted once.
-- **Training runs on CPU** for bit-exact reproducibility; it is fast enough (about 1 minute for the costliest run).
+- **Training device:** main runs train on the Apple GPU (MPS), about 2.5× faster than the CPU for the LSTM, and repeat exactly with the same seed. The tuning runs of #8 and #9 were trained on the CPU before this switch (their records say so). Training-time costs in #12 must compare runs from the same device.
 - **Test scoring is deferred to the main runs.** Issues #8 and #9 listed test metrics; to keep "test used once", they report validation tuning and diagnostics only, and the 3-seed test runs happen in #10–#12.
 - **Validation is only 2 videos (976 samples, 56 classes):** expect noisy model selection and keep the tuning grid small.
 - **Merge style:** squash. Dhruv may prefer merge commits; ask if unsure.
