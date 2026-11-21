@@ -15,7 +15,8 @@ model:
   n_classes: 61
 
 train:
-  device: cpu                 # small heads train fastest and bit-reproducibly on CPU
+  device: mps                 # Apple GPU (2.5x faster than CPU for the LSTM); falls back to cuda, then cpu.
+                              # Tuning runs (issues #8, #9) were trained on cpu; each run record stores its device.
   epochs: 30                  # identical training budget for every run
   batch_size: 128
   weight_decay: 0.01
