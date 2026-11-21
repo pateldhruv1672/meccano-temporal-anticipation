@@ -1,0 +1,17 @@
+kind,,split,video_id,action_name,t_start_s,duration_s
+common,4977,train,0018,check_booklet,988.8,1.0
+common,5890,val,0017,check_booklet,181.2,0.75
+common,5965,val,0017,check_booklet,1094.7,1.8333333333333333
+common,5201,val,0007,check_booklet,467.0,1.5833333333333333
+rare (<= 8 training segments),1093,train,0003,loosen_bolt_with_hands,100.8,4.666666666666667
+rare (<= 8 training segments),6189,test,0009,put_rod,572.4,1.0
+rare (<= 8 training segments),5764,val,0017,put_tire,931.5,1.1666666666666667
+rare (<= 8 training segments),4739,train,0018,put_rod,1596.1,0.9166666666666666
+unclear: two actions start on the same frame,785,train,0002,check_booklet,2121.7,1.25
+unclear: two actions start on the same frame,1415,train,0003,take_partial_model,1696.4,2.0
+unclear: two actions start on the same frame,1534,train,0004,take_screw,515.8,0.5833333333333334
+unclear: two actions start on the same frame,7740,test,0019,put_rod,949.8,1.5
+unclear: shorter than 0.25 s,3625,train,0015,plug_screw,1059.1,0.08333333333333333
+unclear: shorter than 0.25 s,7238,test,0012,pull_partial_model,817.0,0.16666666666666666
+unclear: shorter than 0.25 s,2647,train,0013,plug_rod,649.5,0.16666666666666666
+unclear: shorter than 0.25 s,7234,test,0012,pull_partial_model,814.2,0.16666666666666666

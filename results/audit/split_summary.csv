@@ -1,0 +1,4 @@
+split,videos,segments,classes_present,median_duration_s,shorter_than_0_5s,overlap_previous,share_start_frame,exact_duplicates,minutes_of_video
+train,11,5057,61,1.1666666666666667,124,1662,94,10,236.6
+val,2,977,56,1.1666666666666667,21,359,8,0,46.6
+test,7,2823,60,1.3333333333333333,73,1052,44,6,135.0
