@@ -61,6 +61,17 @@ Files go to `data/annotations/` and `data/videos/` (git-ignored). Details, sizes
 
 All experiment settings live in `configs/experiments.yaml`.
 
+## Evaluation rules (frozen before any test result)
+
+Set in issue #6, before any model was scored on the test videos.
+
+- **Primary metric:** class-mean Top-5 recall: for each action class present among the evaluated samples, the share of its samples whose true action is in the model's top 5; then the plain mean over those classes (60 classes on test, 56 on validation).
+- **Secondary:** class-mean Top-1 recall, Top-1 and Top-5 accuracy, per-class recall, Top-1 confusion matrix.
+- **Ranking:** by predicted probability; ties go to the lower class id.
+- **Samples:** one shared set for every condition (`notebooks/02_experiments.ipynb`, section 2); 2,810 test samples.
+- **Selection:** hyperparameters and checkpoints are chosen on the 2 validation videos only. The test videos are scored once per trained configuration, after these rules and the hyperparameters are frozen.
+- **Reliability:** 3 seeds per main comparison; a gain counts when it exceeds the pooled seed standard deviation; 95% paired-bootstrap confidence intervals for differences.
+
 ## Data
 
 MECCANO (Ragusa, Furnari, Farinella, *Computer Vision and Image Understanding*, 2023), official page https://iplab.dmi.unict.it/MECCANO/. We use only the RGB videos and the action temporal annotations (61 actions), with the published video-level split (11 train, 2 validation, 7 test videos). The dataset is not redistributed in this repository; please cite the authors when using it.
