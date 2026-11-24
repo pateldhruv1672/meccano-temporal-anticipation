@@ -2,7 +2,7 @@
 
 > **Keep this file current.** Update it in every PR (what changed, the current state, what comes next) and at the end of every work session, so the next session can continue without re-reading the history. Newest state first; keep it precise (paths, commits, numbers), not a diary.
 
-**Last updated:** 2026-11-23 · Issue #14 implemented and fully reproduced locally after `a4db4b2` · next issue: **#15**
+**Last updated:** 2026-11-23 · Issue #15 implemented and independently audited after `f936905` · next issue: **#16**
 
 ## 1. Project in brief
 
@@ -25,8 +25,8 @@ DATA 255 (Section 22, Fall 2026) term project, Group 2: Drashti Shah, Viraat Cha
 | Data download | `scripts/download_meccano.py` (standard library only; macOS / Windows / Linux) |
 | Annotations | `data/annotations/` (git-ignored) |
 | Cached features | `data/features/<video>.npy` (frames × 2048, float16) + `<video>.json`; 20 videos, 301,054 frames, 1.1 GB (git-ignored) |
-| Notebooks | `01_feature_extraction.ipynb` (done), `02_experiments.ipynb` (sections 1–10, Experiments A–C, reliability and error analysis done), `03_audit.ipynb` (not started) |
-| Results | `results/` (audit tables, 120 run records and prediction files, canonical summary, Experiment A–C tables/figures, provenance, reliability and error-analysis artifacts); `results_smoke/` is git-ignored |
+| Notebooks | `01_feature_extraction.ipynb` (done), `02_experiments.ipynb` (sections 1–10, Experiments A–C, reliability and error analysis done), `03_audit.ipynb` (independent frozen-artifact audit, done) |
+| Results | `results/` (audit tables, 120 run records and prediction files, canonical summary, Experiment A–C tables/figures, provenance, reliability, error-analysis artifacts, `audit_summary.csv`); `results_smoke/` is git-ignored |
 | Plan and tasks | `docs/ACTION_PLAN.md`, GitHub issues #1–#18 in milestones M1–M4 |
 | Data provenance | `docs/DATA.md` (sources, sizes, CRC-32, terms) |
 
@@ -62,6 +62,7 @@ DATA 255 (Section 22, Fall 2026) term project, Group 2: Drashti Shah, Viraat Cha
 | #12 Experiment C | current work after `23bcb5d` | No new training: all 16 ordered-LSTM vs single-frame comparisons are recomputed from the saved float16 predictions. Gain exceeds pooled seed SD in 10/16 conditions; CI is above zero in 5 and below zero in 0. Best-window gains at τa 0.25 / 0.5 / 1 / 2 s are +0.029 / +0.022 / +0.010 / +0.016, so ordered history often helps but the gain does **not** grow with horizon. ResNet-50 at 400×224 is 14.698 GFLOPs/frame under the documented conv/linear convention. The verified full-notebook MPS comparison has full recomputation growing about 8.85→106.96 ms from 1→16 frames while streaming stays about 8.85–9.46 ms. CPU threads are pinned to 4; the nonlinear 16-frame CPU result is retained as the documented Apple/PyTorch NNPACK anomaly. Files: `results/expC_h1.csv`, `expC_cost.csv`, `expC_latency_raw.csv`, `figures/expC_horizon.png`, `figures/expC_accuracy_latency.png`. |
 | #13 Seed statistics and reliability | current work after `6e6ba3a` | Saved float16 NPZ predictions are now the canonical reproducible metric source; historical run JSON metrics remain unchanged. Test class-mean Top-5 differs in 24/108 main runs after float16 storage (15 by >0.0001; maximum 0.003194). Across 56 uncorrected comparisons, gains exceed pooled seed SD in 30; descriptive paired-bootstrap CIs are above/contain/below zero in 17/37/2. By experiment: A 11/24 above SD and 6/17/1 CI directions; B 9/16 and 6/9/1; C 10/16 and 5/11/0. No t-test or significance claim. Files: `results/metric_provenance.csv`, `seed_statistics.csv`, `bootstrap_reliability.csv`; canonical `summary.csv`, A/B figures and single-frame-relative columns were reconciled. |
 | #14 Error analysis | current work after `a4db4b2` | Canonical float16 predictions explain the non-monotonic W=2 s result without retraining. At τa=0.5 s, W=2 s is below W=1/W=4 s by 0.0130/0.0131 class-mean Top-5 and loses in 27/26 of 60 present classes; the five largest losses explain only 32.9%/35.2% of negative differences, so the dip is broad. Strong class imbalance can reverse conclusions from ordinary accuracy: at τa=0.25 s, single-frame sample Top-5 is 0.505 vs 0.402 for ordered W=4 s, while class-mean Top-5 is 0.187 vs 0.217. Frequent recurring confusions include `check_booklet ↔ align_objects`, `take_partial_model → check_booklet` and `plug_screw → align_objects/check_booklet`. Six examples were selected by a fixed seed-0 median-rank rule and visually checked against source frames; raw frames are deleted after creating the compact figure. Files: `results/error_analysis_per_class.csv`, `error_analysis_horizon_summary.csv`, `error_analysis_window_dip.csv`, `error_analysis_confusions.csv`, `error_analysis_examples.csv`, `figures/error_analysis_quantitative.png`, `figures/error_analysis_examples.png`. |
+| #15 Independent audit | current work after `f936905` | `notebooks/03_audit.ipynb` independently reconstructs annotations, samples, the 108-main/12-tuning run grid, 228 saved prediction splits, canonical metrics, A/B/C results, all 56 seed/bootstrap comparisons, cost-artifact identities, and principal error-analysis claims. Overall status: **PASS**. It performs no training, tuning, prediction generation, or timing benchmarks; all 120 run and 120 prediction hashes remain unchanged. Notes: this clone runs Python 3.11.15 rather than the original 3.12.6; historical CPU tuning records retain their pre-MPS config hash; one selected LSTM tuning row has tiny float32-vs-float16 secondary-metric deltas, while its primary selection metric is unchanged. Files: `notebooks/03_audit.ipynb`, `results/audit_summary.csv`. |
 
 All branches are kept: `issue-1-environment`, `issue-3-features`, `issue-4-audit`, `issue-5-samples`, `issue-6-metrics`, `issue-7-training`, `issue-8-single-frame`, `issue-9-lstm`, `issue-7-gpu-training`, `issue-10-exp-a`, `issue-11-exp-b`.
 
@@ -87,12 +88,14 @@ All branches are kept: `issue-1-environment`, `issue-3-features`, `issue-4-audit
 - **CPU scaling anomaly (#12):** focused Apple-CPU diagnostics reproduced ResNet-50 latency of about 27.4/46.8/90.4/173/2,274 ms at frame batches 1/2/4/8/16. Batch 16 switches to `aten::_nnpack_spatial_convolution`; disabling NNPACK reduces it to about 334–350 ms. Keep the original default-backend measurement and label it platform/backend specific. The deployment conclusion relies primarily on the regular MPS scaling.
 - **Error-analysis provenance (#14):** all quantitative artifacts use saved float16 predictions and average metrics over the three runs; they do not average probabilities into an ensemble. Frequency bins use eligible training samples: rare <20, medium 20–99, common ≥100. Confusion counts are accumulated across seeds. Entropy, Top-5 mass and ground-truth rank are descriptive uncertainty proxies, not calibration measures.
 - **Qualitative protocol (#14):** seed 0 and six contrast categories were fixed first; candidates were selected nearest the median ground-truth-rank contrast with a stable sample-index tie-break and a new video where possible. Manual visual fields are explicitly descriptive and non-causal. The six reviewed examples support fine-part ambiguity and occlusion in individual cases; only two show visible viewpoint change, which is insufficient for a systematic camera-motion claim.
+- **Independent audit (#15):** `03_audit.ipynb` is intentionally separate from notebook 02 and has no model, optimizer, training, tuning, prediction-writing, or timing code. It recomputes from annotations and saved float16 predictions, asserts all important invariants, and writes only `results/audit_summary.csv`.
+- **Audit provenance notes (#15):** all 108 main records match the current config hash. The 12 validation-only CPU tuning records preserve their older config hash and predate the top-level `device` field (`env.train_device` still records CPU). In one selected LSTM tuning row, historical float32 class-mean Top-1 and Top-1 accuracy differ from saved-float16 recomputation by −0.000330688 and −0.00102459; the class-mean Top-5 selection metric is identical, so model selection is unaffected. Issue #14 probability proxies match within `1e-7` float32 serialization tolerance.
 
 ## 6. Next steps (in order)
 
-1. **#15** create `03_audit.ipynb` as an independent frozen-artifact audit.
+1. **#16** cross-member reproduction by a teammate who did not write the selected component.
 2. **#17** update the README with final results and figures.
-3. **#16** needs a teammate who did not write the component; **#18** only if time allows.
+3. **#18** only if time allows.
 
 ## 7. Open items
 

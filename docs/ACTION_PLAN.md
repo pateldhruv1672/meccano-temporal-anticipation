@@ -69,7 +69,7 @@ Every task is a GitHub issue. Milestones follow the proposal's four phases. Impl
 
 - `notebooks/01_feature_extraction.ipynb`: executed, with extraction logs and alignment checks
 - `notebooks/02_experiments.ipynb`: audit, samples, models, all experiments, statistics, cost and error analysis, every table and figure as output
-- `notebooks/03_audit.ipynb`: recomputes every reported number from saved predictions and retrains one configuration
+- `notebooks/03_audit.ipynb`: independently recomputes reported results from frozen artifacts; it never trains, tunes, or rewrites predictions
 - `configs/experiments.yaml`: the single source of experiment settings
 - `results/`: run records, predictions, `summary.csv`, figures
 
