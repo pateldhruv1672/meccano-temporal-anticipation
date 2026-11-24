@@ -1,0 +1,423 @@
+model,order,window_s,horizon_s,condition,true_action_id,true_action,predicted_action_id,predicted_action,count_across_3_seeds,mean_count_per_seed,share_of_true_predictions,share_of_true_errors,true_test_frequency,count_rank,error_share_rank,top_by_count,top_by_error_share
+lstm,ordered,0.5,0.25,ordered LSTM W=0.5s,0,check_booklet,47,align_objects,288,96.0,0.1258191349934469,0.2077922077922078,763,1,66,True,False
+lstm,ordered,0.5,0.25,ordered LSTM W=0.5s,47,align_objects,0,check_booklet,217,72.33333333333333,0.23258306538049303,0.2810880829015544,311,2,47,True,False
+lstm,ordered,0.5,0.25,ordered LSTM W=0.5s,0,check_booklet,15,take_screw,210,70.0,0.09174311926605505,0.15151515151515152,763,3,118,True,False
+lstm,ordered,0.5,0.25,ordered LSTM W=0.5s,0,check_booklet,21,take_bolt,142,47.333333333333336,0.062035823503713415,0.10245310245310245,763,4,174,True,False
+lstm,ordered,0.5,0.25,ordered LSTM W=0.5s,5,take_partial_model,0,check_booklet,124,41.333333333333336,0.30392156862745096,0.3220779220779221,136,5,36,True,False
+lstm,ordered,0.5,0.25,ordered LSTM W=0.5s,0,check_booklet,18,take_washer,113,37.666666666666664,0.049366535605067714,0.08152958152958154,763,6,241,True,False
+lstm,ordered,0.5,0.25,ordered LSTM W=0.5s,51,plug_screw,47,align_objects,105,35.0,0.2413793103448276,0.2536231884057971,145,7,53,True,False
+lstm,ordered,0.5,0.25,ordered LSTM W=0.5s,0,check_booklet,5,take_partial_model,104,34.666666666666664,0.045434687636522496,0.07503607503607504,763,8,250,True,False
+lstm,ordered,0.5,0.25,ordered LSTM W=0.5s,51,plug_screw,0,check_booklet,104,34.666666666666664,0.23908045977011494,0.25120772946859904,145,9,54,True,False
+lstm,ordered,0.5,0.25,ordered LSTM W=0.5s,21,take_bolt,0,check_booklet,92,30.666666666666668,0.3129251700680272,0.33454545454545453,98,10,27,True,False
+lstm,ordered,0.5,0.25,ordered LSTM W=0.5s,20,take_red_4_perforated_junction_bar,0,check_booklet,17,5.666666666666667,0.5666666666666667,0.5666666666666667,10,93,1,False,True
+lstm,ordered,1.0,0.25,ordered LSTM W=1s,0,check_booklet,47,align_objects,402,134.0,0.17562254259501967,0.25572519083969464,763,1,36,True,False
+lstm,ordered,1.0,0.25,ordered LSTM W=1s,47,align_objects,0,check_booklet,156,52.0,0.16720257234726688,0.21138211382113822,311,2,63,True,False
+lstm,ordered,1.0,0.25,ordered LSTM W=1s,0,check_booklet,21,take_bolt,151,50.333333333333336,0.06596767147225863,0.0960559796437659,763,3,184,True,False
+lstm,ordered,1.0,0.25,ordered LSTM W=1s,0,check_booklet,15,take_screw,146,48.666666666666664,0.06378331148973351,0.09287531806615776,763,4,189,True,False
+lstm,ordered,1.0,0.25,ordered LSTM W=1s,0,check_booklet,18,take_washer,110,36.666666666666664,0.048055919615552646,0.06997455470737914,763,5,271,True,False
+lstm,ordered,1.0,0.25,ordered LSTM W=1s,51,plug_screw,47,align_objects,110,36.666666666666664,0.25287356321839083,0.26894865525672373,145,6,31,True,False
+lstm,ordered,1.0,0.25,ordered LSTM W=1s,0,check_booklet,42,put_bolt,101,33.666666666666664,0.04412407164700743,0.06424936386768448,763,7,295,True,False
+lstm,ordered,1.0,0.25,ordered LSTM W=1s,5,take_partial_model,0,check_booklet,101,33.666666666666664,0.24754901960784315,0.2657894736842105,136,8,33,True,False
+lstm,ordered,1.0,0.25,ordered LSTM W=1s,51,plug_screw,0,check_booklet,85,28.333333333333332,0.19540229885057472,0.2078239608801956,145,9,65,True,False
+lstm,ordered,1.0,0.25,ordered LSTM W=1s,0,check_booklet,26,put_partial_model,83,27.666666666666668,0.036260375709917,0.052798982188295165,763,10,353,True,False
+lstm,ordered,1.0,0.25,ordered LSTM W=1s,11,take_red_angled_perforated_bar,0,check_booklet,32,10.666666666666666,0.4266666666666667,0.4383561643835616,25,47,5,False,True
+lstm,ordered,2.0,0.25,ordered LSTM W=2s,0,check_booklet,47,align_objects,368,122.66666666666667,0.16076889471384884,0.23173803526448364,763,1,55,True,False
+lstm,ordered,2.0,0.25,ordered LSTM W=2s,0,check_booklet,21,take_bolt,184,61.333333333333336,0.08038444735692442,0.11586901763224182,763,2,164,True,False
+lstm,ordered,2.0,0.25,ordered LSTM W=2s,0,check_booklet,15,take_screw,182,60.666666666666664,0.07951070336391437,0.11460957178841309,763,3,166,True,False
+lstm,ordered,2.0,0.25,ordered LSTM W=2s,47,align_objects,0,check_booklet,161,53.666666666666664,0.17256162915326903,0.22772277227722773,311,4,58,True,False
+lstm,ordered,2.0,0.25,ordered LSTM W=2s,0,check_booklet,18,take_washer,131,43.666666666666664,0.057230231542158144,0.08249370277078086,763,5,250,True,False
+lstm,ordered,2.0,0.25,ordered LSTM W=2s,0,check_booklet,51,plug_screw,106,35.333333333333336,0.04630843162953255,0.06675062972292191,763,6,285,True,False
+lstm,ordered,2.0,0.25,ordered LSTM W=2s,51,plug_screw,47,align_objects,97,32.333333333333336,0.22298850574712645,0.25129533678756477,145,7,36,True,False
+lstm,ordered,2.0,0.25,ordered LSTM W=2s,5,take_partial_model,0,check_booklet,86,28.666666666666668,0.2107843137254902,0.22395833333333334,136,8,59,True,False
+lstm,ordered,2.0,0.25,ordered LSTM W=2s,47,align_objects,51,plug_screw,85,28.333333333333332,0.09110396570203644,0.12022630834512023,311,9,158,True,False
+lstm,ordered,2.0,0.25,ordered LSTM W=2s,51,plug_screw,0,check_booklet,83,27.666666666666668,0.19080459770114944,0.21502590673575128,145,10,70,True,False
+lstm,ordered,4.0,0.25,ordered LSTM W=4s,0,check_booklet,47,align_objects,370,123.33333333333333,0.16164263870685888,0.24983119513841998,763,1,51,True,False
+lstm,ordered,4.0,0.25,ordered LSTM W=4s,47,align_objects,0,check_booklet,182,60.666666666666664,0.19506966773847803,0.2556179775280899,311,2,44,True,False
+lstm,ordered,4.0,0.25,ordered LSTM W=4s,0,check_booklet,15,take_screw,152,50.666666666666664,0.06640454346876365,0.10263335584064821,763,3,168,True,False
+lstm,ordered,4.0,0.25,ordered LSTM W=4s,0,check_booklet,21,take_bolt,145,48.333333333333336,0.06334643949322849,0.09790681971640783,763,4,184,True,False
+lstm,ordered,4.0,0.25,ordered LSTM W=4s,5,take_partial_model,0,check_booklet,108,36.0,0.2647058823529412,0.28421052631578947,136,5,37,True,False
+lstm,ordered,4.0,0.25,ordered LSTM W=4s,51,plug_screw,47,align_objects,99,33.0,0.22758620689655173,0.2551546391752577,145,6,46,True,False
+lstm,ordered,4.0,0.25,ordered LSTM W=4s,51,plug_screw,0,check_booklet,94,31.333333333333332,0.2160919540229885,0.2422680412371134,145,7,53,True,False
+lstm,ordered,4.0,0.25,ordered LSTM W=4s,0,check_booklet,18,take_washer,86,28.666666666666668,0.037570991699432066,0.05806887238352464,763,8,305,True,False
+lstm,ordered,4.0,0.25,ordered LSTM W=4s,21,take_bolt,0,check_booklet,84,28.0,0.2857142857142857,0.3111111111111111,98,9,33,True,False
+lstm,ordered,4.0,0.25,ordered LSTM W=4s,26,put_partial_model,0,check_booklet,79,26.333333333333332,0.23939393939393938,0.2607260726072607,110,10,43,True,False
+lstm,ordered,4.0,0.25,ordered LSTM W=4s,11,take_red_angled_perforated_bar,0,check_booklet,36,12.0,0.48,0.5,25,39,3,False,True
+lstm,shuffled,0.5,0.25,shuffled LSTM W=0.5s,0,check_booklet,47,align_objects,331,110.33333333333333,0.14460463084316294,0.24868519909842224,763,1,64,True,False
+lstm,shuffled,0.5,0.25,shuffled LSTM W=0.5s,47,align_objects,0,check_booklet,229,76.33333333333333,0.2454448017148982,0.3045212765957447,311,2,45,True,False
+lstm,shuffled,0.5,0.25,shuffled LSTM W=0.5s,0,check_booklet,5,take_partial_model,136,45.333333333333336,0.059414591524683265,0.10217881292261458,763,3,162,True,False
+lstm,shuffled,0.5,0.25,shuffled LSTM W=0.5s,5,take_partial_model,0,check_booklet,133,44.333333333333336,0.32598039215686275,0.3575268817204301,136,4,25,True,False
+lstm,shuffled,0.5,0.25,shuffled LSTM W=0.5s,51,plug_screw,47,align_objects,125,41.666666666666664,0.28735632183908044,0.30413625304136255,145,5,46,True,False
+lstm,shuffled,0.5,0.25,shuffled LSTM W=0.5s,51,plug_screw,0,check_booklet,120,40.0,0.27586206896551724,0.291970802919708,145,6,48,True,False
+lstm,shuffled,0.5,0.25,shuffled LSTM W=0.5s,0,check_booklet,21,take_bolt,119,39.666666666666664,0.05198776758409786,0.08940646130728776,763,7,190,True,False
+lstm,shuffled,0.5,0.25,shuffled LSTM W=0.5s,0,check_booklet,18,take_washer,110,36.666666666666664,0.048055919615552646,0.08264462809917356,763,8,224,True,False
+lstm,shuffled,0.5,0.25,shuffled LSTM W=0.5s,0,check_booklet,15,take_screw,103,34.333333333333336,0.04499781564001747,0.07738542449286251,763,9,233,True,False
+lstm,shuffled,0.5,0.25,shuffled LSTM W=0.5s,21,take_bolt,0,check_booklet,94,31.333333333333332,0.3197278911564626,0.3443223443223443,98,10,28,True,False
+lstm,shuffled,0.5,0.25,shuffled LSTM W=0.5s,11,take_red_angled_perforated_bar,0,check_booklet,40,13.333333333333334,0.5333333333333333,0.5405405405405406,25,37,5,False,True
+lstm,shuffled,0.5,0.25,shuffled LSTM W=0.5s,14,take_handlebar,0,check_booklet,24,8.0,0.5714285714285714,0.5714285714285714,14,60,3,False,True
+lstm,shuffled,1.0,0.25,shuffled LSTM W=1s,0,check_booklet,47,align_objects,565,188.33333333333334,0.24683267802533856,0.3923611111111111,763,1,15,True,False
+lstm,shuffled,1.0,0.25,shuffled LSTM W=1s,47,align_objects,0,check_booklet,252,84.0,0.27009646302250806,0.37894736842105264,311,2,18,True,False
+lstm,shuffled,1.0,0.25,shuffled LSTM W=1s,51,plug_screw,47,align_objects,153,51.0,0.35172413793103446,0.3704600484261501,145,3,23,True,False
+lstm,shuffled,1.0,0.25,shuffled LSTM W=1s,5,take_partial_model,0,check_booklet,132,44.0,0.3235294117647059,0.34464751958224543,136,4,33,True,False
+lstm,shuffled,1.0,0.25,shuffled LSTM W=1s,0,check_booklet,15,take_screw,121,40.333333333333336,0.05286151157710791,0.08402777777777778,763,5,187,True,False
+lstm,shuffled,1.0,0.25,shuffled LSTM W=1s,51,plug_screw,0,check_booklet,112,37.333333333333336,0.2574712643678161,0.2711864406779661,145,6,64,True,False
+lstm,shuffled,1.0,0.25,shuffled LSTM W=1s,26,put_partial_model,0,check_booklet,109,36.333333333333336,0.3303030303030303,0.3471337579617834,110,7,32,True,False
+lstm,shuffled,1.0,0.25,shuffled LSTM W=1s,0,check_booklet,21,take_bolt,103,34.333333333333336,0.04499781564001747,0.07152777777777777,763,8,223,True,False
+lstm,shuffled,1.0,0.25,shuffled LSTM W=1s,58,screw_screw_with_screwdriver,47,align_objects,96,32.0,0.3076923076923077,0.35036496350364965,104,9,30,True,False
+lstm,shuffled,1.0,0.25,shuffled LSTM W=1s,15,take_screw,0,check_booklet,94,31.333333333333332,0.3821138211382114,0.41228070175438597,82,10,12,True,False
+lstm,shuffled,1.0,0.25,shuffled LSTM W=1s,11,take_red_angled_perforated_bar,0,check_booklet,48,16.0,0.64,0.64,25,34,3,False,True
+lstm,shuffled,2.0,0.25,shuffled LSTM W=2s,0,check_booklet,47,align_objects,406,135.33333333333334,0.17737003058103976,0.27450980392156865,763,1,58,True,False
+lstm,shuffled,2.0,0.25,shuffled LSTM W=2s,47,align_objects,0,check_booklet,258,86.0,0.2765273311897106,0.35684647302904565,311,2,25,True,False
+lstm,shuffled,2.0,0.25,shuffled LSTM W=2s,0,check_booklet,51,plug_screw,138,46.0,0.06028833551769332,0.09330628803245436,763,3,195,True,False
+lstm,shuffled,2.0,0.25,shuffled LSTM W=2s,0,check_booklet,18,take_washer,137,45.666666666666664,0.059851463521188294,0.09263015551048005,763,4,198,True,False
+lstm,shuffled,2.0,0.25,shuffled LSTM W=2s,0,check_booklet,21,take_bolt,128,42.666666666666664,0.055919615552643076,0.08654496281271129,763,5,201,True,False
+lstm,shuffled,2.0,0.25,shuffled LSTM W=2s,5,take_partial_model,0,check_booklet,125,41.666666666666664,0.30637254901960786,0.32051282051282054,136,6,37,True,False
+lstm,shuffled,2.0,0.25,shuffled LSTM W=2s,0,check_booklet,15,take_screw,120,40.0,0.05242463958060288,0.08113590263691683,763,7,233,True,False
+lstm,shuffled,2.0,0.25,shuffled LSTM W=2s,51,plug_screw,0,check_booklet,109,36.333333333333336,0.25057471264367814,0.2809278350515464,145,8,51,True,False
+lstm,shuffled,2.0,0.25,shuffled LSTM W=2s,51,plug_screw,47,align_objects,107,35.666666666666664,0.24597701149425288,0.2757731958762887,145,9,54,True,False
+lstm,shuffled,2.0,0.25,shuffled LSTM W=2s,26,put_partial_model,0,check_booklet,102,34.0,0.3090909090909091,0.34576271186440677,110,10,27,True,False
+lstm,shuffled,2.0,0.25,shuffled LSTM W=2s,32,put_red_angled_perforated_bar,0,check_booklet,21,7.0,0.5833333333333334,0.5833333333333334,12,68,4,False,True
+lstm,shuffled,4.0,0.25,shuffled LSTM W=4s,0,check_booklet,47,align_objects,484,161.33333333333334,0.21144604630843164,0.2995049504950495,763,1,41,True,False
+lstm,shuffled,4.0,0.25,shuffled LSTM W=4s,0,check_booklet,51,plug_screw,275,91.66666666666667,0.12013979903888161,0.17017326732673269,763,2,111,True,False
+lstm,shuffled,4.0,0.25,shuffled LSTM W=4s,47,align_objects,0,check_booklet,168,56.0,0.18006430868167203,0.2545454545454545,311,3,56,True,False
+lstm,shuffled,4.0,0.25,shuffled LSTM W=4s,0,check_booklet,21,take_bolt,132,44.0,0.057667103538663174,0.08168316831683169,763,4,231,True,False
+lstm,shuffled,4.0,0.25,shuffled LSTM W=4s,0,check_booklet,18,take_washer,127,42.333333333333336,0.05548274355613805,0.07858910891089109,763,5,233,True,False
+lstm,shuffled,4.0,0.25,shuffled LSTM W=4s,51,plug_screw,47,align_objects,127,42.333333333333336,0.29195402298850576,0.34417344173441733,145,6,29,True,False
+lstm,shuffled,4.0,0.25,shuffled LSTM W=4s,5,take_partial_model,0,check_booklet,119,39.666666666666664,0.2916666666666667,0.30670103092783507,136,7,39,True,False
+lstm,shuffled,4.0,0.25,shuffled LSTM W=4s,47,align_objects,51,plug_screw,118,39.333333333333336,0.1264737406216506,0.1787878787878788,311,8,106,True,False
+lstm,shuffled,4.0,0.25,shuffled LSTM W=4s,0,check_booklet,57,screw_screw_with_hands,99,33.0,0.04325032765399738,0.06126237623762376,763,9,277,True,False
+lstm,shuffled,4.0,0.25,shuffled LSTM W=4s,0,check_booklet,5,take_partial_model,83,27.666666666666668,0.036260375709917,0.05136138613861386,763,10,308,True,False
+lstm,shuffled,4.0,0.25,shuffled LSTM W=4s,11,take_red_angled_perforated_bar,0,check_booklet,40,13.333333333333334,0.5333333333333333,0.5333333333333333,25,39,4,False,True
+lstm,shuffled,4.0,0.25,shuffled LSTM W=4s,32,put_red_angled_perforated_bar,0,check_booklet,26,8.666666666666666,0.7222222222222222,0.7222222222222222,12,64,1,False,True
+lstm,shuffled,4.0,0.25,shuffled LSTM W=4s,17,take_rim,0,check_booklet,15,5.0,0.5,0.5,10,106,5,False,True
+single,ordered,0.0,0.25,single frame,0,check_booklet,47,align_objects,474,158.0,0.20707732634338138,0.3831851253031528,763,1,34,True,False
+single,ordered,0.0,0.25,single frame,47,align_objects,0,check_booklet,236,78.66666666666667,0.2529474812433012,0.35014836795252224,311,2,40,True,False
+single,ordered,0.0,0.25,single frame,5,take_partial_model,0,check_booklet,138,46.0,0.3382352941176471,0.3520408163265306,136,3,39,True,False
+single,ordered,0.0,0.25,single frame,51,plug_screw,47,align_objects,133,44.333333333333336,0.3057471264367816,0.32598039215686275,145,4,51,True,False
+single,ordered,0.0,0.25,single frame,21,take_bolt,0,check_booklet,124,41.333333333333336,0.4217687074829932,0.4509090909090909,98,5,19,True,False
+single,ordered,0.0,0.25,single frame,0,check_booklet,21,take_bolt,122,40.666666666666664,0.05329838357361293,0.09862570735650768,763,6,181,True,False
+single,ordered,0.0,0.25,single frame,0,check_booklet,15,take_screw,120,40.0,0.05242463958060288,0.09700889248181083,763,7,184,True,False
+single,ordered,0.0,0.25,single frame,51,plug_screw,0,check_booklet,108,36.0,0.2482758620689655,0.2647058823529412,145,8,68,True,False
+single,ordered,0.0,0.25,single frame,0,check_booklet,18,take_washer,97,32.333333333333336,0.04237658366098733,0.07841552142279709,763,9,216,True,False
+single,ordered,0.0,0.25,single frame,5,take_partial_model,47,align_objects,96,32.0,0.23529411764705882,0.24489795918367346,136,10,84,True,False
+single,ordered,0.0,0.25,single frame,11,take_red_angled_perforated_bar,0,check_booklet,40,13.333333333333334,0.5333333333333333,0.5333333333333333,25,39,5,False,True
+single,ordered,0.0,0.25,single frame,34,put_rod,0,check_booklet,21,7.0,0.5384615384615384,0.5384615384615384,13,71,4,False,True
+lstm,ordered,0.5,0.5,ordered LSTM W=0.5s,0,check_booklet,47,align_objects,353,117.66666666666667,0.1542158147662735,0.24754558204768584,763,1,66,True,False
+lstm,ordered,0.5,0.5,ordered LSTM W=0.5s,47,align_objects,0,check_booklet,307,102.33333333333333,0.3290460878885316,0.4077025232403719,311,2,23,True,False
+lstm,ordered,0.5,0.5,ordered LSTM W=0.5s,0,check_booklet,21,take_bolt,164,54.666666666666664,0.07164700742682394,0.1150070126227209,763,3,147,True,False
+lstm,ordered,0.5,0.5,ordered LSTM W=0.5s,5,take_partial_model,0,check_booklet,163,54.333333333333336,0.39950980392156865,0.43007915567282323,136,4,19,True,False
+lstm,ordered,0.5,0.5,ordered LSTM W=0.5s,26,put_partial_model,0,check_booklet,128,42.666666666666664,0.3878787878787879,0.40764331210191085,110,5,24,True,False
+lstm,ordered,0.5,0.5,ordered LSTM W=0.5s,51,plug_screw,0,check_booklet,126,42.0,0.2896551724137931,0.3050847457627119,145,6,46,True,False
+lstm,ordered,0.5,0.5,ordered LSTM W=0.5s,0,check_booklet,5,take_partial_model,125,41.666666666666664,0.054608999563128,0.0876577840112202,763,7,176,True,False
+lstm,ordered,0.5,0.5,ordered LSTM W=0.5s,0,check_booklet,15,take_screw,125,41.666666666666664,0.054608999563128,0.0876577840112202,763,8,177,True,False
+lstm,ordered,0.5,0.5,ordered LSTM W=0.5s,51,plug_screw,47,align_objects,104,34.666666666666664,0.23908045977011494,0.25181598062953997,145,9,60,True,False
+lstm,ordered,0.5,0.5,ordered LSTM W=0.5s,15,take_screw,0,check_booklet,101,33.666666666666664,0.4105691056910569,0.4611872146118721,82,10,12,True,False
+lstm,ordered,0.5,0.5,ordered LSTM W=0.5s,32,put_red_angled_perforated_bar,0,check_booklet,23,7.666666666666667,0.6388888888888888,0.6388888888888888,12,63,3,False,True
+lstm,ordered,1.0,0.5,ordered LSTM W=1s,0,check_booklet,47,align_objects,377,125.66666666666667,0.16470074268239407,0.24151185137732223,763,1,56,True,False
+lstm,ordered,1.0,0.5,ordered LSTM W=1s,47,align_objects,0,check_booklet,242,80.66666666666667,0.25937834941050375,0.31842105263157894,311,2,41,True,False
+lstm,ordered,1.0,0.5,ordered LSTM W=1s,0,check_booklet,15,take_screw,192,64.0,0.08387942332896461,0.12299807815502883,763,3,148,True,False
+lstm,ordered,1.0,0.5,ordered LSTM W=1s,0,check_booklet,21,take_bolt,171,57.0,0.07470511140235911,0.10954516335682254,763,4,169,True,False
+lstm,ordered,1.0,0.5,ordered LSTM W=1s,0,check_booklet,18,take_washer,153,51.0,0.06684141546526867,0.0980140935297886,763,5,184,True,False
+lstm,ordered,1.0,0.5,ordered LSTM W=1s,5,take_partial_model,0,check_booklet,139,46.333333333333336,0.34068627450980393,0.36103896103896105,136,6,29,True,False
+lstm,ordered,1.0,0.5,ordered LSTM W=1s,51,plug_screw,0,check_booklet,105,35.0,0.2413793103448276,0.26054590570719605,145,7,51,True,False
+lstm,ordered,1.0,0.5,ordered LSTM W=1s,26,put_partial_model,0,check_booklet,100,33.333333333333336,0.30303030303030304,0.32051282051282054,110,8,40,True,False
+lstm,ordered,1.0,0.5,ordered LSTM W=1s,47,align_objects,15,take_screw,99,33.0,0.10610932475884244,0.13026315789473683,311,9,140,True,False
+lstm,ordered,1.0,0.5,ordered LSTM W=1s,51,plug_screw,47,align_objects,91,30.333333333333332,0.20919540229885059,0.22580645161290322,145,10,59,True,False
+lstm,ordered,1.0,0.5,ordered LSTM W=1s,11,take_red_angled_perforated_bar,0,check_booklet,36,12.0,0.48,0.5,25,40,5,False,True
+lstm,ordered,1.0,0.5,ordered LSTM W=1s,32,put_red_angled_perforated_bar,0,check_booklet,24,8.0,0.6666666666666666,0.6666666666666666,12,65,1,False,True
+lstm,ordered,1.0,0.5,ordered LSTM W=1s,24,put_booklet,18,take_washer,9,3.0,0.25,0.5294117647058824,12,170,3,False,True
+lstm,ordered,2.0,0.5,ordered LSTM W=2s,0,check_booklet,47,align_objects,609,203.0,0.26605504587155965,0.3620689655172414,763,1,20,True,False
+lstm,ordered,2.0,0.5,ordered LSTM W=2s,47,align_objects,0,check_booklet,189,63.0,0.20257234726688103,0.28463855421686746,311,2,54,True,False
+lstm,ordered,2.0,0.5,ordered LSTM W=2s,51,plug_screw,47,align_objects,129,43.0,0.296551724137931,0.3200992555831266,145,3,39,True,False
+lstm,ordered,2.0,0.5,ordered LSTM W=2s,0,check_booklet,18,take_washer,123,41.0,0.053735255570117955,0.07312722948870393,763,4,222,True,False
+lstm,ordered,2.0,0.5,ordered LSTM W=2s,0,check_booklet,21,take_bolt,123,41.0,0.053735255570117955,0.07312722948870393,763,5,223,True,False
+lstm,ordered,2.0,0.5,ordered LSTM W=2s,0,check_booklet,15,take_screw,116,38.666666666666664,0.05067715159458279,0.06896551724137931,763,6,234,True,False
+lstm,ordered,2.0,0.5,ordered LSTM W=2s,5,take_partial_model,0,check_booklet,110,36.666666666666664,0.2696078431372549,0.2813299232736573,136,7,56,True,False
+lstm,ordered,2.0,0.5,ordered LSTM W=2s,58,screw_screw_with_screwdriver,47,align_objects,94,31.333333333333332,0.30128205128205127,0.32752613240418116,104,8,37,True,False
+lstm,ordered,2.0,0.5,ordered LSTM W=2s,0,check_booklet,51,plug_screw,92,30.666666666666668,0.04019222367846221,0.054696789536266346,763,9,279,True,False
+lstm,ordered,2.0,0.5,ordered LSTM W=2s,5,take_partial_model,47,align_objects,92,30.666666666666668,0.22549019607843138,0.23529411764705882,136,10,78,True,False
+lstm,ordered,2.0,0.5,ordered LSTM W=2s,32,put_red_angled_perforated_bar,0,check_booklet,23,7.666666666666667,0.6388888888888888,0.6388888888888888,12,55,3,False,True
+lstm,ordered,4.0,0.5,ordered LSTM W=4s,0,check_booklet,47,align_objects,488,162.66666666666666,0.21319353429445173,0.2982885085574572,763,1,37,True,False
+lstm,ordered,4.0,0.5,ordered LSTM W=4s,47,align_objects,0,check_booklet,198,66.0,0.21221864951768488,0.2727272727272727,311,2,45,True,False
+lstm,ordered,4.0,0.5,ordered LSTM W=4s,0,check_booklet,21,take_bolt,147,49.0,0.06422018348623854,0.08985330073349633,763,3,187,True,False
+lstm,ordered,4.0,0.5,ordered LSTM W=4s,0,check_booklet,15,take_screw,141,47.0,0.061598951507208385,0.08618581907090464,763,4,190,True,False
+lstm,ordered,4.0,0.5,ordered LSTM W=4s,5,take_partial_model,0,check_booklet,127,42.333333333333336,0.3112745098039216,0.327319587628866,136,5,30,True,False
+lstm,ordered,4.0,0.5,ordered LSTM W=4s,0,check_booklet,18,take_washer,111,37.0,0.04849279161205767,0.0678484107579462,763,6,250,True,False
+lstm,ordered,4.0,0.5,ordered LSTM W=4s,51,plug_screw,47,align_objects,111,37.0,0.25517241379310346,0.2817258883248731,145,7,42,True,False
+lstm,ordered,4.0,0.5,ordered LSTM W=4s,51,plug_screw,0,check_booklet,98,32.666666666666664,0.22528735632183908,0.24873096446700507,145,8,60,True,False
+lstm,ordered,4.0,0.5,ordered LSTM W=4s,26,put_partial_model,0,check_booklet,85,28.333333333333332,0.25757575757575757,0.2724358974358974,110,9,46,True,False
+lstm,ordered,4.0,0.5,ordered LSTM W=4s,0,check_booklet,51,plug_screw,84,28.0,0.03669724770642202,0.05134474327628362,763,10,307,True,False
+lstm,ordered,4.0,0.5,ordered LSTM W=4s,32,put_red_angled_perforated_bar,0,check_booklet,24,8.0,0.6666666666666666,0.6666666666666666,12,62,1,False,True
+lstm,ordered,4.0,0.5,ordered LSTM W=4s,17,take_rim,0,check_booklet,16,5.333333333333333,0.5333333333333333,0.5517241379310345,10,88,5,False,True
+lstm,shuffled,0.5,0.5,shuffled LSTM W=0.5s,0,check_booklet,47,align_objects,363,121.0,0.15858453473132372,0.26380813953488375,763,1,62,True,False
+lstm,shuffled,0.5,0.5,shuffled LSTM W=0.5s,47,align_objects,0,check_booklet,330,110.0,0.3536977491961415,0.4319371727748691,311,2,18,True,False
+lstm,shuffled,0.5,0.5,shuffled LSTM W=0.5s,5,take_partial_model,0,check_booklet,181,60.333333333333336,0.44362745098039214,0.46649484536082475,136,3,12,True,False
+lstm,shuffled,0.5,0.5,shuffled LSTM W=0.5s,51,plug_screw,0,check_booklet,149,49.666666666666664,0.3425287356321839,0.35903614457831323,145,4,34,True,False
+lstm,shuffled,0.5,0.5,shuffled LSTM W=0.5s,26,put_partial_model,0,check_booklet,131,43.666666666666664,0.396969696969697,0.42394822006472493,110,5,19,True,False
+lstm,shuffled,0.5,0.5,shuffled LSTM W=0.5s,0,check_booklet,21,take_bolt,129,43.0,0.0563564875491481,0.09375,763,6,167,True,False
+lstm,shuffled,0.5,0.5,shuffled LSTM W=0.5s,21,take_bolt,0,check_booklet,118,39.333333333333336,0.4013605442176871,0.43866171003717475,98,7,16,True,False
+lstm,shuffled,0.5,0.5,shuffled LSTM W=0.5s,0,check_booklet,57,screw_screw_with_hands,112,37.333333333333336,0.04892966360856269,0.08139534883720931,763,8,204,True,False
+lstm,shuffled,0.5,0.5,shuffled LSTM W=0.5s,15,take_screw,0,check_booklet,103,34.333333333333336,0.4186991869918699,0.44782608695652176,82,9,13,True,False
+lstm,shuffled,0.5,0.5,shuffled LSTM W=0.5s,0,check_booklet,18,take_washer,100,33.333333333333336,0.043687199650502405,0.07267441860465117,763,10,218,True,False
+lstm,shuffled,0.5,0.5,shuffled LSTM W=0.5s,11,take_red_angled_perforated_bar,0,check_booklet,47,15.666666666666666,0.6266666666666667,0.6266666666666667,25,25,2,False,True
+lstm,shuffled,0.5,0.5,shuffled LSTM W=0.5s,32,put_red_angled_perforated_bar,0,check_booklet,19,6.333333333333333,0.5277777777777778,0.5277777777777778,12,70,5,False,True
+lstm,shuffled,1.0,0.5,shuffled LSTM W=1s,0,check_booklet,47,align_objects,346,115.33333333333333,0.1511577107907383,0.26554105909439757,763,1,61,True,False
+lstm,shuffled,1.0,0.5,shuffled LSTM W=1s,47,align_objects,0,check_booklet,338,112.66666666666667,0.36227224008574493,0.45861601085481685,311,2,23,True,False
+lstm,shuffled,1.0,0.5,shuffled LSTM W=1s,0,check_booklet,21,take_bolt,170,56.666666666666664,0.07426823940585409,0.13046815042210283,763,3,129,True,False
+lstm,shuffled,1.0,0.5,shuffled LSTM W=1s,5,take_partial_model,0,check_booklet,162,54.0,0.39705882352941174,0.40399002493765584,136,4,37,True,False
+lstm,shuffled,1.0,0.5,shuffled LSTM W=1s,51,plug_screw,0,check_booklet,137,45.666666666666664,0.31494252873563217,0.3442211055276382,145,5,42,True,False
+lstm,shuffled,1.0,0.5,shuffled LSTM W=1s,26,put_partial_model,0,check_booklet,126,42.0,0.38181818181818183,0.4090909090909091,110,6,36,True,False
+lstm,shuffled,1.0,0.5,shuffled LSTM W=1s,15,take_screw,0,check_booklet,116,38.666666666666664,0.4715447154471545,0.5132743362831859,82,7,12,True,False
+lstm,shuffled,1.0,0.5,shuffled LSTM W=1s,0,check_booklet,15,take_screw,109,36.333333333333336,0.047619047619047616,0.08365310821181889,763,8,187,True,False
+lstm,shuffled,1.0,0.5,shuffled LSTM W=1s,21,take_bolt,0,check_booklet,98,32.666666666666664,0.3333333333333333,0.36981132075471695,98,9,40,True,False
+lstm,shuffled,1.0,0.5,shuffled LSTM W=1s,18,take_washer,0,check_booklet,95,31.666666666666668,0.35580524344569286,0.45023696682464454,89,10,25,True,False
+lstm,shuffled,1.0,0.5,shuffled LSTM W=1s,11,take_red_angled_perforated_bar,0,check_booklet,54,18.0,0.72,0.7297297297297297,25,23,2,False,True
+lstm,shuffled,1.0,0.5,shuffled LSTM W=1s,3,take_booklet,0,check_booklet,31,10.333333333333334,0.6458333333333334,0.6458333333333334,16,51,5,False,True
+lstm,shuffled,1.0,0.5,shuffled LSTM W=1s,32,put_red_angled_perforated_bar,0,check_booklet,26,8.666666666666666,0.7222222222222222,0.7222222222222222,12,59,3,False,True
+lstm,shuffled,2.0,0.5,shuffled LSTM W=2s,0,check_booklet,47,align_objects,376,125.33333333333333,0.16426387068588905,0.31255195344970904,763,1,57,True,False
+lstm,shuffled,2.0,0.5,shuffled LSTM W=2s,47,align_objects,0,check_booklet,374,124.66666666666667,0.4008574490889603,0.5230769230769231,311,2,18,True,False
+lstm,shuffled,2.0,0.5,shuffled LSTM W=2s,5,take_partial_model,0,check_booklet,185,61.666666666666664,0.4534313725490196,0.47435897435897434,136,3,29,True,False
+lstm,shuffled,2.0,0.5,shuffled LSTM W=2s,51,plug_screw,0,check_booklet,159,53.0,0.36551724137931035,0.4140625,145,4,45,True,False
+lstm,shuffled,2.0,0.5,shuffled LSTM W=2s,0,check_booklet,51,plug_screw,149,49.666666666666664,0.06509392747924858,0.12385702410640066,763,5,134,True,False
+lstm,shuffled,2.0,0.5,shuffled LSTM W=2s,26,put_partial_model,0,check_booklet,142,47.333333333333336,0.4303030303030303,0.4565916398713826,110,6,35,True,False
+lstm,shuffled,2.0,0.5,shuffled LSTM W=2s,15,take_screw,0,check_booklet,124,41.333333333333336,0.5040650406504065,0.5276595744680851,82,7,16,True,False
+lstm,shuffled,2.0,0.5,shuffled LSTM W=2s,21,take_bolt,0,check_booklet,121,40.333333333333336,0.41156462585034015,0.44981412639405205,98,8,36,True,False
+lstm,shuffled,2.0,0.5,shuffled LSTM W=2s,58,screw_screw_with_screwdriver,0,check_booklet,120,40.0,0.38461538461538464,0.41379310344827586,104,9,46,True,False
+lstm,shuffled,2.0,0.5,shuffled LSTM W=2s,18,take_washer,0,check_booklet,105,35.0,0.39325842696629215,0.47297297297297297,89,10,30,True,False
+lstm,shuffled,2.0,0.5,shuffled LSTM W=2s,32,put_red_angled_perforated_bar,0,check_booklet,25,8.333333333333334,0.6944444444444444,0.6944444444444444,12,58,2,False,True
+lstm,shuffled,2.0,0.5,shuffled LSTM W=2s,24,put_booklet,0,check_booklet,18,6.0,0.5,0.6666666666666666,12,78,3,False,True
+lstm,shuffled,4.0,0.5,shuffled LSTM W=4s,0,check_booklet,47,align_objects,381,127.0,0.16644823066841416,0.26830985915492955,763,1,61,True,False
+lstm,shuffled,4.0,0.5,shuffled LSTM W=4s,47,align_objects,0,check_booklet,264,88.0,0.2829581993569132,0.38427947598253276,311,2,24,True,False
+lstm,shuffled,4.0,0.5,shuffled LSTM W=4s,0,check_booklet,51,plug_screw,235,78.33333333333333,0.10266491917868065,0.16549295774647887,763,3,132,True,False
+lstm,shuffled,4.0,0.5,shuffled LSTM W=4s,0,check_booklet,18,take_washer,162,54.0,0.07077326343381389,0.11408450704225352,763,4,165,True,False
+lstm,shuffled,4.0,0.5,shuffled LSTM W=4s,5,take_partial_model,0,check_booklet,144,48.0,0.35294117647058826,0.3609022556390977,136,5,29,True,False
+lstm,shuffled,4.0,0.5,shuffled LSTM W=4s,0,check_booklet,21,take_bolt,134,44.666666666666664,0.05854084753167322,0.09436619718309859,763,6,198,True,False
+lstm,shuffled,4.0,0.5,shuffled LSTM W=4s,51,plug_screw,0,check_booklet,127,42.333333333333336,0.29195402298850576,0.35376044568245124,145,7,33,True,False
+lstm,shuffled,4.0,0.5,shuffled LSTM W=4s,47,align_objects,51,plug_screw,116,38.666666666666664,0.12433011789924973,0.16885007278020378,311,8,116,True,False
+lstm,shuffled,4.0,0.5,shuffled LSTM W=4s,15,take_screw,0,check_booklet,110,36.666666666666664,0.44715447154471544,0.4602510460251046,82,9,14,True,False
+lstm,shuffled,4.0,0.5,shuffled LSTM W=4s,51,plug_screw,47,align_objects,101,33.666666666666664,0.23218390804597702,0.28133704735376047,145,10,59,True,False
+lstm,shuffled,4.0,0.5,shuffled LSTM W=4s,11,take_red_angled_perforated_bar,0,check_booklet,44,14.666666666666666,0.5866666666666667,0.5945945945945946,25,36,3,False,True
+lstm,shuffled,4.0,0.5,shuffled LSTM W=4s,32,put_red_angled_perforated_bar,0,check_booklet,27,9.0,0.75,0.75,12,55,1,False,True
+lstm,shuffled,4.0,0.5,shuffled LSTM W=4s,33,put_red_perforated_bar,0,check_booklet,21,7.0,0.5833333333333334,0.5833333333333334,12,80,5,False,True
+single,ordered,0.0,0.5,single frame,0,check_booklet,47,align_objects,599,199.66666666666666,0.2616863259065094,0.4873881204231082,763,1,21,True,False
+single,ordered,0.0,0.5,single frame,47,align_objects,0,check_booklet,323,107.66666666666667,0.3461950696677385,0.49615975422427033,311,2,20,True,False
+single,ordered,0.0,0.5,single frame,5,take_partial_model,0,check_booklet,175,58.333333333333336,0.42892156862745096,0.4396984924623116,136,3,30,True,False
+single,ordered,0.0,0.5,single frame,51,plug_screw,47,align_objects,168,56.0,0.38620689655172413,0.40384615384615385,145,4,41,True,False
+single,ordered,0.0,0.5,single frame,51,plug_screw,0,check_booklet,142,47.333333333333336,0.3264367816091954,0.34134615384615385,145,5,56,True,False
+single,ordered,0.0,0.5,single frame,15,take_screw,0,check_booklet,125,41.666666666666664,0.508130081300813,0.5530973451327433,82,6,12,True,False
+single,ordered,0.0,0.5,single frame,0,check_booklet,21,take_bolt,113,37.666666666666664,0.049366535605067714,0.0919446704637917,763,7,165,True,False
+single,ordered,0.0,0.5,single frame,26,put_partial_model,0,check_booklet,113,37.666666666666664,0.3424242424242424,0.3610223642172524,110,8,51,True,False
+single,ordered,0.0,0.5,single frame,21,take_bolt,0,check_booklet,111,37.0,0.37755102040816324,0.42045454545454547,98,9,34,True,False
+single,ordered,0.0,0.5,single frame,5,take_partial_model,47,align_objects,110,36.666666666666664,0.2696078431372549,0.27638190954773867,136,10,88,True,False
+single,ordered,0.0,0.5,single frame,32,put_red_angled_perforated_bar,0,check_booklet,25,8.333333333333334,0.6944444444444444,0.6944444444444444,12,57,3,False,True
+single,ordered,0.0,0.5,single frame,20,take_red_4_perforated_junction_bar,0,check_booklet,21,7.0,0.7,0.7,10,70,2,False,True
+lstm,ordered,0.5,1.0,ordered LSTM W=0.5s,0,check_booklet,47,align_objects,410,136.66666666666666,0.17911751856705985,0.2885292047853624,763,1,52,True,False
+lstm,ordered,0.5,1.0,ordered LSTM W=0.5s,47,align_objects,0,check_booklet,303,101.0,0.3247588424437299,0.4397677793904209,311,2,17,True,False
+lstm,ordered,0.5,1.0,ordered LSTM W=0.5s,0,check_booklet,51,plug_screw,210,70.0,0.09174311926605505,0.1477832512315271,763,3,121,True,False
+lstm,ordered,0.5,1.0,ordered LSTM W=0.5s,5,take_partial_model,0,check_booklet,154,51.333333333333336,0.37745098039215685,0.39285714285714285,136,4,25,True,False
+lstm,ordered,0.5,1.0,ordered LSTM W=0.5s,51,plug_screw,0,check_booklet,142,47.333333333333336,0.3264367816091954,0.376657824933687,145,5,28,True,False
+lstm,ordered,0.5,1.0,ordered LSTM W=0.5s,26,put_partial_model,0,check_booklet,120,40.0,0.36363636363636365,0.38461538461538464,110,6,26,True,False
+lstm,ordered,0.5,1.0,ordered LSTM W=0.5s,21,take_bolt,0,check_booklet,116,38.666666666666664,0.3945578231292517,0.40559440559440557,98,7,24,True,False
+lstm,ordered,0.5,1.0,ordered LSTM W=0.5s,15,take_screw,0,check_booklet,111,37.0,0.45121951219512196,0.4805194805194805,82,8,15,True,False
+lstm,ordered,0.5,1.0,ordered LSTM W=0.5s,0,check_booklet,15,take_screw,105,35.0,0.045871559633027525,0.07389162561576355,763,9,219,True,False
+lstm,ordered,0.5,1.0,ordered LSTM W=0.5s,47,align_objects,51,plug_screw,90,30.0,0.09646302250803858,0.13062409288824384,311,10,138,True,False
+lstm,ordered,0.5,1.0,ordered LSTM W=0.5s,17,take_rim,0,check_booklet,20,6.666666666666667,0.6666666666666666,0.6896551724137931,10,79,4,False,True
+lstm,ordered,1.0,1.0,ordered LSTM W=1s,0,check_booklet,47,align_objects,357,119.0,0.1559633027522936,0.2265228426395939,763,1,65,True,False
+lstm,ordered,1.0,1.0,ordered LSTM W=1s,0,check_booklet,51,plug_screw,340,113.33333333333333,0.14853647881170817,0.21573604060913706,763,2,73,True,False
+lstm,ordered,1.0,1.0,ordered LSTM W=1s,47,align_objects,0,check_booklet,248,82.66666666666667,0.2658092175777063,0.3537803138373752,311,3,20,True,False
+lstm,ordered,1.0,1.0,ordered LSTM W=1s,47,align_objects,51,plug_screw,143,47.666666666666664,0.1532690246516613,0.20399429386590584,311,4,87,True,False
+lstm,ordered,1.0,1.0,ordered LSTM W=1s,5,take_partial_model,0,check_booklet,137,45.666666666666664,0.33578431372549017,0.3494897959183674,136,5,22,True,False
+lstm,ordered,1.0,1.0,ordered LSTM W=1s,0,check_booklet,21,take_bolt,129,43.0,0.0563564875491481,0.08185279187817258,763,6,237,True,False
+lstm,ordered,1.0,1.0,ordered LSTM W=1s,0,check_booklet,15,take_screw,120,40.0,0.05242463958060288,0.07614213197969544,763,7,247,True,False
+lstm,ordered,1.0,1.0,ordered LSTM W=1s,0,check_booklet,18,take_washer,120,40.0,0.05242463958060288,0.07614213197969544,763,8,248,True,False
+lstm,ordered,1.0,1.0,ordered LSTM W=1s,15,take_screw,0,check_booklet,100,33.333333333333336,0.4065040650406504,0.44642857142857145,82,9,11,True,False
+lstm,ordered,1.0,1.0,ordered LSTM W=1s,51,plug_screw,0,check_booklet,96,32.0,0.2206896551724138,0.2823529411764706,145,10,43,True,False
+lstm,ordered,1.0,1.0,ordered LSTM W=1s,32,put_red_angled_perforated_bar,0,check_booklet,20,6.666666666666667,0.5555555555555556,0.5555555555555556,12,72,5,False,True
+lstm,ordered,1.0,1.0,ordered LSTM W=1s,17,take_rim,0,check_booklet,17,5.666666666666667,0.5666666666666667,0.5862068965517241,10,84,4,False,True
+lstm,ordered,2.0,1.0,ordered LSTM W=2s,0,check_booklet,47,align_objects,392,130.66666666666666,0.1712538226299694,0.2832369942196532,763,1,54,True,False
+lstm,ordered,2.0,1.0,ordered LSTM W=2s,47,align_objects,0,check_booklet,318,106.0,0.3408360128617363,0.465592972181552,311,2,22,True,False
+lstm,ordered,2.0,1.0,ordered LSTM W=2s,0,check_booklet,51,plug_screw,198,66.0,0.08650065530799476,0.1430635838150289,763,3,128,True,False
+lstm,ordered,2.0,1.0,ordered LSTM W=2s,5,take_partial_model,0,check_booklet,161,53.666666666666664,0.3946078431372549,0.40759493670886077,136,4,27,True,False
+lstm,ordered,2.0,1.0,ordered LSTM W=2s,0,check_booklet,15,take_screw,145,48.333333333333336,0.06334643949322849,0.10476878612716763,763,5,175,True,False
+lstm,ordered,2.0,1.0,ordered LSTM W=2s,51,plug_screw,0,check_booklet,138,46.0,0.31724137931034485,0.3493670886075949,145,6,40,True,False
+lstm,ordered,2.0,1.0,ordered LSTM W=2s,26,put_partial_model,0,check_booklet,125,41.666666666666664,0.3787878787878788,0.390625,110,7,31,True,False
+lstm,ordered,2.0,1.0,ordered LSTM W=2s,15,take_screw,0,check_booklet,123,41.0,0.5,0.537117903930131,82,8,11,True,False
+lstm,ordered,2.0,1.0,ordered LSTM W=2s,21,take_bolt,0,check_booklet,110,36.666666666666664,0.3741496598639456,0.39285714285714285,98,9,30,True,False
+lstm,ordered,2.0,1.0,ordered LSTM W=2s,51,plug_screw,47,align_objects,110,36.666666666666664,0.25287356321839083,0.27848101265822783,145,10,55,True,False
+lstm,ordered,2.0,1.0,ordered LSTM W=2s,12,take_red_perforated_bar,0,check_booklet,52,17.333333333333332,0.5977011494252874,0.6046511627906976,29,25,5,False,True
+lstm,ordered,2.0,1.0,ordered LSTM W=2s,32,put_red_angled_perforated_bar,0,check_booklet,22,7.333333333333333,0.6111111111111112,0.6111111111111112,12,75,4,False,True
+lstm,ordered,4.0,1.0,ordered LSTM W=4s,0,check_booklet,47,align_objects,421,140.33333333333334,0.18392311052861512,0.2686662412252712,763,1,51,True,False
+lstm,ordered,4.0,1.0,ordered LSTM W=4s,0,check_booklet,51,plug_screw,278,92.66666666666667,0.12145041502839668,0.17740906190172304,763,2,97,True,False
+lstm,ordered,4.0,1.0,ordered LSTM W=4s,47,align_objects,0,check_booklet,261,87.0,0.2797427652733119,0.38438880706921946,311,3,22,True,False
+lstm,ordered,4.0,1.0,ordered LSTM W=4s,5,take_partial_model,0,check_booklet,138,46.0,0.3382352941176471,0.34760705289672544,136,4,29,True,False
+lstm,ordered,4.0,1.0,ordered LSTM W=4s,0,check_booklet,15,take_screw,132,44.0,0.057667103538663174,0.08423739629865985,763,5,197,True,False
+lstm,ordered,4.0,1.0,ordered LSTM W=4s,47,align_objects,51,plug_screw,132,44.0,0.1414790996784566,0.19440353460972018,311,6,88,True,False
+lstm,ordered,4.0,1.0,ordered LSTM W=4s,0,check_booklet,21,take_bolt,116,38.666666666666664,0.05067715159458279,0.07402680280791321,763,7,223,True,False
+lstm,ordered,4.0,1.0,ordered LSTM W=4s,51,plug_screw,0,check_booklet,104,34.666666666666664,0.23908045977011494,0.2979942693409742,145,8,43,True,False
+lstm,ordered,4.0,1.0,ordered LSTM W=4s,51,plug_screw,47,align_objects,103,34.333333333333336,0.2367816091954023,0.29512893982808025,145,9,44,True,False
+lstm,ordered,4.0,1.0,ordered LSTM W=4s,15,take_screw,0,check_booklet,98,32.666666666666664,0.3983739837398374,0.43171806167400884,82,10,13,True,False
+lstm,shuffled,0.5,1.0,shuffled LSTM W=0.5s,0,check_booklet,47,align_objects,422,140.66666666666666,0.18435998252512015,0.27086007702182285,763,1,45,True,False
+lstm,shuffled,0.5,1.0,shuffled LSTM W=0.5s,47,align_objects,0,check_booklet,280,93.33333333333333,0.30010718113612006,0.39603960396039606,311,2,20,True,False
+lstm,shuffled,0.5,1.0,shuffled LSTM W=0.5s,0,check_booklet,51,plug_screw,219,73.0,0.09567496723460026,0.1405648267008986,763,3,127,True,False
+lstm,shuffled,0.5,1.0,shuffled LSTM W=0.5s,0,check_booklet,15,take_screw,148,49.333333333333336,0.06465705548274356,0.09499358151476252,763,4,195,True,False
+lstm,shuffled,0.5,1.0,shuffled LSTM W=0.5s,51,plug_screw,0,check_booklet,134,44.666666666666664,0.3080459770114943,0.35638297872340424,145,5,26,True,False
+lstm,shuffled,0.5,1.0,shuffled LSTM W=0.5s,5,take_partial_model,0,check_booklet,130,43.333333333333336,0.31862745098039214,0.32418952618453867,136,6,34,True,False
+lstm,shuffled,0.5,1.0,shuffled LSTM W=0.5s,47,align_objects,51,plug_screw,106,35.333333333333336,0.11361200428724544,0.14992927864214992,311,7,120,True,False
+lstm,shuffled,0.5,1.0,shuffled LSTM W=0.5s,26,put_partial_model,0,check_booklet,99,33.0,0.3,0.3142857142857143,110,8,36,True,False
+lstm,shuffled,0.5,1.0,shuffled LSTM W=0.5s,21,take_bolt,0,check_booklet,98,32.666666666666664,0.3333333333333333,0.34507042253521125,98,9,27,True,False
+lstm,shuffled,0.5,1.0,shuffled LSTM W=0.5s,15,take_screw,0,check_booklet,90,30.0,0.36585365853658536,0.40540540540540543,82,10,17,True,False
+lstm,shuffled,0.5,1.0,shuffled LSTM W=0.5s,17,take_rim,0,check_booklet,19,6.333333333333333,0.6333333333333333,0.7037037037037037,10,79,3,False,True
+lstm,shuffled,1.0,1.0,shuffled LSTM W=1s,0,check_booklet,47,align_objects,373,124.33333333333333,0.16295325469637395,0.2767062314540059,763,1,59,True,False
+lstm,shuffled,1.0,1.0,shuffled LSTM W=1s,47,align_objects,0,check_booklet,308,102.66666666666667,0.33011789924973206,0.44316546762589926,311,2,24,True,False
+lstm,shuffled,1.0,1.0,shuffled LSTM W=1s,0,check_booklet,51,plug_screw,257,85.66666666666667,0.11227610310179117,0.19065281899109793,763,3,86,True,False
+lstm,shuffled,1.0,1.0,shuffled LSTM W=1s,5,take_partial_model,0,check_booklet,157,52.333333333333336,0.38480392156862747,0.38957816377171217,136,4,33,True,False
+lstm,shuffled,1.0,1.0,shuffled LSTM W=1s,51,plug_screw,0,check_booklet,143,47.666666666666664,0.32873563218390806,0.3939393939393939,145,5,32,True,False
+lstm,shuffled,1.0,1.0,shuffled LSTM W=1s,0,check_booklet,21,take_bolt,135,45.0,0.05897771952817824,0.10014836795252226,763,6,184,True,False
+lstm,shuffled,1.0,1.0,shuffled LSTM W=1s,47,align_objects,51,plug_screw,123,41.0,0.13183279742765272,0.17697841726618704,311,7,95,True,False
+lstm,shuffled,1.0,1.0,shuffled LSTM W=1s,0,check_booklet,15,take_screw,114,38.0,0.04980340760157274,0.08456973293768547,763,8,201,True,False
+lstm,shuffled,1.0,1.0,shuffled LSTM W=1s,15,take_screw,0,check_booklet,110,36.666666666666664,0.44715447154471544,0.4721030042918455,82,9,17,True,False
+lstm,shuffled,1.0,1.0,shuffled LSTM W=1s,21,take_bolt,0,check_booklet,106,35.333333333333336,0.36054421768707484,0.3940520446096654,98,10,31,True,False
+lstm,shuffled,1.0,1.0,shuffled LSTM W=1s,12,take_red_perforated_bar,0,check_booklet,56,18.666666666666668,0.6436781609195402,0.6436781609195402,29,24,3,False,True
+lstm,shuffled,1.0,1.0,shuffled LSTM W=1s,32,put_red_angled_perforated_bar,0,check_booklet,23,7.666666666666667,0.6388888888888888,0.6388888888888888,12,68,4,False,True
+lstm,shuffled,1.0,1.0,shuffled LSTM W=1s,19,take_red_perforated_junction_bar,0,check_booklet,20,6.666666666666667,0.6060606060606061,0.6060606060606061,11,74,5,False,True
+lstm,shuffled,2.0,1.0,shuffled LSTM W=2s,0,check_booklet,51,plug_screw,352,117.33333333333333,0.15377894276976845,0.24093086926762491,763,1,68,True,False
+lstm,shuffled,2.0,1.0,shuffled LSTM W=2s,47,align_objects,0,check_booklet,295,98.33333333333333,0.3161843515541265,0.41201117318435754,311,2,22,True,False
+lstm,shuffled,2.0,1.0,shuffled LSTM W=2s,0,check_booklet,47,align_objects,294,98.0,0.12844036697247707,0.20123203285420946,763,3,85,True,False
+lstm,shuffled,2.0,1.0,shuffled LSTM W=2s,5,take_partial_model,0,check_booklet,170,56.666666666666664,0.4166666666666667,0.4336734693877551,136,4,17,True,False
+lstm,shuffled,2.0,1.0,shuffled LSTM W=2s,0,check_booklet,15,take_screw,160,53.333333333333336,0.06989951944080385,0.10951403148528405,763,5,169,True,False
+lstm,shuffled,2.0,1.0,shuffled LSTM W=2s,47,align_objects,51,plug_screw,139,46.333333333333336,0.1489817792068596,0.1941340782122905,311,6,90,True,False
+lstm,shuffled,2.0,1.0,shuffled LSTM W=2s,51,plug_screw,0,check_booklet,131,43.666666666666664,0.30114942528735633,0.36187845303867405,145,7,29,True,False
+lstm,shuffled,2.0,1.0,shuffled LSTM W=2s,26,put_partial_model,0,check_booklet,105,35.0,0.3181818181818182,0.35,110,8,32,True,False
+lstm,shuffled,2.0,1.0,shuffled LSTM W=2s,21,take_bolt,0,check_booklet,101,33.666666666666664,0.3435374149659864,0.36330935251798563,98,9,28,True,False
+lstm,shuffled,2.0,1.0,shuffled LSTM W=2s,15,take_screw,0,check_booklet,98,32.666666666666664,0.3983739837398374,0.4336283185840708,82,10,18,True,False
+lstm,shuffled,2.0,1.0,shuffled LSTM W=2s,11,take_red_angled_perforated_bar,0,check_booklet,38,12.666666666666666,0.5066666666666667,0.5277777777777778,25,36,4,False,True
+lstm,shuffled,2.0,1.0,shuffled LSTM W=2s,32,put_red_angled_perforated_bar,0,check_booklet,22,7.333333333333333,0.6111111111111112,0.6111111111111112,12,70,2,False,True
+lstm,shuffled,2.0,1.0,shuffled LSTM W=2s,19,take_red_perforated_junction_bar,0,check_booklet,17,5.666666666666667,0.5151515151515151,0.5151515151515151,11,86,5,False,True
+lstm,shuffled,2.0,1.0,shuffled LSTM W=2s,24,put_booklet,0,check_booklet,15,5.0,0.4166666666666667,0.5357142857142857,12,104,3,False,True
+lstm,shuffled,4.0,1.0,shuffled LSTM W=4s,0,check_booklet,47,align_objects,582,194.0,0.254259501965924,0.4362818590704648,763,1,31,True,False
+lstm,shuffled,4.0,1.0,shuffled LSTM W=4s,47,align_objects,0,check_booklet,269,89.66666666666667,0.2883172561629153,0.4567062818336163,311,2,29,True,False
+lstm,shuffled,4.0,1.0,shuffled LSTM W=4s,5,take_partial_model,0,check_booklet,172,57.333333333333336,0.4215686274509804,0.4332493702770781,136,3,34,True,False
+lstm,shuffled,4.0,1.0,shuffled LSTM W=4s,0,check_booklet,51,plug_screw,153,51.0,0.06684141546526867,0.11469265367316342,763,4,149,True,False
+lstm,shuffled,4.0,1.0,shuffled LSTM W=4s,51,plug_screw,47,align_objects,153,51.0,0.35172413793103446,0.38345864661654133,145,5,45,True,False
+lstm,shuffled,4.0,1.0,shuffled LSTM W=4s,51,plug_screw,0,check_booklet,139,46.333333333333336,0.3195402298850575,0.3483709273182957,145,6,53,True,False
+lstm,shuffled,4.0,1.0,shuffled LSTM W=4s,26,put_partial_model,0,check_booklet,119,39.666666666666664,0.3606060606060606,0.4061433447098976,110,7,39,True,False
+lstm,shuffled,4.0,1.0,shuffled LSTM W=4s,15,take_screw,0,check_booklet,115,38.333333333333336,0.46747967479674796,0.4831932773109244,82,8,28,True,False
+lstm,shuffled,4.0,1.0,shuffled LSTM W=4s,21,take_bolt,0,check_booklet,111,37.0,0.37755102040816324,0.3881118881118881,98,9,43,True,False
+lstm,shuffled,4.0,1.0,shuffled LSTM W=4s,0,check_booklet,18,take_washer,109,36.333333333333336,0.047619047619047616,0.08170914542728636,763,10,183,True,False
+lstm,shuffled,4.0,1.0,shuffled LSTM W=4s,32,put_red_angled_perforated_bar,0,check_booklet,27,9.0,0.75,0.75,12,57,2,False,True
+lstm,shuffled,4.0,1.0,shuffled LSTM W=4s,33,put_red_perforated_bar,0,check_booklet,24,8.0,0.6666666666666666,0.6666666666666666,12,61,5,False,True
+single,ordered,0.0,1.0,single frame,0,check_booklet,47,align_objects,475,158.33333333333334,0.2075141983398864,0.41998231653404067,763,1,41,True,False
+single,ordered,0.0,1.0,single frame,47,align_objects,0,check_booklet,403,134.33333333333334,0.43193997856377275,0.6133942161339422,311,2,15,True,False
+single,ordered,0.0,1.0,single frame,5,take_partial_model,0,check_booklet,191,63.666666666666664,0.4681372549019608,0.4823232323232323,136,3,31,True,False
+single,ordered,0.0,1.0,single frame,0,check_booklet,51,plug_screw,166,55.333333333333336,0.072520751419834,0.14677276746242263,763,4,116,True,False
+single,ordered,0.0,1.0,single frame,51,plug_screw,0,check_booklet,159,53.0,0.36551724137931035,0.4119170984455959,145,5,44,True,False
+single,ordered,0.0,1.0,single frame,26,put_partial_model,0,check_booklet,152,50.666666666666664,0.46060606060606063,0.48562300319488816,110,6,30,True,False
+single,ordered,0.0,1.0,single frame,21,take_bolt,0,check_booklet,142,47.333333333333336,0.48299319727891155,0.4965034965034965,98,7,28,True,False
+single,ordered,0.0,1.0,single frame,15,take_screw,0,check_booklet,137,45.666666666666664,0.556910569105691,0.5708333333333333,82,8,24,True,False
+single,ordered,0.0,1.0,single frame,51,plug_screw,47,align_objects,132,44.0,0.30344827586206896,0.34196891191709844,145,9,59,True,False
+single,ordered,0.0,1.0,single frame,58,screw_screw_with_screwdriver,0,check_booklet,109,36.333333333333336,0.34935897435897434,0.38652482269503546,104,10,50,True,False
+lstm,ordered,0.5,2.0,ordered LSTM W=0.5s,47,align_objects,0,check_booklet,351,117.0,0.3762057877813505,0.43279901356350187,311,1,37,True,False
+lstm,ordered,0.5,2.0,ordered LSTM W=0.5s,0,check_booklet,47,align_objects,236,78.66666666666667,0.10310179117518567,0.19831932773109243,763,2,74,True,False
+lstm,ordered,0.5,2.0,ordered LSTM W=0.5s,0,check_booklet,51,plug_screw,216,72.0,0.09436435124508519,0.1815126050420168,763,3,77,True,False
+lstm,ordered,0.5,2.0,ordered LSTM W=0.5s,5,take_partial_model,0,check_booklet,202,67.33333333333333,0.4950980392156863,0.51010101010101,136,4,27,True,False
+lstm,ordered,0.5,2.0,ordered LSTM W=0.5s,51,plug_screw,0,check_booklet,185,61.666666666666664,0.42528735632183906,0.4780361757105943,145,5,31,True,False
+lstm,ordered,0.5,2.0,ordered LSTM W=0.5s,26,put_partial_model,0,check_booklet,137,45.666666666666664,0.41515151515151516,0.4823943661971831,110,6,30,True,False
+lstm,ordered,0.5,2.0,ordered LSTM W=0.5s,15,take_screw,0,check_booklet,133,44.333333333333336,0.540650406504065,0.5564853556485355,82,7,19,True,False
+lstm,ordered,0.5,2.0,ordered LSTM W=0.5s,21,take_bolt,0,check_booklet,133,44.333333333333336,0.4523809523809524,0.46830985915492956,98,8,32,True,False
+lstm,ordered,0.5,2.0,ordered LSTM W=0.5s,18,take_washer,0,check_booklet,127,42.333333333333336,0.4756554307116105,0.5404255319148936,89,9,23,True,False
+lstm,ordered,0.5,2.0,ordered LSTM W=0.5s,58,screw_screw_with_screwdriver,0,check_booklet,111,37.0,0.3557692307692308,0.3801369863013699,104,10,46,True,False
+lstm,ordered,0.5,2.0,ordered LSTM W=0.5s,32,put_red_angled_perforated_bar,0,check_booklet,27,9.0,0.75,0.75,12,49,4,False,True
+lstm,ordered,1.0,2.0,ordered LSTM W=1s,0,check_booklet,51,plug_screw,293,97.66666666666667,0.12800349497597205,0.2212990936555891,763,1,73,True,False
+lstm,ordered,1.0,2.0,ordered LSTM W=1s,47,align_objects,0,check_booklet,278,92.66666666666667,0.2979635584137192,0.33902439024390246,311,2,42,True,False
+lstm,ordered,1.0,2.0,ordered LSTM W=1s,0,check_booklet,47,align_objects,214,71.33333333333333,0.09349060725207514,0.16163141993957703,763,3,103,True,False
+lstm,ordered,1.0,2.0,ordered LSTM W=1s,5,take_partial_model,0,check_booklet,182,60.666666666666664,0.44607843137254904,0.4776902887139108,136,4,16,True,False
+lstm,ordered,1.0,2.0,ordered LSTM W=1s,47,align_objects,51,plug_screw,180,60.0,0.19292604501607716,0.21951219512195122,311,5,74,True,False
+lstm,ordered,1.0,2.0,ordered LSTM W=1s,51,plug_screw,0,check_booklet,158,52.666666666666664,0.3632183908045977,0.41798941798941797,145,6,30,True,False
+lstm,ordered,1.0,2.0,ordered LSTM W=1s,0,check_booklet,15,take_screw,132,44.0,0.057667103538663174,0.09969788519637462,763,7,158,True,False
+lstm,ordered,1.0,2.0,ordered LSTM W=1s,26,put_partial_model,0,check_booklet,110,36.666666666666664,0.3333333333333333,0.3806228373702422,110,8,35,True,False
+lstm,ordered,1.0,2.0,ordered LSTM W=1s,18,take_washer,0,check_booklet,108,36.0,0.4044943820224719,0.4251968503937008,89,9,28,True,False
+lstm,ordered,1.0,2.0,ordered LSTM W=1s,21,take_bolt,0,check_booklet,106,35.333333333333336,0.36054421768707484,0.375886524822695,98,10,37,True,False
+lstm,ordered,1.0,2.0,ordered LSTM W=1s,1,browse_booklet,0,check_booklet,28,9.333333333333334,0.6222222222222222,0.6222222222222222,15,52,4,False,True
+lstm,ordered,2.0,2.0,ordered LSTM W=2s,0,check_booklet,51,plug_screw,318,106.0,0.13892529488859764,0.21721311475409835,763,1,69,True,False
+lstm,ordered,2.0,2.0,ordered LSTM W=2s,0,check_booklet,47,align_objects,275,91.66666666666667,0.12013979903888161,0.1878415300546448,763,2,81,True,False
+lstm,ordered,2.0,2.0,ordered LSTM W=2s,47,align_objects,0,check_booklet,237,79.0,0.2540192926045016,0.29699248120300753,311,3,46,True,False
+lstm,ordered,2.0,2.0,ordered LSTM W=2s,47,align_objects,51,plug_screw,187,62.333333333333336,0.20042872454448016,0.23433583959899748,311,4,59,True,False
+lstm,ordered,2.0,2.0,ordered LSTM W=2s,5,take_partial_model,0,check_booklet,159,53.0,0.3897058823529412,0.4162303664921466,136,5,22,True,False
+lstm,ordered,2.0,2.0,ordered LSTM W=2s,51,plug_screw,0,check_booklet,142,47.333333333333336,0.3264367816091954,0.39226519337016574,145,6,26,True,False
+lstm,ordered,2.0,2.0,ordered LSTM W=2s,0,check_booklet,15,take_screw,137,45.666666666666664,0.059851463521188294,0.0935792349726776,763,7,195,True,False
+lstm,ordered,2.0,2.0,ordered LSTM W=2s,0,check_booklet,21,take_bolt,127,42.333333333333336,0.05548274355613805,0.08674863387978142,763,8,208,True,False
+lstm,ordered,2.0,2.0,ordered LSTM W=2s,0,check_booklet,26,put_partial_model,110,36.666666666666664,0.048055919615552646,0.07513661202185792,763,9,238,True,False
+lstm,ordered,2.0,2.0,ordered LSTM W=2s,15,take_screw,0,check_booklet,100,33.333333333333336,0.4065040650406504,0.42735042735042733,82,10,17,True,False
+lstm,ordered,2.0,2.0,ordered LSTM W=2s,4,take_gray_angled_perforated_bar,0,check_booklet,44,14.666666666666666,0.6376811594202898,0.6376811594202898,23,28,4,False,True
+lstm,ordered,2.0,2.0,ordered LSTM W=2s,1,browse_booklet,0,check_booklet,27,9.0,0.6,0.6,15,53,5,False,True
+lstm,ordered,2.0,2.0,ordered LSTM W=2s,32,put_red_angled_perforated_bar,0,check_booklet,25,8.333333333333334,0.6944444444444444,0.6944444444444444,12,60,2,False,True
+lstm,ordered,4.0,2.0,ordered LSTM W=4s,0,check_booklet,51,plug_screw,368,122.66666666666667,0.16076889471384884,0.2636103151862464,763,1,56,True,False
+lstm,ordered,4.0,2.0,ordered LSTM W=4s,47,align_objects,0,check_booklet,250,83.33333333333333,0.2679528403001072,0.30156815440289503,311,2,51,True,False
+lstm,ordered,4.0,2.0,ordered LSTM W=4s,0,check_booklet,47,align_objects,242,80.66666666666667,0.10572302315421582,0.17335243553008595,763,3,86,True,False
+lstm,ordered,4.0,2.0,ordered LSTM W=4s,47,align_objects,51,plug_screw,200,66.66666666666667,0.21436227224008575,0.24125452352231605,311,4,62,True,False
+lstm,ordered,4.0,2.0,ordered LSTM W=4s,5,take_partial_model,0,check_booklet,186,62.0,0.45588235294117646,0.4781491002570694,136,5,17,True,False
+lstm,ordered,4.0,2.0,ordered LSTM W=4s,51,plug_screw,0,check_booklet,132,44.0,0.30344827586206896,0.39520958083832336,145,6,31,True,False
+lstm,ordered,4.0,2.0,ordered LSTM W=4s,26,put_partial_model,0,check_booklet,111,37.0,0.33636363636363636,0.376271186440678,110,7,33,True,False
+lstm,ordered,4.0,2.0,ordered LSTM W=4s,0,check_booklet,15,take_screw,100,33.333333333333336,0.043687199650502405,0.07163323782234957,763,8,222,True,False
+lstm,ordered,4.0,2.0,ordered LSTM W=4s,0,check_booklet,21,take_bolt,100,33.333333333333336,0.043687199650502405,0.07163323782234957,763,9,223,True,False
+lstm,ordered,4.0,2.0,ordered LSTM W=4s,18,take_washer,0,check_booklet,98,32.666666666666664,0.36704119850187267,0.4117647058823529,89,10,27,True,False
+lstm,shuffled,0.5,2.0,shuffled LSTM W=0.5s,0,check_booklet,47,align_objects,390,130.0,0.17038007863695936,0.29345372460496616,763,1,56,True,False
+lstm,shuffled,0.5,2.0,shuffled LSTM W=0.5s,47,align_objects,0,check_booklet,316,105.33333333333333,0.3386923901393355,0.42021276595744683,311,2,34,True,False
+lstm,shuffled,0.5,2.0,shuffled LSTM W=0.5s,0,check_booklet,51,plug_screw,216,72.0,0.09436435124508519,0.16252821670428894,763,3,111,True,False
+lstm,shuffled,0.5,2.0,shuffled LSTM W=0.5s,5,take_partial_model,0,check_booklet,191,63.666666666666664,0.4681372549019608,0.4935400516795866,136,4,15,True,False
+lstm,shuffled,0.5,2.0,shuffled LSTM W=0.5s,51,plug_screw,0,check_booklet,167,55.666666666666664,0.3839080459770115,0.41336633663366334,145,5,37,True,False
+lstm,shuffled,0.5,2.0,shuffled LSTM W=0.5s,26,put_partial_model,0,check_booklet,133,44.333333333333336,0.403030303030303,0.48363636363636364,110,6,17,True,False
+lstm,shuffled,0.5,2.0,shuffled LSTM W=0.5s,18,take_washer,0,check_booklet,120,40.0,0.449438202247191,0.48582995951417,89,7,16,True,False
+lstm,shuffled,0.5,2.0,shuffled LSTM W=0.5s,15,take_screw,0,check_booklet,106,35.333333333333336,0.43089430894308944,0.4435146443514644,82,8,30,True,False
+lstm,shuffled,0.5,2.0,shuffled LSTM W=0.5s,21,take_bolt,0,check_booklet,106,35.333333333333336,0.36054421768707484,0.3719298245614035,98,9,41,True,False
+lstm,shuffled,0.5,2.0,shuffled LSTM W=0.5s,0,check_booklet,5,take_partial_model,104,34.666666666666664,0.045434687636522496,0.0782543265613243,763,10,207,True,False
+lstm,shuffled,0.5,2.0,shuffled LSTM W=0.5s,1,browse_booklet,0,check_booklet,31,10.333333333333334,0.6888888888888889,0.6888888888888889,15,44,5,False,True
+lstm,shuffled,1.0,2.0,shuffled LSTM W=1s,0,check_booklet,47,align_objects,392,130.66666666666666,0.1712538226299694,0.2514432328415651,763,1,55,True,False
+lstm,shuffled,1.0,2.0,shuffled LSTM W=1s,0,check_booklet,51,plug_screw,327,109.0,0.14285714285714285,0.20974983964079538,763,2,77,True,False
+lstm,shuffled,1.0,2.0,shuffled LSTM W=1s,47,align_objects,0,check_booklet,247,82.33333333333333,0.2647374062165059,0.32671957671957674,311,3,37,True,False
+lstm,shuffled,1.0,2.0,shuffled LSTM W=1s,47,align_objects,51,plug_screw,177,59.0,0.18971061093247588,0.23412698412698413,311,4,63,True,False
+lstm,shuffled,1.0,2.0,shuffled LSTM W=1s,0,check_booklet,5,take_partial_model,152,50.666666666666664,0.06640454346876365,0.09749839640795381,763,5,199,True,False
+lstm,shuffled,1.0,2.0,shuffled LSTM W=1s,5,take_partial_model,0,check_booklet,132,44.0,0.3235294117647059,0.35772357723577236,136,6,21,True,False
+lstm,shuffled,1.0,2.0,shuffled LSTM W=1s,51,plug_screw,0,check_booklet,122,40.666666666666664,0.28045977011494255,0.3253333333333333,145,7,38,True,False
+lstm,shuffled,1.0,2.0,shuffled LSTM W=1s,0,check_booklet,15,take_screw,101,33.666666666666664,0.04412407164700743,0.06478511866581142,763,8,284,True,False
+lstm,shuffled,1.0,2.0,shuffled LSTM W=1s,21,take_bolt,0,check_booklet,94,31.333333333333332,0.3197278911564626,0.34558823529411764,98,9,22,True,False
+lstm,shuffled,1.0,2.0,shuffled LSTM W=1s,0,check_booklet,21,take_bolt,87,29.0,0.03800786369593709,0.055805003207184095,763,10,301,True,False
+lstm,shuffled,1.0,2.0,shuffled LSTM W=1s,13,take_rod,0,check_booklet,34,11.333333333333334,0.4358974358974359,0.4473684210526316,26,42,5,False,True
+lstm,shuffled,1.0,2.0,shuffled LSTM W=1s,4,take_gray_angled_perforated_bar,0,check_booklet,33,11.0,0.4782608695652174,0.4782608695652174,23,43,4,False,True
+lstm,shuffled,1.0,2.0,shuffled LSTM W=1s,1,browse_booklet,0,check_booklet,27,9.0,0.6,0.6,15,54,1,False,True
+lstm,shuffled,2.0,2.0,shuffled LSTM W=2s,0,check_booklet,47,align_objects,364,121.33333333333333,0.15902140672782875,0.2808641975308642,763,1,60,True,False
+lstm,shuffled,2.0,2.0,shuffled LSTM W=2s,47,align_objects,0,check_booklet,285,95.0,0.3054662379421222,0.393646408839779,311,2,28,True,False
+lstm,shuffled,2.0,2.0,shuffled LSTM W=2s,0,check_booklet,51,plug_screw,233,77.66666666666667,0.1017911751856706,0.17978395061728394,763,3,93,True,False
+lstm,shuffled,2.0,2.0,shuffled LSTM W=2s,5,take_partial_model,0,check_booklet,154,51.333333333333336,0.37745098039215685,0.3979328165374677,136,4,27,True,False
+lstm,shuffled,2.0,2.0,shuffled LSTM W=2s,51,plug_screw,0,check_booklet,147,49.0,0.33793103448275863,0.392,145,5,29,True,False
+lstm,shuffled,2.0,2.0,shuffled LSTM W=2s,47,align_objects,51,plug_screw,124,41.333333333333336,0.13290460878885316,0.1712707182320442,311,6,97,True,False
+lstm,shuffled,2.0,2.0,shuffled LSTM W=2s,26,put_partial_model,0,check_booklet,111,37.0,0.33636363636363636,0.38275862068965516,110,7,30,True,False
+lstm,shuffled,2.0,2.0,shuffled LSTM W=2s,15,take_screw,0,check_booklet,108,36.0,0.43902439024390244,0.45,82,8,16,True,False
+lstm,shuffled,2.0,2.0,shuffled LSTM W=2s,21,take_bolt,0,check_booklet,106,35.333333333333336,0.36054421768707484,0.375886524822695,98,9,33,True,False
+lstm,shuffled,2.0,2.0,shuffled LSTM W=2s,58,screw_screw_with_screwdriver,0,check_booklet,93,31.0,0.2980769230769231,0.31958762886597936,104,10,49,True,False
+lstm,shuffled,2.0,2.0,shuffled LSTM W=2s,11,take_red_angled_perforated_bar,0,check_booklet,46,15.333333333333334,0.6133333333333333,0.6133333333333333,25,31,4,False,True
+lstm,shuffled,2.0,2.0,shuffled LSTM W=2s,1,browse_booklet,0,check_booklet,28,9.333333333333334,0.6222222222222222,0.6222222222222222,15,57,3,False,True
+lstm,shuffled,2.0,2.0,shuffled LSTM W=2s,32,put_red_angled_perforated_bar,0,check_booklet,24,8.0,0.6666666666666666,0.6666666666666666,12,69,2,False,True
+lstm,shuffled,2.0,2.0,shuffled LSTM W=2s,19,take_red_perforated_junction_bar,0,check_booklet,20,6.666666666666667,0.6060606060606061,0.6060606060606061,11,81,5,False,True
+lstm,shuffled,4.0,2.0,shuffled LSTM W=4s,0,check_booklet,47,align_objects,439,146.33333333333334,0.19178680646570556,0.29169435215946843,763,1,50,True,False
+lstm,shuffled,4.0,2.0,shuffled LSTM W=4s,0,check_booklet,51,plug_screw,295,98.33333333333333,0.1288772389689821,0.19601328903654486,763,2,93,True,False
+lstm,shuffled,4.0,2.0,shuffled LSTM W=4s,47,align_objects,0,check_booklet,202,67.33333333333333,0.2165058949624866,0.2865248226950355,311,3,52,True,False
+lstm,shuffled,4.0,2.0,shuffled LSTM W=4s,5,take_partial_model,0,check_booklet,156,52.0,0.38235294117647056,0.3989769820971867,136,4,22,True,False
+lstm,shuffled,4.0,2.0,shuffled LSTM W=4s,0,check_booklet,26,put_partial_model,141,47.0,0.061598951507208385,0.09368770764119601,763,5,211,True,False
+lstm,shuffled,4.0,2.0,shuffled LSTM W=4s,51,plug_screw,0,check_booklet,122,40.666666666666664,0.28045977011494255,0.32275132275132273,145,6,43,True,False
+lstm,shuffled,4.0,2.0,shuffled LSTM W=4s,18,take_washer,0,check_booklet,105,35.0,0.39325842696629215,0.430327868852459,89,7,17,True,False
+lstm,shuffled,4.0,2.0,shuffled LSTM W=4s,26,put_partial_model,0,check_booklet,103,34.333333333333336,0.31212121212121213,0.37318840579710144,110,8,27,True,False
+lstm,shuffled,4.0,2.0,shuffled LSTM W=4s,0,check_booklet,57,screw_screw_with_hands,101,33.666666666666664,0.04412407164700743,0.06710963455149502,763,9,261,True,False
+lstm,shuffled,4.0,2.0,shuffled LSTM W=4s,47,align_objects,26,put_partial_model,96,32.0,0.10289389067524116,0.13617021276595745,311,10,150,True,False
+lstm,shuffled,4.0,2.0,shuffled LSTM W=4s,13,take_rod,0,check_booklet,43,14.333333333333334,0.5512820512820513,0.5512820512820513,26,33,5,False,True
+lstm,shuffled,4.0,2.0,shuffled LSTM W=4s,32,put_red_angled_perforated_bar,0,check_booklet,27,9.0,0.75,0.75,12,64,1,False,True
+single,ordered,0.0,2.0,single frame,47,align_objects,0,check_booklet,399,133.0,0.42765273311897106,0.5243101182654402,311,1,32,True,False
+single,ordered,0.0,2.0,single frame,0,check_booklet,47,align_objects,346,115.33333333333333,0.1511577107907383,0.33046800382043934,763,2,60,True,False
+single,ordered,0.0,2.0,single frame,0,check_booklet,51,plug_screw,263,87.66666666666667,0.11489733508082133,0.2511938872970392,763,3,70,True,False
+single,ordered,0.0,2.0,single frame,5,take_partial_model,0,check_booklet,209,69.66666666666667,0.5122549019607843,0.5400516795865633,136,4,28,True,False
+single,ordered,0.0,2.0,single frame,51,plug_screw,0,check_booklet,203,67.66666666666667,0.4666666666666667,0.5300261096605744,145,5,30,True,False
+single,ordered,0.0,2.0,single frame,21,take_bolt,0,check_booklet,151,50.333333333333336,0.5136054421768708,0.5412186379928315,98,6,27,True,False
+single,ordered,0.0,2.0,single frame,26,put_partial_model,0,check_booklet,142,47.333333333333336,0.4303030303030303,0.48135593220338985,110,7,36,True,False
+single,ordered,0.0,2.0,single frame,15,take_screw,0,check_booklet,138,46.0,0.5609756097560976,0.575,82,8,23,True,False
+single,ordered,0.0,2.0,single frame,18,take_washer,0,check_booklet,136,45.333333333333336,0.5093632958801498,0.5483870967741935,89,9,25,True,False
+single,ordered,0.0,2.0,single frame,58,screw_screw_with_screwdriver,0,check_booklet,133,44.333333333333336,0.42628205128205127,0.4539249146757679,104,10,40,True,False
+single,ordered,0.0,2.0,single frame,12,take_red_perforated_bar,0,check_booklet,64,21.333333333333332,0.735632183908046,0.735632183908046,29,21,5,False,True
