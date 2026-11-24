@@ -2,7 +2,7 @@
 
 > **Keep this file current.** Update it in every PR (what changed, the current state, what comes next) and at the end of every work session, so the next session can continue without re-reading the history. Newest state first; keep it precise (paths, commits, numbers), not a diary.
 
-**Last updated:** 2026-11-21, 13:10 PT · `main` after PR for #11 · next issue: **#12**
+**Last updated:** 2026-11-23, 16:25 PT · Issue #12 implemented and fully reproduced locally after `23bcb5d` · next issue: **#13**
 
 ## 1. Project in brief
 
@@ -25,8 +25,8 @@ DATA 255 (Section 22, Fall 2026) term project, Group 2: Drashti Shah, Viraat Cha
 | Data download | `scripts/download_meccano.py` (standard library only; macOS / Windows / Linux) |
 | Annotations | `data/annotations/` (git-ignored) |
 | Cached features | `data/features/<video>.npy` (frames × 2048, float16) + `<video>.json`; 20 videos, 301,054 frames, 1.1 GB (git-ignored) |
-| Notebooks | `01_feature_extraction.ipynb` (done), `02_experiments.ipynb` (sections 1–4 done), `03_audit.ipynb` (not started) |
-| Results | `results/` (audit tables, figures, `feature_extraction/`, later `runs/`, `predictions/`, `summary.csv`); `results_smoke/` is git-ignored |
+| Notebooks | `01_feature_extraction.ipynb` (done), `02_experiments.ipynb` (sections 1–8, Experiments A–C done), `03_audit.ipynb` (not started) |
+| Results | `results/` (audit tables, 120 run records and prediction files, summary and Experiment A–C tables/figures); `results_smoke/` is git-ignored |
 | Plan and tasks | `docs/ACTION_PLAN.md`, GitHub issues #1–#18 in milestones M1–M4 |
 | Data provenance | `docs/DATA.md` (sources, sizes, CRC-32, terms) |
 
@@ -59,6 +59,7 @@ DATA 255 (Section 22, Fall 2026) term project, Group 2: Drashti Shah, Viraat Cha
 | #7 follow-up: train on the Apple GPU | PR (branch `issue-7-gpu-training`) | `train.device: mps` (falls back to cuda, then cpu); data order and frame shuffles still drawn on the CPU; best checkpoint copied to CPU; run records store `device`. Benchmark: LSTM 16 frames 0.94 s vs 2.49 s per 40-step epoch (2.5×), 8 frames 0.51 vs 1.27 s, single frame unchanged. Same-seed repeat on MPS is identical (0.1356 twice). |
 | #10 Experiment A | PR for #10 | 60 main runs on MPS (12 single frame + 48 ordered LSTM), 12.5 min. Test class-mean Top-5: single frame 0.186 / 0.166 / 0.171 / 0.148 at τa 0.25 / 0.5 / 1 / 2 s; best LSTM 0.217 (4 s) / 0.188 (1 s) / 0.181 (4 s) / 0.164 (2 s). Non-monotonic: the 2 s window dips at τa ≤ 1 s. H2: beyond about 1 s, gains are within seed SD at 3 of 4 horizons. Files: `results/summary.csv`, `expA_window_steps.csv`, `expA_window_pairs.csv`, `expA_saturation.csv`, `figures/expA_history_length.png`; statistics helpers `compare()`, `seed_rids()`, `test_hits()`. |
 | #11 Experiment B | PR for #11 | 48 shuffled-order LSTM runs on MPS, 12 min. Ordered beats shuffled by more than the pooled SD in 9/16 conditions (CI above 0 in 6, below 0 in 1: τa 0.5 s, W 0.5 s). At τa 0.25 s the gap widens with the window (+0.044 at 4 s), and the shuffled LSTM stays within ±0.02 of the single frame everywhere, so the gain over a single frame comes mainly from frame order. 16 uncorrected comparisons: descriptive. Files: `results/expB_order.csv`, `figures/expB_frame_order.png`. |
+| #12 Experiment C | current work after `23bcb5d` | No new training: all 16 ordered-LSTM vs single-frame comparisons are recomputed from the saved float16 predictions. Gain exceeds pooled seed SD in 10/16 conditions; CI is above zero in 5 and below zero in 0. Best-window gains at τa 0.25 / 0.5 / 1 / 2 s are +0.029 / +0.022 / +0.010 / +0.016, so ordered history often helps but the gain does **not** grow with horizon. ResNet-50 at 400×224 is 14.698 GFLOPs/frame under the documented conv/linear convention. The verified full-notebook MPS comparison has full recomputation growing about 8.85→106.96 ms from 1→16 frames while streaming stays about 8.85–9.46 ms. CPU threads are pinned to 4; the nonlinear 16-frame CPU result is retained as the documented Apple/PyTorch NNPACK anomaly. Files: `results/expC_h1.csv`, `expC_cost.csv`, `expC_latency_raw.csv`, `figures/expC_horizon.png`, `figures/expC_accuracy_latency.png`. |
 
 All branches are kept: `issue-1-environment`, `issue-3-features`, `issue-4-audit`, `issue-5-samples`, `issue-6-metrics`, `issue-7-training`, `issue-8-single-frame`, `issue-9-lstm`, `issue-7-gpu-training`, `issue-10-exp-a`, `issue-11-exp-b`.
 
@@ -74,19 +75,22 @@ All branches are kept: `issue-1-environment`, `issue-3-features`, `issue-4-audit
 - **Merge style:** squash. Dhruv may prefer merge commits; ask if unsure.
 - **Notebook size:** `02_experiments.ipynb` is now over 200 KB; when reading it with a size-limited file reader, raise the limit or the JSON will be cut off.
 - **LSTM selection caveat:** the chosen LSTM setting wins on a one-epoch validation peak; the runner-up is within noise. The pre-declared rule was kept; seeds will show the spread. Do not re-tune after seeing test results.
-- **No test predictions exist yet** (only `stage="tune"` runs). The first test scoring happens in #10.
 - **Two H2 readings are reported.** The step rule written before the runs (first failing step) is misleading when the curve dips, so the proposal-faithful reading (shortest window that no longer window beats by > pooled SD) is reported next to it. Both are in the notebook; neither replaces the other.
-- **Test predictions now exist** for all 60 Experiment A runs. Do not change hyperparameters or selection rules from here on.
+- **Test predictions exist** for all 108 main runs (12 single, 48 ordered LSTM, 48 shuffled LSTM). Experiment C reuses them; do not change hyperparameters, selection rules or evaluation definitions.
+- **Metric provenance:** run JSON metrics were computed on float32 probabilities before predictions were saved as float16. Recomputing from the committed float16 files changes test class-mean Top-5 by up to 0.0032 in one seed. Experiment C consistently uses the saved predictions, as the future audit notebook must; `summary.csv` and the Experiment A/B figures still use run-record values and should be reconciled in #13/#15 without changing the metric definition.
 - **Pushing large commits:** prediction files make some commits about 25 MB, and one push failed with an SSL error. Push with `git -c http.version=HTTP/1.1 -c http.postBuffer=524288000 push` and retry; verify with `git ls-remote` before opening the PR.
 - **Count CI directions separately** (`ci_low > 0` vs `ci_high < 0`); `ci_excludes_0` alone mixes better and worse.
+- **Cost convention (#12):** multiply and add count as two FLOPs; convolution/linear/LSTM matrix operations are counted, while normalisation, activations, pooling, softmax and memory operations are not. Latency is model forward only (batch 1, inputs already resized/normalised), 5 warm-ups + 30 repeats, with MPS synchronisation. CPU intra-op threads are explicitly pinned and asserted to equal 4 immediately before profiling. Full recompute encodes every window frame; streaming encodes one new frame and reuses cached ResNet features.
+- **CPU scaling anomaly (#12):** focused Apple-CPU diagnostics reproduced ResNet-50 latency of about 27.4/46.8/90.4/173/2,274 ms at frame batches 1/2/4/8/16. Batch 16 switches to `aten::_nnpack_spatial_convolution`; disabling NNPACK reduces it to about 334–350 ms. Keep the original default-backend measurement and label it platform/backend specific. The deployment conclusion relies primarily on the regular MPS scaling.
 
 ## 6. Next steps (in order)
 
-1. **#12 Experiment C:** H1, i.e. each LSTM window vs the single frame per horizon with `compare()` (does the gain grow with τa?); horizon curves; cost per window: frames, parameters, FLOPs (ResNet-50 at 400×224 per frame plus head), training time (main runs, all on MPS), latency at batch 1 on MPS and CPU, full recompute (encode all frames) vs streaming (encode one new frame, reuse cached features); accuracy-vs-latency plot.
-2. **#13** seed statistics write-up (per-seed tables, pooled SD, bootstrap, why no t-test on 3 seeds, multiple-comparison caveat) → **#14** error analysis (the 2 s dip; class-mean vs accuracy trade-off; small parts, tools, rare classes, motion; frames from one re-downloaded test video) → **#15** `03_audit.ipynb` → **#17** README results and figures.
+1. **#13** seed statistics write-up: consolidate per-seed tables, pooled SD and paired bootstrap results across A–C; explain why no t-test is appropriate with 3 seeds; add the multiple-comparison caveat; reconcile float32 run-record summaries with the committed float16 prediction source of truth.
+2. **#14** error analysis (the 2 s dip; class-mean vs accuracy trade-off; small parts, tools, rare classes, motion; frames from one re-downloaded test video) → **#15** `03_audit.ipynb` → **#17** README results and figures.
 3. **#16** needs a teammate who did not write the component; **#18** only if time allows.
 
 ## 7. Open items
 
 - A Windows teammate should run `py scripts/download_meccano.py --videos 0009` and report on #2.
 - Cross-member reproduction (#16) cannot be done by the original author.
+- **Full local reproduction passed (2026-11-23):** this Desktop clone reconstructed and CRC-verified all 20 videos, validated 8,857 annotations and 301,054 frames, regenerated all 20 float16 feature caches, then executed notebooks 01 and 02 end to end with the dedicated `.venv` kernel. All cells passed; all 120 run-record and 120 prediction hashes remained unchanged. The local `data/` cache and generated standardisation tensor remain git-ignored.
