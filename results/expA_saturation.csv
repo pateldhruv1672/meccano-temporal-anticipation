@@ -1,5 +1,5 @@
 horizon_s,first_failing_step_rule,best_window_s,shortest_window_no_later_window_beats_by_sd,same_by_bootstrap_ci_low_above_0
 0.25,1.0,4.0,1.0,1.0
-0.5,1.0,1.0,1.0,1.0
+0.5,1.0,4.0,1.0,1.0
 1.0,0.5,4.0,4.0,1.0
 2.0,0.5,2.0,1.0,0.5
