@@ -1,0 +1,33 @@
+section,check,status,details
+environment,runtime_and_provenance,PASS,Python 3.11.15; torch 2.15.0; torchvision 0.29.2; device mps; commit f936905
+environment,frozen_artifact_inventory,PASS,120 run JSONs; 120 prediction NPZs; config and hparams hashed
+dataset,released_split_and_leakage,PASS,11/2/7 disjoint train/val/test videos; membership matches release
+dataset,samples_and_duplicates,PASS,"5,042/976/2,810 eligible samples after 5/0/3 exact duplicate copies"
+dataset,class_coverage_and_imbalance,PASS,"61 classes; val absent 5; test absent 1; train max/min 1,157/2 (578.5:1)"
+dataset,feature_and_frame_alignment,PASS,"20 float16 frame×2048 caches; 301,054 frames; every last annotation within decoded frames"
+experiments,frozen_grid,PASS,"108 unique main runs: 12 single, 48 ordered LSTM, 48 shuffled LSTM; four horizons/windows and three seeds"
+experiments,tuning_separation,PASS,12 hparams-referenced CPU tuning runs; validation predictions only; historical pre-MPS config hash retained
+experiments,prediction_integrity,PASS,"120 float16 NPZs finite, aligned, complete; maximum probability-sum error 0.0003819"
+metrics,stable_ranking,PASS,hand-made ties pass; lower class ID wins; Top-1/Top-5 behavior verified
+metrics,canonical_recomputation,PASS,228 saved splits recomputed; all 36 summary conditions and all 12 tuning primary selection metrics match
+metrics,float16_provenance,PASS,24/108 main test metrics differ from historical float32 run values; maximum 0.003194444444444
+provenance_note,tuning_secondary_metrics,NOTE,"one selected LSTM tuning run has historical float32 secondary deltas: cm-Top-1 -0.000330688, Top-1 accuracy -0.00102459; primary selection metric unchanged"
+experiment_A,window_statistics,PASS,16 canonical means/SDs and all 24 pooled-SD pairings match stored artifacts
+experiment_A,non_monotonic_two_second_dip,PASS,W=2 s dips at horizons <=1 s; at 0.5 s it is 0.013005/0.013111 below W=1/W=4 s
+experiment_A,h2_and_near_tie,PASS,qualified diminishing returns; W=4 minus W=1 at 0.5 s = 0.000105184216 (effective near tie)
+experiment_B,ordering_comparisons,PASS,16 ordered-vs-shuffled means/SD thresholds match; 9/16 gains exceed pooled seed SD
+experiment_C,h1_comparisons,PASS,16 ordered-LSTM-vs-single comparisons match; 10/16 exceed pooled seed SD; best gain does not strengthen with horizon
+experiment_C,cost_and_latency_protocol,PASS,"5 cost rows and 900 raw timings aggregate exactly; 5 warmups, 30 repeats, CPU threads=4; timing not rerun"
+statistics,pooled_seed_sd,PASS,"30/56 gains exceed the descriptive threshold: A 11/24, B 9/16, C 10/16"
+statistics,paired_bootstrap,PASS,"2,000 paired sample-index replicates reproduce 17 above/37 containing/2 below zero"
+statistics,limitations,PASS,3 seeds; within-video dependence unmodelled; 56 uncorrected comparisons; no formal significance claim
+error_analysis,broad_two_second_dip,PASS,at 0.5 s: W2-W1=-0.013005 across 27 lower classes; W2-W4=-0.013111 across 26
+error_analysis,frequency_and_accuracy,PASS,frequency-recall Spearman range 0.718 to 0.875; ordinary/class-mean reversal reproduced
+error_analysis,horizon_and_confusions,PASS,"ordered W4: 36 classes degrade, 11 improve, 13 tie from 0.25 to 2 s; 422 retained confusion rows verified"
+error_analysis,qualitative_scope,PASS,6 deterministically selected examples; manual claims explicitly descriptive and non-causal
+integrity,frozen_hashes,PASS,120/120 run and 120/120 prediction hashes unchanged; config and hparams unchanged
+integrity,data_isolation,PASS,"Git tracks no files under data/; audit creates no frames, features, runs, or predictions"
+provenance_note,runtime_version,NOTE,local audit uses Python 3.11.15 rather than the original documented 3.12.6; all canonical recomputations still match
+provenance_note,historical_tuning_config,NOTE,12 CPU tuning records retain their earlier config hash and predate the top-level device field (CPU remains in env.train_device); all 108 main records match the current config hash
+provenance_note,float32_proxy_serialization,NOTE,Issue 14 entropy/probability proxies match within 1e-7; maximum observed entropy delta is below 1e-7 and does not affect metric claims
+overall,repository_audit,PASS,All mandatory assertions passed; scientific conclusions are supported with documented qualifications.
