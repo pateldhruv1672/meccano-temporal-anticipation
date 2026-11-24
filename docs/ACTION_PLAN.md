@@ -42,7 +42,7 @@ Every task is a GitHub issue. Milestones follow the proposal's four phases. Impl
 | #13 | Seed reliability and statistics | M3 | Dhruvkumar Patel | #10, #11, #12 |
 | #14 | Error analysis and qualitative examples | M3 | Dhruvkumar Patel | #13 |
 | #15 | Audit notebook: recompute every reported number | M4 | Dhruvkumar Patel | #13, #14 |
-| #16 | Cross-member reproduction of a key result | M4 | A member who did not write the component (proposal: Resources) | #15 |
+| #16 | Cross-member reproduction of a key result (**procedure prepared; independent execution pending**) | M4 | A member who did not write the component (proposal: Resources) | #15 |
 | #17 | Figures, README results, report and presentation | M4 | All members | #13, #14, #15 |
 | #18 | Stretch: lightweight Transformer over the window | M4 | Any member, only if time allows | #10 |
 
@@ -70,6 +70,7 @@ Every task is a GitHub issue. Milestones follow the proposal's four phases. Impl
 - `notebooks/01_feature_extraction.ipynb`: executed, with extraction logs and alignment checks
 - `notebooks/02_experiments.ipynb`: audit, samples, models, all experiments, statistics, cost and error analysis, every table and figure as output
 - `notebooks/03_audit.ipynb`: independently recomputes reported results from frozen artifacts; it never trains, tunes, or rewrites predictions
+- `scripts/reproduce_expc_w4_h025.py` + `docs/REPRODUCTION.md`: fast no-data Experiment C reproduction prepared for an independent teammate; preparation is not completion
 - `configs/experiments.yaml`: the single source of experiment settings
 - `results/`: run records, predictions, `summary.csv`, figures
 
@@ -81,4 +82,4 @@ Every task is a GitHub issue. Milestones follow the proposal's four phases. Impl
 | 30 GB free disk | Never store the 11.9 GB zip; delete each video after encoding |
 | 16 GB memory | Features kept as float16 (about 1.5 GB); batches gathered on the fly |
 | Validation set is only 2 videos | Use it only for coarse choices; report seed variation; test once |
-| Cross-member reproduction (#16) | Needs a teammate who did not write the component; cannot be automated |
+| Cross-member reproduction (#16) | Procedure is prepared, but completion requires genuine output from a teammate who did not write the component |

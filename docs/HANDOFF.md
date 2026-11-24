@@ -2,7 +2,7 @@
 
 > **Keep this file current.** Update it in every PR (what changed, the current state, what comes next) and at the end of every work session, so the next session can continue without re-reading the history. Newest state first; keep it precise (paths, commits, numbers), not a diary.
 
-**Last updated:** 2026-11-23 · Issue #15 implemented and independently audited after `f936905` · next issue: **#16**
+**Last updated:** 2026-11-23 · Issue #16 reproduction procedure prepared after `ac7570c`; genuine independent teammate execution is still pending
 
 ## 1. Project in brief
 
@@ -29,6 +29,7 @@ DATA 255 (Section 22, Fall 2026) term project, Group 2: Drashti Shah, Viraat Cha
 | Results | `results/` (audit tables, 120 run records and prediction files, canonical summary, Experiment A–C tables/figures, provenance, reliability, error-analysis artifacts, `audit_summary.csv`); `results_smoke/` is git-ignored |
 | Plan and tasks | `docs/ACTION_PLAN.md`, GitHub issues #1–#18 in milestones M1–M4 |
 | Data provenance | `docs/DATA.md` (sources, sizes, CRC-32, terms) |
+| Cross-member reproduction | `scripts/reproduce_expc_w4_h025.py`, instructions in `docs/REPRODUCTION.md`; prepared but **not yet independently executed** |
 
 **Machine:** MacBook Pro, Apple M5 (10 cores), 16 GB RAM, macOS 26.5.1, about 27 GB free disk. `ffmpeg` and `gh` (logged in as `pateldhruv1672`) are installed.
 
@@ -90,15 +91,16 @@ All branches are kept: `issue-1-environment`, `issue-3-features`, `issue-4-audit
 - **Qualitative protocol (#14):** seed 0 and six contrast categories were fixed first; candidates were selected nearest the median ground-truth-rank contrast with a stable sample-index tie-break and a new video where possible. Manual visual fields are explicitly descriptive and non-causal. The six reviewed examples support fine-part ambiguity and occlusion in individual cases; only two show visible viewpoint change, which is insufficient for a systematic camera-motion claim.
 - **Independent audit (#15):** `03_audit.ipynb` is intentionally separate from notebook 02 and has no model, optimizer, training, tuning, prediction-writing, or timing code. It recomputes from annotations and saved float16 predictions, asserts all important invariants, and writes only `results/audit_summary.csv`.
 - **Audit provenance notes (#15):** all 108 main records match the current config hash. The 12 validation-only CPU tuning records preserve their older config hash and predate the top-level `device` field (`env.train_device` still records CPU). In one selected LSTM tuning row, historical float32 class-mean Top-1 and Top-1 accuracy differ from saved-float16 recomputation by −0.000330688 and −0.00102459; the class-mean Top-5 selection metric is identical, so model selection is unaffected. Issue #14 probability proxies match within `1e-7` float32 serialization tolerance.
+- **Issue #16 preparation is not reproduction:** the standalone script recomputes Experiment C at W=4 s, τa=0.25 s from six committed NPZ files, checks exact seed/aggregate values against canonical CSVs, needs no data/GPU/training, and passed a developer self-test in under one second. This does **not** satisfy the proposal until a teammate who did not write the component sends their identity, commit, environment, complete output, and PASS/FAIL.
 
 ## 6. Next steps (in order)
 
-1. **#16** cross-member reproduction by a teammate who did not write the selected component.
-2. **#17** update the README with final results and figures.
+1. **#16 remains open:** give `docs/REPRODUCTION.md` and the exact committed revision to an eligible teammate; retain their genuine output.
+2. After independent reproduction succeeds, **#17** updates the README with final results and figures.
 3. **#18** only if time allows.
 
 ## 7. Open items
 
 - A Windows teammate should run `py scripts/download_meccano.py --videos 0009` and report on #2.
-- Cross-member reproduction (#16) cannot be done by the original author.
+- Cross-member reproduction (#16) is prepared but pending. The developer self-check is not acceptable evidence; completion requires an eligible teammate's genuine output.
 - **Full local reproduction passed (2026-11-23):** this Desktop clone reconstructed and CRC-verified all 20 videos, validated 8,857 annotations and 301,054 frames, regenerated all 20 float16 feature caches, then executed notebooks 01 and 02 end to end with the dedicated `.venv` kernel. All cells passed; all 120 run-record and 120 prediction hashes remained unchanged. The local `data/` cache and generated standardisation tensor remain git-ignored.
