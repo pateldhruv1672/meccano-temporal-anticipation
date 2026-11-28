@@ -46,11 +46,14 @@ contributions/haritha/
   verify/smoke_metrics.py         limited smoke check of the metrics on 3 real runs
   tests/test_metrics.py           26 unittest cases for verify/metrics.py
   docs/METRIC_VERIFICATION.md     metric definitions, test and smoke-check results
+  verify/experiment_a.py          Experiment A verification (HARI-01)
+  docs/EXPERIMENT_A_VERIFICATION.md  method, agreement, verified values, limitations
   docs/ARTIFACT_INTEGRITY_REPORT.md      M02 checks, float16 ties, sample-alignment limits
   results/source_artifact_manifest.csv   SHA-256 of 265 original team artifacts
   results/artifact_inventory.csv         one row per run (120): metadata, shapes, ties, status
   results/artifact_integrity_summary.json  grid counts and check outcomes
   results/metric_smoke_verification.csv    smoke-check comparisons (42 rows)
+  results/expA_*.csv                       per-run, condition, pairwise, agreement, discrepancies
   notebooks/  figures/            added in later milestones
 ```
 
@@ -70,15 +73,21 @@ the original team artifacts.
 - Smoke check on 3 runs: matches the team's float16 class-mean Top-5 values 6/6 exactly, and the pre-serialization float32 run records 34/36. The 2 differences are explained by one float16 Top-1 tie.
 - See [docs/METRIC_VERIFICATION.md](docs/METRIC_VERIFICATION.md).
 
-**Not yet done:** Experiment A/B recomputation across the full grid (M05 onward) and every
-analysis listed in the scope document.
+**Done (M05, HARI-01):** Experiment A verified from the saved predictions: 48 ordered-LSTM runs plus 12 single-frame reference runs, on validation and test.
+- Every team value derived from the float16 predictions is reproduced: `summary.csv`, the step and pair tables, the Experiment A rows of `seed_statistics.csv` and `bootstrap_reliability.csv` (all 24 bootstrap intervals bit-exact), and `metric_provenance.csv`.
+- The only differences beyond 1e-12 are 67 of 720 comparisons against the float32 run records. All are explained by float16 ties involving the true class.
+- Configuration is identical across windows.
+- See [docs/EXPERIMENT_A_VERIFICATION.md](docs/EXPERIMENT_A_VERIFICATION.md).
+
+**Not yet done:** the 2 s dip, validation-versus-test comparison, Experiment B, per-class analysis
+and H2 (M06 onward).
 
 ## Planned workflow
 
 | Milestones | Work |
 |---|---|
 | M02–M04 (done) | Artifact inventory and integrity, my own metric code, tests with edge cases |
-| M05–M08 | Experiment A verification, validation vs test, 2 s dip and seed consistency, sample-level flips |
+| M05 (done)–M08 | Experiment A verification, validation vs test, 2 s dip and seed consistency, sample-level flips |
 | M09–M11 | Experiment B verification, final-frame recency confound, per-class order sensitivity |
 | M12 | H2 diminishing-returns contrast |
 | M13–M16 | Executed notebook, LSTM methodology, report sections, final integrity checks |
@@ -100,4 +109,5 @@ Reproduce from the repository root with the existing environment:
 .venv/bin/python -I contributions/haritha/verify/artifacts.py          # M02 inventory + integrity (NumPy, PyYAML)
 .venv/bin/python -I -B -m unittest discover -s contributions/haritha/tests -v   # M04 metric tests
 .venv/bin/python -I -B contributions/haritha/verify/smoke_metrics.py   # M03 real-artifact smoke check
+.venv/bin/python -I -B contributions/haritha/verify/experiment_a.py    # M05 Experiment A verification
 ```
