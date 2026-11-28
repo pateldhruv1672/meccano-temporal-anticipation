@@ -95,11 +95,11 @@ does not decide between them.
 
 ## 5. A control that would separate the two (future work; not implemented)
 
-- **Latest-frame-preserving shuffle.** Permute only frames 1…T−1 and keep the most recent frame at position T. Comparing ordered with this control measures the order of earlier context with recency held fixed. Comparing this control with the full shuffle measures the contribution of the final-frame position.
+- **Latest-frame-preserving shuffle.** Permute only frames 1…T−1 and keep the most recent frame at position T. Comparing ordered with this control would help isolate the order of earlier context with recency held fixed, provided the random-stream issue below is also addressed. Comparing this control with the full shuffle would estimate the contribution of the final-frame position, under the same condition.
 - **Supporting variants:**
   - a *reversed-order* condition (deterministic, newest first);
   - a *last-frame-only* reference, which already exists as the single-frame model, though with a different head.
-- **Requirements:** each control needs new training runs with the same configuration and seeds. Ideally it would also use a separate generator for frame shuffles, so batch order does not diverge from the ordered run. This is outside the agreed scope (no retraining) and is recommended for future work only.
+- **Requirements:** each control needs new training runs with the same configuration and seeds. It must also draw frame shuffles from a separate random stream, so that training batch order and other generator-dependent choices stay identical to the ordered run. Otherwise the pair again differs in more than one way (§3). This is outside the agreed scope (no retraining) and is recommended for future work only.
 
 ## 6. Limitations
 

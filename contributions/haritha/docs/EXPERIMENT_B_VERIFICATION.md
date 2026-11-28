@@ -74,13 +74,13 @@ The selected best epoch differs between paired runs (5–26 ordered, 5–24 shuf
 
 | Measure | Result |
 |---|---|
-| Ordered seed mean above shuffled | 13 |
+| Ordered seed mean above shuffled | 13 (the other 3 have negative mean differences: τa 0.5 s at W 0.5 s, −.0144, and W 1 s, −.0003; τa 1 s at W 0.5 s, −.0067) |
 | Difference exceeds the pooled seed SD | 9 |
 | Bootstrap CI | above zero in 6, contains zero in 9, below zero in 1 (τa 0.5 s, W 0.5 s) |
 | All 3 seeds ordered higher | 5 |
 | All 3 seeds shuffled higher | 2 (τa 0.5 and 1 s at W 0.5 s, where T = 2) |
 
-These match the team's reported 9/16 and 6/9/1. They are 16 uncorrected, descriptive comparisons.
+Three conditions have a negative mean difference (shuffled higher), but only one, τa 0.5 s at W 0.5 s, has a bootstrap interval entirely below zero. The other two intervals contain zero. These counts match the team's reported 9/16 and 6/9/1. They are 16 uncorrected, descriptive comparisons.
 
 ## Limitations
 

@@ -57,6 +57,8 @@ contributions/haritha/
   verify/frame_order.py           M10 replay of the shuffle's random streams (no training)
   verify/order_class_analysis.py  M11 per-class ordered-vs-shuffled seed consistency (HARITHA-04)
   docs/EXPERIMENT_B_VERIFICATION.md, docs/FRAME_ORDER_METHODOLOGY.md, docs/PER_CLASS_ORDER_ANALYSIS.md
+  verify/hypothesis_h2.py         M12 exploratory diminishing-returns analysis for H2 (HARITHA-04)
+  docs/HYPOTHESIS_H2_ANALYSIS.md  H2 definitions, results, evidence for/against, conclusion
   docs/ARTIFACT_INTEGRITY_REPORT.md      M02 checks, float16 ties, sample-alignment limits
   results/source_artifact_manifest.csv   SHA-256 of 265 original team artifacts
   results/artifact_inventory.csv         one row per run (120): metadata, shapes, ties, status
@@ -67,8 +69,9 @@ contributions/haritha/
   results/window_dip_*.csv                 dip per seed, class stability, support bins
   results/window_prediction_flips.csv, results/within_window_seed_churn.csv
   results/expB_*.csv, results/frame_order_*.csv   M09-M11 tables
-  tests/test_*.py                 54 unittest cases (metrics + analysis helpers)
-  figures/*.png                   M06-M11 figures
+  results/h2_*.csv                M12 contrasts per seed and per horizon
+  tests/test_*.py                 60 unittest cases (metrics + analysis helpers)
+  figures/*.png                   M06-M12 figures
   notebooks/                      added in a later milestone
 ```
 
@@ -118,7 +121,14 @@ the original team artifacts.
 - Reproducibility rises with test support.
 - No claim that any action inherently requires order. See [docs/PER_CLASS_ORDER_ANALYSIS.md](docs/PER_CLASS_ORDER_ANALYSIS.md).
 
-**Not yet done:** the H2 contrast (M12), the executed notebook (M13) and the report sections (M14–M16).
+**Done (M12, HARITHA-04, exploratory, not pre-registered):** H2 diminishing-returns analysis on the verified Experiment A predictions.
+- The first doubling of history (0.5 → 1 s) helps at every horizon, with its interval above zero at τa 0.25 and 0.5 s.
+- The contrast D = gain(0.5→1 s) − gain(2→4 s) is indistinguishable from zero at every horizon on test and validation. Its bootstrap intervals all contain zero, and with 3 seeds the sign-flip reference cannot go below 1/8.
+- The last doubling gains about as much as the first at 3 of 4 horizons, and the curves are non-monotone.
+- Diminishing returns hold only per added second, which the doubling design largely implies.
+- **H2 is neither confirmed nor refuted.** See [docs/HYPOTHESIS_H2_ANALYSIS.md](docs/HYPOTHESIS_H2_ANALYSIS.md).
+
+**Not yet done:** the executed notebook (M13) and the report sections (M14–M16).
 
 ## Planned workflow
 
@@ -127,7 +137,7 @@ the original team artifacts.
 | M02–M04 (done) | Artifact inventory and integrity, my own metric code, tests with edge cases |
 | M05–M08 (done) | Experiment A verification, validation vs test, 2 s dip and seed consistency, sample-level flips |
 | M09–M11 (done) | Experiment B verification, final-frame recency confound, per-class order sensitivity |
-| M12 | H2 diminishing-returns contrast |
+| M12 (done) | H2 diminishing-returns contrast |
 | M13–M16 | Executed notebook, LSTM methodology, report sections, final integrity checks |
 
 ## Reproducibility principles
@@ -145,7 +155,7 @@ Reproduce from the repository root with the existing environment:
 ```bash
 .venv/bin/python -I contributions/haritha/verify/provenance.py check   # source files unchanged (standard library)
 .venv/bin/python -I contributions/haritha/verify/artifacts.py          # M02 inventory + integrity (NumPy, PyYAML)
-.venv/bin/python -I -B -m unittest discover -s contributions/haritha/tests -v   # all unit tests (54)
+.venv/bin/python -I -B -m unittest discover -s contributions/haritha/tests -v   # all unit tests (60)
 .venv/bin/python -I -B contributions/haritha/verify/smoke_metrics.py   # M03 real-artifact smoke check
 .venv/bin/python -I -B contributions/haritha/verify/experiment_a.py    # M05 Experiment A verification
 .venv/bin/python -I -B contributions/haritha/verify/validation_test.py # M06 (needs M05 outputs)
@@ -154,4 +164,5 @@ Reproduce from the repository root with the existing environment:
 .venv/bin/python -I -B contributions/haritha/verify/experiment_b.py    # M09 Experiment B verification
 .venv/bin/python -I -B contributions/haritha/verify/frame_order.py     # M10 shuffle replay (CPU torch RNG only)
 .venv/bin/python -I -B contributions/haritha/verify/order_class_analysis.py  # M11 (needs M09 outputs)
+.venv/bin/python -I -B contributions/haritha/verify/hypothesis_h2.py   # M12 (needs M05 outputs)
 ```

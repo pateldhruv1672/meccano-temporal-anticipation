@@ -109,7 +109,7 @@ Rare-class recall moves in steps of 1/n and is often 0 under both orders, so rar
 
 ## Unresolved
 
-- Separating order from recency needs a latest-frame-preserving control (M10, future work).
+- A latest-frame-preserving control would help separate order from recency (M10, future work). Such a control must also use a separate random stream for frame shuffles, so that training batch order does not diverge from the ordered run.
 - Effects for rare classes cannot be estimated reliably from 2–9 test samples.
 - The dependence of samples within the 7 test videos is not modelled (no video IDs).
 
