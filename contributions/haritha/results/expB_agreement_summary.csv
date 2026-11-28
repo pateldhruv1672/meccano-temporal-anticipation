@@ -1,0 +1,7 @@
+source,expected,comparisons,exact,within_1e-12,beyond_1e-12,max_abs_difference
+bootstrap_reliability.csv,exact,64,64,0,0,0
+expB_order.csv,exact,160,160,0,0,0
+metric_provenance_float16,exact,192,192,0,0,0
+run_record_float32,float32 pre-serialization,1152,1075,0,77,0.0035714285714286143
+seed_statistics.csv,exact,256,256,0,0,0
+summary.csv,exact,192,147,45,0,1.1102230246251565e-16

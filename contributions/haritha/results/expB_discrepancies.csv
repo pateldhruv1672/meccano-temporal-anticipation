@@ -1,0 +1,123 @@
+source,key,field,mine,reference,abs_difference,classification
+run_record_float32,main_lstm_w0.5_h0.25_ordered_s2:test,cm_top5_recall,0.17607296462627067,0.17612655519433068,5.3590568060007948e-05,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w0.5_h0.25_ordered_s2:test,top5_acc,0.44590747330960856,0.44626334519572952,0.00035587188612096199,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w0.5_h0.5_ordered_s0:test,cm_top5_recall,0.17489451155146882,0.17401731856901265,0.00087719298245617083,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w0.5_h0.5_ordered_s0:test,top5_acc,0.35231316725978645,0.35195729537366549,0.00035587188612096199,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w0.5_h0.5_ordered_s1:val,cm_top5_recall,0.22040910533435412,0.22078112914387793,0.0003720238095238082,float32 record vs saved float16: consistent with 2 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w0.5_h0.5_ordered_s1:val,top5_acc,0.44672131147540983,0.44774590163934425,0.0010245901639344135,float32 record vs saved float16: consistent with 2 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w0.5_h0.5_ordered_s2:val,cm_top5_recall,0.228078048453869,0.23164947702529762,0.0035714285714286143,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w0.5_h0.5_ordered_s2:val,top5_acc,0.44672131147540983,0.44774590163934425,0.0010245901639344135,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w0.5_h0.5_ordered_s2:test,cm_top1_recall,0.039289409502164648,0.039404352030900286,0.00011494252873563843,float32 record vs saved float16: consistent with 2 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w0.5_h0.5_ordered_s2:test,top1_acc,0.19181494661921708,0.19217081850533807,0.00035587188612098974,float32 record vs saved float16: consistent with 2 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w0.5_h1.0_ordered_s1:test,cm_top5_recall,0.17309342252901147,0.17304973532936094,4.3687199650532804e-05,float32 record vs saved float16: consistent with 2 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w0.5_h1.0_ordered_s1:test,top5_acc,0.39181494661921706,0.39110320284697508,0.00071174377224197949,float32 record vs saved float16: consistent with 2 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w0.5_h1.0_ordered_s2:test,cm_top5_recall,0.15030381984922056,0.1509448454902462,0.00064102564102563875,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w0.5_h1.0_ordered_s2:test,top5_acc,0.43345195729537367,0.43380782918149469,0.0003558718861210175,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w1.0_h0.25_ordered_s1:val,cm_top5_recall,0.2714995722462708,0.2720948103415089,0.00059523809523809312,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w1.0_h0.25_ordered_s1:val,top5_acc,0.43545081967213117,0.43647540983606559,0.0010245901639344135,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w1.0_h0.25_ordered_s2:val,cm_top1_recall,0.053369688310743894,0.05326586771273726,0.00010382059800663479,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w1.0_h0.25_ordered_s2:val,top1_acc,0.16495901639344263,0.16393442622950818,0.0010245901639344412,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w1.0_h0.5_ordered_s0:test,cm_top5_recall,0.18290903011113724,0.182887186511312,2.1843599825238647e-05,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w1.0_h0.5_ordered_s0:test,top5_acc,0.36797153024911033,0.36761565836298932,0.0003558718861210175,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w1.0_h0.5_ordered_s1:test,cm_top1_recall,0.046173403809626874,0.046341936906422521,0.00016853309679564638,float32 record vs saved float16: consistent with 2 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w1.0_h0.5_ordered_s1:test,top1_acc,0.14234875444839859,0.14306049822064057,0.00071174377224197949,float32 record vs saved float16: consistent with 2 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w1.0_h0.5_ordered_s2:test,cm_top5_recall,0.19742283698281896,0.19893798849797045,0.0015151515151514972,float32 record vs saved float16: consistent with 2 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w1.0_h0.5_ordered_s2:test,top5_acc,0.47046263345195727,0.47081850533807829,0.0003558718861210175,float32 record vs saved float16: consistent with 2 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w1.0_h2.0_ordered_s0:val,cm_top5_recall,0.21920056478125255,0.21979580287649064,0.00059523809523809312,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w1.0_h2.0_ordered_s0:val,top5_acc,0.35040983606557374,0.35143442622950821,0.001024590163934469,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w1.0_h2.0_ordered_s2:test,cm_top5_recall,0.16850279034741975,0.1682382400828695,0.00026455026455024511,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w1.0_h2.0_ordered_s2:test,top5_acc,0.40427046263345195,0.40391459074733094,0.0003558718861210175,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w2.0_h0.25_ordered_s0:test,cm_top5_recall,0.19212142553117617,0.19196991037966099,0.00015151515151518025,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w2.0_h0.25_ordered_s0:test,cm_top1_recall,0.050735335292492592,0.050895591702749002,0.00016025641025640969,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w2.0_h0.25_ordered_s0:test,top1_acc,0.16120996441281138,0.1615658362989324,0.0003558718861210175,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w2.0_h0.25_ordered_s0:test,top5_acc,0.40925266903914592,0.4088967971530249,0.0003558718861210175,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w2.0_h0.5_ordered_s2:test,cm_top1_recall,0.038084008612006934,0.038062165012181688,2.1843599825245585e-05,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w2.0_h0.5_ordered_s2:test,top1_acc,0.13451957295373665,0.13416370106761566,0.00035587188612098974,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w2.0_h1.0_ordered_s0:val,cm_top1_recall,0.033200736019549877,0.03379597411478797,0.00059523809523809312,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w2.0_h1.0_ordered_s0:val,top1_acc,0.16598360655737704,0.16700819672131148,0.0010245901639344412,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w2.0_h1.0_ordered_s1:test,cm_top5_recall,0.16776766402051158,0.16774582042068634,2.1843599825238647e-05,float32 record vs saved float16: consistent with 2 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w2.0_h1.0_ordered_s1:test,cm_top1_recall,0.040623093793527729,0.040601250193702469,2.1843599825259463e-05,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w2.0_h1.0_ordered_s1:test,top1_acc,0.1512455516014235,0.15088967971530248,0.0003558718861210175,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w2.0_h1.0_ordered_s1:test,top5_acc,0.38861209964412813,0.38825622775800711,0.0003558718861210175,float32 record vs saved float16: consistent with 2 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w2.0_h2.0_ordered_s0:val,cm_top1_recall,0.026383373982926124,0.026319857722763525,6.3516260162599369e-05,float32 record vs saved float16: consistent with 2 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w4.0_h0.25_ordered_s0:val,cm_top5_recall,0.3174900649129479,0.31797269039557341,0.00048262548262550942,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w4.0_h0.25_ordered_s0:val,top5_acc,0.41495901639344263,0.41598360655737704,0.0010245901639344135,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w4.0_h0.25_ordered_s1:val,cm_top1_recall,0.064027326474640281,0.064232580990239624,0.00020525451559934293,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w4.0_h0.25_ordered_s1:val,top1_acc,0.17827868852459017,0.17930327868852458,0.0010245901639344135,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w4.0_h0.5_ordered_s0:test,cm_top5_recall,0.18683239776253002,0.18662914573000972,0.00020325203252030688,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w4.0_h0.5_ordered_s0:test,top5_acc,0.44056939501779357,0.44021352313167261,0.00035587188612096199,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w4.0_h2.0_ordered_s0:test,cm_top5_recall,0.15786081007717881,0.15884120223404155,0.00098039215686274161,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w4.0_h2.0_ordered_s0:test,top5_acc,0.37437722419928826,0.37473309608540928,0.0003558718861210175,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w4.0_h2.0_ordered_s1:test,cm_top5_recall,0.16130144453596665,0.16141638706470224,0.00011494252873558986,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w4.0_h2.0_ordered_s1:test,top5_acc,0.52491103202846978,0.52526690391459074,0.00035587188612096199,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w0.5_h0.25_shuffled_s0:test,cm_top1_recall,0.042964632377472251,0.043018222945532265,5.3590568060014887e-05,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w0.5_h0.25_shuffled_s0:test,top1_acc,0.17508896797153026,0.17544483985765125,0.00035587188612098974,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w0.5_h0.5_shuffled_s2:test,cm_top5_recall,0.17771086016318932,0.17768901656336406,2.1843599825266402e-05,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w0.5_h0.5_shuffled_s2:test,top5_acc,0.46405693950177934,0.46370106761565838,0.00035587188612096199,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w0.5_h2.0_shuffled_s2:val,cm_top5_recall,0.20588006739455467,0.20626000660428109,0.00037993920972642647,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w0.5_h2.0_shuffled_s2:val,top5_acc,0.39856557377049179,0.39959016393442626,0.001024590163934469,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w1.0_h0.25_shuffled_s0:test,cm_top5_recall,0.19532544442031169,0.19460080673915225,0.00072463768115943461,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w1.0_h0.25_shuffled_s0:test,top5_acc,0.43024911032028468,0.42989323843416372,0.00035587188612096199,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w1.0_h0.5_shuffled_s0:test,cm_top5_recall,0.18947274177333626,0.18958768430207187,0.00011494252873561761,float32 record vs saved float16: consistent with 3 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w1.0_h0.5_shuffled_s0:test,top5_acc,0.43629893238434164,0.43665480427046266,0.0003558718861210175,float32 record vs saved float16: consistent with 3 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w1.0_h0.5_shuffled_s1:test,cm_top1_recall,0.040607065018628062,0.040767321428884472,0.00016025641025640969,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w1.0_h0.5_shuffled_s1:test,top1_acc,0.2106761565836299,0.21103202846975089,0.00035587188612098974,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w2.0_h0.5_shuffled_s1:test,cm_top5_recall,0.1776306165149755,0.17760877291515023,2.1843599825266402e-05,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w2.0_h0.5_shuffled_s1:test,top5_acc,0.37580071174377222,0.37544483985765126,0.00035587188612096199,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w2.0_h2.0_shuffled_s0:test,cm_top5_recall,0.14880294405749797,0.14878110045767273,2.1843599825238647e-05,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w2.0_h2.0_shuffled_s0:test,top5_acc,0.37437722419928826,0.37402135231316724,0.0003558718861210175,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w4.0_h0.25_shuffled_s0:val,cm_top1_recall,0.051508908456647691,0.051405087858641049,0.00010382059800664173,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w4.0_h0.25_shuffled_s0:val,top1_acc,0.16393442622950818,0.16290983606557377,0.0010245901639344135,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w4.0_h0.25_shuffled_s0:test,cm_top5_recall,0.18599628718769254,0.18595259998804201,4.3687199650532804e-05,float32 record vs saved float16: consistent with 2 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w4.0_h0.25_shuffled_s0:test,top5_acc,0.46868327402135229,0.46797153024911031,0.00071174377224197949,float32 record vs saved float16: consistent with 2 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w4.0_h0.25_shuffled_s1:test,cm_top1_recall,0.037686206274303087,0.037664362674477841,2.1843599825245585e-05,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w4.0_h0.25_shuffled_s1:test,top1_acc,0.15907473309608541,0.15871886120996442,0.00035587188612098974,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w4.0_h1.0_shuffled_s0:test,cm_top1_recall,0.031606865934288172,0.031585022334462927,2.1843599825245585e-05,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w4.0_h1.0_shuffled_s0:test,top1_acc,0.15765124555160143,0.15729537366548044,0.00035587188612098974,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w4.0_h2.0_shuffled_s0:test,cm_top5_recall,0.1454424997926794,0.14525523387507641,0.00018726591760298561,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+run_record_float32,main_lstm_w4.0_h2.0_shuffled_s0:test,top5_acc,0.43167259786476869,0.43131672597864767,0.0003558718861210175,float32 record vs saved float16: consistent with 1 observed float16 tie(s) involving the true class
+summary.csv,ordered_w0.5_h0.5,cm_top5_sd,0.014683903246980852,0.014683903246980856,3.4694469519536142e-18,floating-point summation order (<= 1e-12)
+summary.csv,ordered_w0.5_h1.0,cm_top5_sd,0.011813779004404088,0.011813779004404093,5.2041704279304213e-18,floating-point summation order (<= 1e-12)
+summary.csv,ordered_w0.5_h2.0,cm_top5_sd,0.0077500254921178766,0.0077500254921178749,1.7347234759768071e-18,floating-point summation order (<= 1e-12)
+summary.csv,ordered_w1.0_h0.25,cm_top5_sd,0.0093816131692833274,0.0093816131692833326,5.2041704279304213e-18,floating-point summation order (<= 1e-12)
+summary.csv,ordered_w1.0_h0.25,cm_top1_mean,0.048618190678358007,0.048618190678357993,1.3877787807814457e-17,floating-point summation order (<= 1e-12)
+summary.csv,ordered_w1.0_h0.5,cm_top1_mean,0.04606985093617235,0.046069850936172357,6.9388939039072284e-18,floating-point summation order (<= 1e-12)
+summary.csv,ordered_w1.0_h1.0,cm_top5_sd,0.0036867674525815639,0.0036867674525815648,8.6736173798840355e-19,floating-point summation order (<= 1e-12)
+summary.csv,ordered_w1.0_h2.0,cm_top5_sd,0.0099634010776681707,0.0099634010776681672,3.4694469519536142e-18,floating-point summation order (<= 1e-12)
+summary.csv,ordered_w1.0_h2.0,top1_acc_mean,0.16109134045077106,0.16109134045077103,2.7755575615628914e-17,floating-point summation order (<= 1e-12)
+summary.csv,ordered_w2.0_h0.25,cm_top5_sd,0.01171136458145901,0.011711364581459015,5.2041704279304213e-18,floating-point summation order (<= 1e-12)
+summary.csv,ordered_w2.0_h0.5,cm_top5_sd,0.0027761019684666441,0.002776101968466648,3.903127820947816e-18,floating-point summation order (<= 1e-12)
+summary.csv,ordered_w2.0_h2.0,cm_top5_sd,0.0032765591873702032,0.0032765591873702071,3.903127820947816e-18,floating-point summation order (<= 1e-12)
+summary.csv,ordered_w4.0_h0.25,cm_top5_sd,0.011590909696563531,0.011590909696563519,1.214306433183765e-17,floating-point summation order (<= 1e-12)
+summary.csv,ordered_w4.0_h0.5,cm_top5_sd,0.011425828874037753,0.011425828874037751,1.7347234759768071e-18,floating-point summation order (<= 1e-12)
+summary.csv,ordered_w4.0_h0.5,cm_top1_mean,0.038933266370760854,0.038933266370760861,6.9388939039072284e-18,floating-point summation order (<= 1e-12)
+summary.csv,ordered_w4.0_h0.5,top5_acc_mean,0.38339264531435346,0.38339264531435352,5.5511151231257827e-17,floating-point summation order (<= 1e-12)
+summary.csv,ordered_w4.0_h1.0,cm_top5_sd,0.0091434574790262551,0.0091434574790262464,8.6736173798840355e-18,floating-point summation order (<= 1e-12)
+summary.csv,ordered_w4.0_h2.0,cm_top5_sd,0.0019098577996869244,0.0019098577996869263,1.951563910473908e-18,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w0.5_h0.25,cm_top5_sd,0.0023402590643774148,0.0023402590643774178,3.0357660829594124e-18,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w0.5_h0.5,cm_top5_mean,0.18631169164485639,0.18631169164485636,2.7755575615628914e-17,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w0.5_h0.5,cm_top5_sd,0.0074519257559831301,0.0074519257559831345,4.3368086899420177e-18,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w0.5_h0.5,top1_acc_mean,0.16346381969157769,0.16346381969157772,2.7755575615628914e-17,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w0.5_h1.0,cm_top5_sd,0.012883312644908858,0.012883312644908853,5.2041704279304213e-18,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w0.5_h2.0,cm_top5_mean,0.15010052737658552,0.15010052737658555,2.7755575615628914e-17,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w0.5_h2.0,cm_top5_sd,0.0040535664674396128,0.004053566467439625,1.214306433183765e-17,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w1.0_h0.25,cm_top5_sd,0.0071712979014178892,0.0071712979014178987,9.540979117872439e-18,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w1.0_h0.25,top5_acc_mean,0.42621589561091339,0.42621589561091344,5.5511151231257827e-17,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w1.0_h0.5,cm_top5_sd,0.0058368191279447937,0.0058368191279447893,4.3368086899420177e-18,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w1.0_h0.5,top5_acc_mean,0.47912218268090156,0.47912218268090151,5.5511151231257827e-17,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w1.0_h1.0,cm_top5_sd,0.005398330307062338,0.0053983303070623354,2.6020852139652106e-18,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w1.0_h1.0,top1_acc_mean,0.17829181494661925,0.17829181494661919,5.5511151231257827e-17,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w2.0_h0.25,cm_top5_sd,0.0049567142696530083,0.0049567142696530092,8.6736173798840355e-19,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w2.0_h0.25,top1_acc_mean,0.15990510083036774,0.15990510083036771,2.7755575615628914e-17,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w2.0_h0.5,top1_acc_mean,0.1871886120996441,0.18718861209964413,2.7755575615628914e-17,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w2.0_h1.0,cm_top5_sd,0.0030612377887289754,0.0030612377887289828,7.3725747729014302e-18,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w2.0_h1.0,top1_acc_mean,0.15741399762752073,0.15741399762752076,2.7755575615628914e-17,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w2.0_h2.0,cm_top5_sd,0.010833133999977654,0.010833133999977658,3.4694469519536142e-18,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w2.0_h2.0,top1_acc_mean,0.1755634638196916,0.17556346381969157,2.7755575615628914e-17,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w2.0_h2.0,top5_acc_mean,0.45349940688018986,0.4534994068801898,5.5511151231257827e-17,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w4.0_h0.25,cm_top5_sd,0.011964005924727232,0.011964005924727234,1.7347234759768071e-18,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w4.0_h0.5,cm_top5_sd,0.009337019358438026,0.0093370193584380225,3.4694469519536142e-18,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w4.0_h0.5,top1_acc_mean,0.17176749703440097,0.17176749703440095,2.7755575615628914e-17,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w4.0_h2.0,cm_top5_sd,0.01199099037159033,0.011990990371590333,3.4694469519536142e-18,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w4.0_h2.0,top1_acc_mean,0.15077105575326219,0.15077105575326216,2.7755575615628914e-17,floating-point summation order (<= 1e-12)
+summary.csv,shuffled_w4.0_h2.0,top5_acc_mean,0.44400948991696315,0.44400948991696326,1.1102230246251565e-16,floating-point summation order (<= 1e-12)
