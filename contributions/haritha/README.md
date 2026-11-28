@@ -73,6 +73,8 @@ contributions/haritha/
   tests/test_*.py                 60 unittest cases (metrics + analysis helpers)
   figures/*.png                   M06-M12 figures
   notebooks/expAB_verification.ipynb   M13 executed verification notebook (HARITHA-05)
+  docs/LSTM_METHODOLOGY.md        M14 LSTM methodology report section (HARITHA-06)
+  docs/REPORT_EXPERIMENTS_A_B.md  M15 Experiment A/B report sections (HARITHA-06)
 ```
 
 ## Status
@@ -134,7 +136,12 @@ the original team artifacts.
 - **Integrity check:** it confirms that the source fingerprints are unchanged and that every regenerated result table and figure is byte-identical to the committed version.
 - **Reproducibility:** a second clean execution reproduced all 38 outputs exactly.
 
-**Not yet done:** the LSTM methodology and Experiment A/B report sections (M14–M15) and the final checks (M16).
+**Done (M14–M15, HARITHA-06):** two report sections, ready for the team to integrate into the final report. I did not edit the shared report.
+- [docs/LSTM_METHODOLOGY.md](docs/LSTM_METHODOLOGY.md) covers the task, windows and horizons, samples and leakage checks, features, the architecture with equations and parameter counts, training and tuning, the shuffle, metrics and reproducibility.
+- [docs/REPORT_EXPERIMENTS_A_B.md](docs/REPORT_EXPERIMENTS_A_B.md) covers Experiments A and B, the 2 s dip, H2, class-level order effects, the recency confound, verification and reproducibility, and the discussion.
+- Every table value was cross-checked against the result CSVs. Both documents distinguish the team's work from this verification and include an AI-assistance disclosure.
+
+**Not yet done:** final reproducibility and integrity checks (M16).
 
 ## Planned workflow
 
@@ -144,7 +151,7 @@ the original team artifacts.
 | M05–M08 (done) | Experiment A verification, validation vs test, 2 s dip and seed consistency, sample-level flips |
 | M09–M11 (done) | Experiment B verification, final-frame recency confound, per-class order sensitivity |
 | M12 (done) | H2 diminishing-returns contrast |
-| M13 (done)–M16 | Executed notebook, LSTM methodology, report sections, final integrity checks |
+| M13–M15 (done), M16 | Executed notebook, LSTM methodology, report sections, final integrity checks |
 
 ## Reproducibility principles
 
