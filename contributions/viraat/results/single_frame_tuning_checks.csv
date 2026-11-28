@@ -1,0 +1,7 @@
+run_id,lr,dropout,best_epoch,val_cm_top5_historical,val_cm_top5_saved,test_predictions_present,status,selected
+tune-lr0.0003-do0.3_single_last_h1.0_ordered_s0,0.0003,0.3,17,0.21190811581972557,0.21190811581972557,False,PASS,True
+tune-lr0.003-do0.3_single_last_h1.0_ordered_s0,0.003,0.3,3,0.19439560397197977,0.19439560397197977,False,PASS,False
+tune-lr0.001-do0.5_single_last_h1.0_ordered_s0,0.001,0.5,11,0.19171112445023428,0.19171112445023428,False,PASS,False
+tune-lr0.0003-do0.5_single_last_h1.0_ordered_s0,0.0003,0.5,27,0.18791154981425126,0.18791154981425126,False,PASS,False
+tune-lr0.001-do0.3_single_last_h1.0_ordered_s0,0.001,0.3,6,0.18467558984799246,0.18467558984799246,False,PASS,False
+tune-lr0.003-do0.5_single_last_h1.0_ordered_s0,0.003,0.5,23,0.16274290640341077,0.16274290640341077,False,PASS,False
