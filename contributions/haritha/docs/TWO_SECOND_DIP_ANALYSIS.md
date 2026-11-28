@@ -1,4 +1,4 @@
-# The 2 s history-window dip: size, seed consistency and class-level stability (M07, HARI-02)
+# The 2 s history-window dip: size, seed consistency and class-level stability (M07, HARITHA-02)
 
 **Status: exploratory.** The dip was first observed on test, and this analysis was designed afterwards. All
 values are from the ordered-LSTM **test** predictions (saved float16). Changes are expressed as

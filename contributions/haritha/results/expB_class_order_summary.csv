@@ -1,0 +1,61 @@
+action_id,action_name,test_support,support_bin,conditions_reproducible_ordered_higher,conditions_reproducible_shuffled_higher,conditions_all_zero,conditions_opposite_signs,mean_of_seed_mean_differences,representative_rule
+0,check_booklet,763,>=100,1,7,0,8,-0.061790083005679328,
+47,align_objects,311,>=100,0,9,0,6,-0.086615755627009655,reproducibly shuffled-higher
+51,plug_screw,145,>=100,2,5,0,9,-0.051724137931034496,
+5,take_partial_model,136,>=100,0,5,0,11,-0.065563725490196081,reproducibly shuffled-higher
+26,put_partial_model,110,>=100,2,3,0,7,-0.027083333333333334,
+58,screw_screw_with_screwdriver,104,>=100,4,1,0,10,0.021033653846153848,
+21,take_bolt,98,30-99,0,7,0,9,-0.051445578231292519,reproducibly shuffled-higher
+18,take_washer,89,30-99,1,0,0,13,-0.0030430711610486862,
+57,screw_screw_with_hands,83,30-99,1,2,0,12,0.00075301204819277394,
+15,take_screw,82,30-99,0,2,0,14,-0.035823170731707314,
+8,take_screwdriver,76,30-99,0,2,0,11,-0.0060307017543859646,
+45,tighten_bolt_with_hands,66,30-99,1,4,0,11,0.00094696969696969439,
+29,put_screwdriver,63,30-99,1,2,0,8,0.0099206349206349201,
+48,align_screwdriver_to_screw,63,30-99,2,4,0,8,-0.0036375661375661374,
+52,plug_rod,62,30-99,6,1,0,8,0.032258064516129024,
+39,put_washer,31,30-99,4,1,0,10,0.033602150537634413,
+12,take_red_perforated_bar,29,10-29,4,0,0,8,0.037356321839080463,reproducibly ordered-higher
+36,put_screw,28,10-29,4,0,0,8,0.052083333333333336,reproducibly ordered-higher
+13,take_rod,26,10-29,3,1,0,9,0.016826923076923073,
+11,take_red_angled_perforated_bar,25,10-29,5,0,0,10,0.064166666666666677,reproducibly ordered-higher
+4,take_gray_angled_perforated_bar,23,10-29,4,0,2,3,0.051630434782608696,reproducibly ordered-higher
+9,take_gray_perforated_bar,23,10-29,1,0,0,12,0.0072463768115942021,
+6,take_white_angled_perforated_bar,21,10-29,1,1,0,11,-0.0019841269841269823,
+16,take_tire,20,10-29,1,2,0,8,-0.0083333333333333315,
+53,plug_handlebar,19,10-29,4,0,0,11,0.042763157894736836,reproducibly ordered-higher
+50,fit_rim_tire,17,10-29,4,1,0,9,0.053921568627450983,
+54,pull_screw,17,10-29,0,0,5,4,0.0085784313725490204,
+3,take_booklet,16,10-29,1,1,0,9,0.044270833333333329,
+22,take_roller,16,10-29,1,0,0,10,-0.0052083333333333348,
+1,browse_booklet,15,10-29,2,1,1,7,-1.7347234759768071e-18,
+14,take_handlebar,14,10-29,3,0,1,7,0.028273809523809521,reproducibly ordered-higher
+25,put_gray_angled_perforated_bar,14,10-29,1,0,7,1,0.017857142857142856,
+42,put_bolt,14,10-29,2,1,0,4,0.031249999999999997,
+55,pull_rod,14,10-29,0,0,0,9,0,
+34,put_rod,13,10-29,0,0,8,1,0.0016025641025641029,
+24,put_booklet,12,10-29,2,0,0,7,0.090277777777777762,
+32,put_red_angled_perforated_bar,12,10-29,0,0,2,5,-0.012152777777777778,
+33,put_red_perforated_bar,12,10-29,0,0,6,0,0.01909722222222222,
+19,take_red_perforated_junction_bar,11,10-29,1,0,0,9,0.028409090909090905,
+17,take_rim,10,10-29,3,0,1,7,0.020833333333333329,reproducibly ordered-higher
+20,take_red_4_perforated_junction_bar,10,10-29,0,0,2,8,0.018749999999999999,
+59,unscrew_screw_with_hands,10,10-29,0,0,4,4,0.022916666666666669,
+7,take_wrench,8,5-9,1,0,1,2,0.0703125,
+28,put_wrench,8,5-9,2,0,1,5,0.020833333333333336,
+10,take_wheels_axle,7,5-9,0,0,2,2,0,
+37,put_tire,7,5-9,0,0,13,1,0.0089285714285714281,
+56,pull_partial_model,7,5-9,0,2,2,3,-0.002976190476190476,
+2,take_objects,6,5-9,0,0,13,0,0.003472222222222222,
+46,tighten_bolt_with_wrench,6,5-9,1,0,7,1,0.034722222222222224,
+30,put_gray_perforated_bar,5,5-9,1,0,4,2,0.054166666666666669,
+27,put_white_angled_perforated_bar,4,2-4,1,0,10,0,-0.0052083333333333313,
+41,put_red_4_perforated_junction_bar,4,2-4,1,0,9,1,0.026041666666666664,
+44,put_objects,4,2-4,0,0,16,0,0,
+49,align_wrench_to_bolt,4,2-4,0,0,10,0,0.03125,
+60,unscrew_screw_with_screwdriver,4,2-4,0,0,13,0,0,
+38,put_rim,3,2-4,0,0,16,0,0,
+40,put_red_perforated_junction_bar,3,2-4,0,0,15,0,-0.0069444444444444441,
+43,put_roller,3,2-4,0,0,13,0,-0.0069444444444444441,
+23,loosen_bolt_with_hands,2,2-4,0,0,15,0,-0.010416666666666666,
+31,put_wheels_axle,2,2-4,0,0,16,0,0,

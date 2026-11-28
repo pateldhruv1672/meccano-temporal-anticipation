@@ -1,4 +1,4 @@
-"""Independent verification of Experiment A (history length), HARI-01 / M05.
+"""Independent verification of Experiment A (history length), HARITHA-01 / M05.
 
 Every number is recomputed from the saved float16 predictions with verify/metrics.py.
 The team's tables are read only to compare against afterwards; they are never used as inputs.

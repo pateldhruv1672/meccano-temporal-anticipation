@@ -22,12 +22,12 @@ reproduce training. No model checkpoints are stored in the repository.
 
 | ID | Responsibility |
 |---|---|
-| HARI-01 | Independent verification of Experiment A across windows, horizons and seeds |
-| HARI-02 | Verification and investigation of the reported 2 s history-window dip |
-| HARI-03 | Independent verification of Experiment B (ordered vs shuffled frames) |
-| HARI-04 | Per-class temporal-context analysis and interpretation of hypothesis H2 |
-| HARI-05 | Executed verification notebook with independently computed results |
-| HARI-06 | LSTM methodology and Experiment A/B report sections |
+| HARITHA-01 | Independent verification of Experiment A across windows, horizons and seeds |
+| HARITHA-02 | Verification and investigation of the reported 2 s history-window dip |
+| HARITHA-03 | Independent verification of Experiment B (ordered vs shuffled frames) |
+| HARITHA-04 | Per-class temporal-context analysis and interpretation of hypothesis H2 |
+| HARITHA-05 | Executed verification notebook with independently computed results |
+| HARITHA-06 | LSTM methodology and Experiment A/B report sections |
 
 Details, boundaries with teammates' work and completion criteria: [docs/CONTRIBUTION_SCOPE.md](docs/CONTRIBUTION_SCOPE.md).
 Source evidence and known limitations: [docs/EVIDENCE_PROVENANCE.md](docs/EVIDENCE_PROVENANCE.md).
@@ -46,13 +46,17 @@ contributions/haritha/
   verify/smoke_metrics.py         limited smoke check of the metrics on 3 real runs
   tests/test_metrics.py           26 unittest cases for verify/metrics.py
   docs/METRIC_VERIFICATION.md     metric definitions, test and smoke-check results
-  verify/experiment_a.py          Experiment A verification (HARI-01)
+  verify/experiment_a.py          Experiment A verification (HARITHA-01)
   docs/EXPERIMENT_A_VERIFICATION.md  method, agreement, verified values, limitations
   verify/predictions.py           shared read-only loader for saved predictions (M06+)
   verify/validation_test.py       M06 validation vs test window curves
   verify/window_dip.py            M07 2 s dip size and class-level seed stability
   verify/prediction_flips.py      M08 sample-level flips vs seed churn
   docs/VALIDATION_TEST_COMPARISON.md, docs/TWO_SECOND_DIP_ANALYSIS.md, docs/PREDICTION_FLIP_ANALYSIS.md
+  verify/experiment_b.py          M09 Experiment B verification (HARITHA-03)
+  verify/frame_order.py           M10 replay of the shuffle's random streams (no training)
+  verify/order_class_analysis.py  M11 per-class ordered-vs-shuffled seed consistency (HARITHA-04)
+  docs/EXPERIMENT_B_VERIFICATION.md, docs/FRAME_ORDER_METHODOLOGY.md, docs/PER_CLASS_ORDER_ANALYSIS.md
   docs/ARTIFACT_INTEGRITY_REPORT.md      M02 checks, float16 ties, sample-alignment limits
   results/source_artifact_manifest.csv   SHA-256 of 265 original team artifacts
   results/artifact_inventory.csv         one row per run (120): metadata, shapes, ties, status
@@ -62,8 +66,9 @@ contributions/haritha/
                                            validation-vs-test comparison
   results/window_dip_*.csv                 dip per seed, class stability, support bins
   results/window_prediction_flips.csv, results/within_window_seed_churn.csv
-  tests/test_*.py                 40 unittest cases (metrics + analysis helpers)
-  figures/*.png                   M06-M08 figures
+  results/expB_*.csv, results/frame_order_*.csv   M09-M11 tables
+  tests/test_*.py                 54 unittest cases (metrics + analysis helpers)
+  figures/*.png                   M06-M11 figures
   notebooks/                      added in a later milestone
 ```
 
@@ -83,13 +88,13 @@ the original team artifacts.
 - Smoke check on 3 runs: matches the team's float16 class-mean Top-5 values 6/6 exactly, and the pre-serialization float32 run records 34/36. The 2 differences are consistent with one float16 Top-1 tie.
 - See [docs/METRIC_VERIFICATION.md](docs/METRIC_VERIFICATION.md).
 
-**Done (M05, HARI-01):** Experiment A verified from the saved predictions: 48 ordered-LSTM runs plus 12 single-frame reference runs, on validation and test.
+**Done (M05, HARITHA-01):** Experiment A verified from the saved predictions: 48 ordered-LSTM runs plus 12 single-frame reference runs, on validation and test.
 - Every team value derived from the float16 predictions is reproduced: `summary.csv`, the step and pair tables, the Experiment A rows of `seed_statistics.csv` and `bootstrap_reliability.csv` (all 24 bootstrap intervals bit-exact), and `metric_provenance.csv`.
 - The only differences beyond 1e-12 are 67 of 720 comparisons against the float32 run records. All are consistent with float16 rounding at observed ties involving the true class. The float32 probabilities were not saved, so this is not proven.
 - Configuration is identical across windows.
 - See [docs/EXPERIMENT_A_VERIFICATION.md](docs/EXPERIMENT_A_VERIFICATION.md).
 
-**Done (M06–M08, HARI-02, exploratory):** investigation of the 2 s dip, all from saved predictions.
+**Done (M06–M08, HARITHA-02, exploratory):** investigation of the 2 s dip, all from saved predictions.
 - **M06:** the test dip does not appear in validation seed means at any horizon, either at the selected checkpoint (validation is the checkpoint-selection set) or at epoch 30. Restricting test to the 56 validation classes leaves the test dip unchanged.
 - **M07:** the dip is consistent across seeds only at τa = 0.5 s (3/3 seeds; both bootstrap intervals below zero).
   - Class-level changes are mostly unstable across seeds (cross-seed r between −0.25 and +0.43).
@@ -98,7 +103,22 @@ the original team artifacts.
   - Net accuracy and class-mean recall disagree in direction in 8 of 24 comparisons.
 - No cause of the dip is established. See [docs/VALIDATION_TEST_COMPARISON.md](docs/VALIDATION_TEST_COMPARISON.md), [docs/TWO_SECOND_DIP_ANALYSIS.md](docs/TWO_SECOND_DIP_ANALYSIS.md) and [docs/PREDICTION_FLIP_ANALYSIS.md](docs/PREDICTION_FLIP_ANALYSIS.md).
 
-**Not yet done:** Experiment B, per-class order sensitivity, H2, the notebook and the report sections (M09 onward).
+**Done (M09, HARITHA-03):** Experiment B verified from the saved predictions: 48 ordered + 48 shuffled LSTM runs, on validation and test.
+- Every team value derived from the float16 predictions is reproduced: `expB_order.csv`, the Experiment B rows of `seed_statistics.csv` and `bootstrap_reliability.csv` (all 16 bootstrap intervals bit-exact), `summary.csv` (to within 1.1e-16) and `metric_provenance.csv`.
+- 77 of 1,152 float32 run-record values differ. All are consistent with float16 ties; this is not proven.
+- Paired configuration is identical.
+- Ordered beats shuffled in 13/16 conditions, by more than the pooled SD in 9/16. Bootstrap intervals are above zero in 6, contain zero in 9 and are below zero in 1.
+- See [docs/EXPERIMENT_B_VERIFICATION.md](docs/EXPERIMENT_B_VERIFICATION.md).
+
+**Done (M10):** frame-order methodology. The shuffle permutes all frames, including the most recent one; the latest frame stays last with probability 1/T (0.5, 0.25, 0.125, 0.0625), confirmed by replaying the code's random streams. Paired runs share their batch order only in epoch 1. **Experiment B therefore does not isolate order from final-frame recency.** A latest-frame-preserving control is described as future work. See [docs/FRAME_ORDER_METHODOLOGY.md](docs/FRAME_ORDER_METHODOLOGY.md).
+
+**Done (M11, HARITHA-04, exploratory):** per-class ordered-minus-shuffled Top-5 recall for all 60 classes × 16 conditions, with reporting criteria fixed in advance.
+- Strict three-seed sign agreement exceeds a permutation reference in 14/16 conditions.
+- Several mid-frequency part-handling classes are reproducibly ordered-higher; the most frequent classes (`align_objects`, `take_bolt`, `take_partial_model`) are reproducibly shuffled-higher.
+- Reproducibility rises with test support.
+- No claim that any action inherently requires order. See [docs/PER_CLASS_ORDER_ANALYSIS.md](docs/PER_CLASS_ORDER_ANALYSIS.md).
+
+**Not yet done:** the H2 contrast (M12), the executed notebook (M13) and the report sections (M14–M16).
 
 ## Planned workflow
 
@@ -106,7 +126,7 @@ the original team artifacts.
 |---|---|
 | M02–M04 (done) | Artifact inventory and integrity, my own metric code, tests with edge cases |
 | M05–M08 (done) | Experiment A verification, validation vs test, 2 s dip and seed consistency, sample-level flips |
-| M09–M11 | Experiment B verification, final-frame recency confound, per-class order sensitivity |
+| M09–M11 (done) | Experiment B verification, final-frame recency confound, per-class order sensitivity |
 | M12 | H2 diminishing-returns contrast |
 | M13–M16 | Executed notebook, LSTM methodology, report sections, final integrity checks |
 
@@ -125,10 +145,13 @@ Reproduce from the repository root with the existing environment:
 ```bash
 .venv/bin/python -I contributions/haritha/verify/provenance.py check   # source files unchanged (standard library)
 .venv/bin/python -I contributions/haritha/verify/artifacts.py          # M02 inventory + integrity (NumPy, PyYAML)
-.venv/bin/python -I -B -m unittest discover -s contributions/haritha/tests -v   # all unit tests (40)
+.venv/bin/python -I -B -m unittest discover -s contributions/haritha/tests -v   # all unit tests (54)
 .venv/bin/python -I -B contributions/haritha/verify/smoke_metrics.py   # M03 real-artifact smoke check
 .venv/bin/python -I -B contributions/haritha/verify/experiment_a.py    # M05 Experiment A verification
 .venv/bin/python -I -B contributions/haritha/verify/validation_test.py # M06 (needs M05 outputs)
 .venv/bin/python -I -B contributions/haritha/verify/window_dip.py      # M07 (needs M05 outputs)
 .venv/bin/python -I -B contributions/haritha/verify/prediction_flips.py  # M08 (needs M05 outputs)
+.venv/bin/python -I -B contributions/haritha/verify/experiment_b.py    # M09 Experiment B verification
+.venv/bin/python -I -B contributions/haritha/verify/frame_order.py     # M10 shuffle replay (CPU torch RNG only)
+.venv/bin/python -I -B contributions/haritha/verify/order_class_analysis.py  # M11 (needs M09 outputs)
 ```

@@ -1,4 +1,4 @@
-# Validation versus test history-window curves (M06, HARI-02)
+# Validation versus test history-window curves (M06, HARITHA-02)
 
 **Status: exploratory.** The 2 s dip was first seen on test, and this comparison was designed afterwards.
 

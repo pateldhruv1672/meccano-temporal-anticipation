@@ -28,7 +28,7 @@ frame order, and a pre-defined diminishing-returns contrast for H2.**
 
 ## Responsibilities
 
-### HARI-01: Experiment A verification
+### HARITHA-01: Experiment A verification
 
 - **Objective:** confirm the recorded ordered-LSTM results for windows 0.5/1/2/4 s × horizons 0.25/0.5/1/2 s × seeds 0/1/2, with single-frame scores as a reference.
 - **Existing team work:** 48 ordered-LSTM and 12 single-frame main runs; `results/summary.csv`, `results/expA_window_steps.csv`, `results/expA_window_pairs.csv`, `results/expA_saturation.csv`, `results/figures/expA_history_length.png`.
@@ -38,7 +38,7 @@ frame order, and a pre-defined diminishing-returns contrast for H2.**
 - **Limitations:** this verifies the saved predictions, not training; probabilities are float16.
 - **Done when:** every recorded value is matched or each difference is explained.
 
-### HARI-02: The 2 s history-window dip
+### HARITHA-02: The 2 s history-window dip
 
 - **Objective:** establish where the reported dip appears (metric, horizon, seed) and what the saved evidence can say about it.
 - **Existing team work:** Experiment A findings (notebook 02, cell index 35) and the class-level dip table from #14 (`results/error_analysis_window_dip.csv`, cell index 50).
@@ -48,7 +48,7 @@ frame order, and a pre-defined diminishing-returns contrast for H2.**
 - **Limitations:** validation scores belong to the selected checkpoints and are optimistically biased. Only three seeds. The analysis is exploratory, because the dip was found on test. Without annotations, the window's content (for example the previous action) cannot be examined. No causal claim.
 - **Done when:** every claim about the dip has a reproducible number behind it, and the limits are stated.
 
-### HARI-03: Experiment B verification
+### HARITHA-03: Experiment B verification
 
 - **Objective:** confirm the ordered vs shuffled comparison at every window, horizon and seed.
 - **Existing team work:** 48 shuffled-LSTM runs; `results/expB_order.csv`; `results/figures/expB_frame_order.png`; findings in notebook 02, cell index 39.
@@ -58,7 +58,7 @@ frame order, and a pre-defined diminishing-returns contrast for H2.**
 - **Limitations:** Experiment B does not separate chronological order from final-frame recency. This cannot be resolved without retraining.
 - **Done when:** recorded values are matched and the confound is documented from the source code.
 
-### HARI-04: Per-class analysis and H2
+### HARITHA-04: Per-class analysis and H2
 
 - **Objective:** identify which classes change most with window length and frame order, and interpret H2 ("more past frames help at first, but the benefit shrinks").
 - **Existing team work:** per-class tables and frequency groups from #14; the two H2 readings in notebook 02 (cell indices 32–35, 47).
@@ -68,14 +68,14 @@ frame order, and a pre-defined diminishing-returns contrast for H2.**
 - **Limitations:** many classes have very few test samples. A class-level effect that is unstable across seeds is reported as unstable, not assumed to be noise. Many comparisons, three seeds.
 - **Done when:** the H2 conclusion follows from a contrast defined in advance, with its uncertainty and limits.
 
-### HARI-05: Executed verification notebook
+### HARITHA-05: Executed verification notebook
 
 - **Objective:** one notebook that runs from a clean checkout and recomputes every number I report.
 - **Deliverable:** `notebooks/` notebook with outputs; figures in `figures/`; tables in `results/`.
 - **Limitations:** it needs only the repository and the existing environment; it does not run the team's training code.
 - **Done when:** it executes end to end without errors, and the source manifest check still passes afterwards.
 
-### HARI-06: Report sections
+### HARITHA-06: Report sections
 
 - **Objective:** an LSTM methodology section and Experiment A/B results sections for the final report.
 - **Source:** model and training code in notebook 02 (cell indices 19–20), `configs/experiments.yaml`, `results/hparams.json`, and my verified results.

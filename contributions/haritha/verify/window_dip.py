@@ -1,4 +1,4 @@
-"""M07: the 2 s history-window dip and the seed consistency of its class-level changes (HARI-02).
+"""M07: the 2 s history-window dip and the seed consistency of its class-level changes (HARITHA-02).
 
 Exploratory: the dip was first observed on test, and this analysis was designed afterwards.
 Every quantity is from the ordered-LSTM test predictions. The comparisons are W2 - W1 and W2 - W4,

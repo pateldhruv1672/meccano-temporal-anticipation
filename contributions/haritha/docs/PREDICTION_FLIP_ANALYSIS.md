@@ -1,4 +1,4 @@
-# Prediction flips between windows and seed churn within a window (M08, HARI-02)
+# Prediction flips between windows and seed churn within a window (M08, HARITHA-02)
 
 **Status: exploratory.** The comparison was designed after the test dip was observed. All values are from the
 ordered-LSTM **test** predictions (saved float16), with Top-5 correctness from `verify/metrics.py`.

@@ -1,4 +1,4 @@
-"""M06: validation versus test history-window curves for the ordered LSTM (HARI-02).
+"""M06: validation versus test history-window curves for the ordered LSTM (HARITHA-02).
 
 Exploratory: the 2 s dip was first seen on test, and this analysis was designed afterwards.
 

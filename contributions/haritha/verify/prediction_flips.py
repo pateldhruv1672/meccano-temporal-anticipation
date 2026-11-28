@@ -1,4 +1,4 @@
-"""M08: sample-level Top-5 correctness flips between windows, against seed-to-seed churn (HARI-02).
+"""M08: sample-level Top-5 correctness flips between windows, against seed-to-seed churn (HARITHA-02).
 
 Exploratory: designed after the test dip was observed. Paired row-level comparison assumes row i
 is the same test sample in every run (the pipeline's shared sample order). The NPZ files contain

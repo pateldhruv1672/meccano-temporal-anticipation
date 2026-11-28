@@ -1,4 +1,4 @@
-# Experiment A verification (HARI-01, M05)
+# Experiment A verification (HARITHA-01, M05)
 
 **Scope.** This verifies the team's Experiment A (history length) from the saved predictions.
 - All 48 ordered-LSTM runs (4 windows × 4 horizons × 3 seeds) are checked on validation and test.
