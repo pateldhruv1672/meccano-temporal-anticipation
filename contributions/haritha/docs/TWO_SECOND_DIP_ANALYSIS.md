@@ -94,7 +94,7 @@ Full bins are in `window_dip_support_bins.csv`.
 ## Descriptive interpretation
 
 - **The aggregate dip is clearest at τa = 0.5 s:** it holds in every seed, against both neighbours, and both CIs exclude zero. Elsewhere it is weaker or absent. Combined with M06 (no dip in validation seed means), this is a **test-set, short-horizon** phenomenon of about 0.013 class-mean Top-5.
-- **Class-level changes are mostly unstable across seeds.** Correlations of per-class changes between seeds are weak and sometimes negative (−0.25 to +0.43), and opposite-sign classes outnumber strictly agreeing ones in every comparison.
+- **Class-level changes are mostly unstable across seeds.** Correlations of per-class changes between seeds are weak and sometimes negative: −0.39 to +0.43 across all eight comparisons, and −0.25 to +0.43 at τa ≤ 1 s, and opposite-sign classes outnumber strictly agreeing ones in every comparison.
 - **The instability is not complete.** The observed strict-agreement count exceeds the permutation mean in 7 of the 8 comparisons, and at most 5% of permutations reach it in 4 of them, most clearly W2 − W1 at τa = 0.25 s (12 vs 4.7). At τa = 0.5 s, the agreeing classes are almost all in the negative direction (8 vs 1, and 9 vs 0).
   - This says a small set of classes moves consistently.
   - It does **not** say that the remaining class-level variation is noise.

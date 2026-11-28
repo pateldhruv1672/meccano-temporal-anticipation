@@ -48,7 +48,7 @@ annotations (same video, frames and label) are counted once; 8 copies were dropp
 | Validation | 977 | 976 | 56 |
 | Test | 2,823 | 2,810 | 60 |
 
-No class is lost through the eligibility rule (`results/audit/sample_eligibility.csv`, `sample_counts.csv`).
+The eligibility rule removes no class from any split in which it was annotated (team notebook output: no class lost in train, validation or test). Validation and test contain fewer than 61 classes because 5 and 1 classes, respectively, never occur in their annotations, not because of filtering (`results/audit/class_counts.csv`, `sample_eligibility.csv`, `sample_counts.csv`).
 
 **Leakage checks** (cells 12–13):
 - **Splits:** splits are disjoint by video, and therefore by participant.

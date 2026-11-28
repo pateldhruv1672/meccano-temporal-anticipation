@@ -18,6 +18,24 @@ run records (`results/runs/*.json`). No model is retrained, no dataset or featur
 downloaded, and no GPU is used. This checks the **saved predictions**; it does not
 reproduce training. No model checkpoints are stored in the repository.
 
+## Final status
+
+**All six responsibilities are complete and submission-ready** (M01–M16). The final audit is in
+[docs/FINAL_VERIFICATION.md](docs/FINAL_VERIFICATION.md).
+- Every analysis regenerates byte-identically, the 60 tests pass, and the team's 265 source artifacts are unchanged.
+- The executed notebook re-runs with 0 errors.
+- **Remaining for the team:** add the external references listed in `FINAL_VERIFICATION.md` §5 when integrating the report sections.
+
+## Reviewer guide
+
+| If you want to… | Read |
+|---|---|
+| See everything in one place, with outputs | [notebooks/expAB_verification.ipynb](notebooks/expAB_verification.ipynb) |
+| Use the report text | [docs/LSTM_METHODOLOGY.md](docs/LSTM_METHODOLOGY.md), [docs/REPORT_EXPERIMENTS_A_B.md](docs/REPORT_EXPERIMENTS_A_B.md) |
+| Check what was verified and how reproducible it is | [docs/FINAL_VERIFICATION.md](docs/FINAL_VERIFICATION.md) |
+| Inspect one analysis in detail | the per-milestone documents under `docs/` (listed under Status below) and their CSVs under `results/` |
+| Re-run it | the commands at the end of this file. To review without overwriting the committed notebook, use `--output-dir /tmp` instead of `--inplace` |
+
 ## Responsibilities
 
 | ID | Responsibility |
@@ -75,6 +93,7 @@ contributions/haritha/
   notebooks/expAB_verification.ipynb   M13 executed verification notebook (HARITHA-05)
   docs/LSTM_METHODOLOGY.md        M14 LSTM methodology report section (HARITHA-06)
   docs/REPORT_EXPERIMENTS_A_B.md  M15 Experiment A/B report sections (HARITHA-06)
+  docs/FINAL_VERIFICATION.md      M16 final audit: completion matrix, reproducibility, readiness
 ```
 
 ## Status
@@ -102,9 +121,9 @@ the original team artifacts.
 **Done (M06–M08, HARITHA-02, exploratory):** investigation of the 2 s dip, all from saved predictions.
 - **M06:** the test dip does not appear in validation seed means at any horizon, either at the selected checkpoint (validation is the checkpoint-selection set) or at epoch 30. Restricting test to the 56 validation classes leaves the test dip unchanged.
 - **M07:** the dip is consistent across seeds only at τa = 0.5 s (3/3 seeds; both bootstrap intervals below zero).
-  - Class-level changes are mostly unstable across seeds (cross-seed r between −0.25 and +0.43).
-  - A small set of classes agrees more often than a permutation reference gives, so the variation is not simply noise.
-- **M08:** sample-level flip rates between windows (0.138–0.251) are the same size as churn between seeds of one window (0.150–0.269).
+  - Class-level changes are mostly unstable across seeds (cross-seed r from −0.39 to +0.43 across all eight comparisons; −0.25 to +0.43 at τa ≤ 1 s).
+  - The number of classes agreeing in sign across all three seeds exceeds the permutation mean in 7 of 8 comparisons, and is reached by at most 5% of permutations in 4 (exploratory, uncorrected). The instability cannot simply be attributed to noise.
+- **M08:** sample-level flip rates between windows (0.138–0.251) are similar in size to churn between seeds of one window (0.150–0.269). This is a descriptive comparison, not a test of equivalence.
   - Net accuracy and class-mean recall disagree in direction in 8 of 24 comparisons.
 - No cause of the dip is established. See [docs/VALIDATION_TEST_COMPARISON.md](docs/VALIDATION_TEST_COMPARISON.md), [docs/TWO_SECOND_DIP_ANALYSIS.md](docs/TWO_SECOND_DIP_ANALYSIS.md) and [docs/PREDICTION_FLIP_ANALYSIS.md](docs/PREDICTION_FLIP_ANALYSIS.md).
 
@@ -124,7 +143,7 @@ the original team artifacts.
 - No claim that any action inherently requires order. See [docs/PER_CLASS_ORDER_ANALYSIS.md](docs/PER_CLASS_ORDER_ANALYSIS.md).
 
 **Done (M12, HARITHA-04, exploratory, not pre-registered):** H2 diminishing-returns analysis on the verified Experiment A predictions.
-- The first doubling of history (0.5 → 1 s) helps at every horizon, with its interval above zero at τa 0.25 and 0.5 s.
+- The first doubling of history (0.5 → 1 s) is positive on average at every horizon; its interval excludes zero only at τa 0.25 and 0.5 s.
 - The contrast D = gain(0.5→1 s) − gain(2→4 s) is indistinguishable from zero at every horizon on test and validation. Its bootstrap intervals all contain zero, and with 3 seeds the sign-flip reference cannot go below 1/8.
 - The last doubling gains about as much as the first at 3 of 4 horizons, and the curves are non-monotone.
 - Diminishing returns hold only per added second, which the doubling design largely implies.
@@ -141,9 +160,11 @@ the original team artifacts.
 - [docs/REPORT_EXPERIMENTS_A_B.md](docs/REPORT_EXPERIMENTS_A_B.md) covers Experiments A and B, the 2 s dip, H2, class-level order effects, the recency confound, verification and reproducibility, and the discussion.
 - Every table value was cross-checked against the result CSVs. Both documents distinguish the team's work from this verification and include an AI-assistance disclosure.
 
-**Not yet done:** final reproducibility and integrity checks (M16).
+**Done (M16):** final audit and submission readiness. See [docs/FINAL_VERIFICATION.md](docs/FINAL_VERIFICATION.md).
+- All modules, the tests, provenance and the notebook were re-run.
+- Two wording inconsistencies were corrected: the correlation-range scope and the class-coverage phrasing. No values changed.
 
-## Planned workflow
+## Milestones
 
 | Milestones | Work |
 |---|---|
@@ -151,7 +172,7 @@ the original team artifacts.
 | M05–M08 (done) | Experiment A verification, validation vs test, 2 s dip and seed consistency, sample-level flips |
 | M09–M11 (done) | Experiment B verification, final-frame recency confound, per-class order sensitivity |
 | M12 (done) | H2 diminishing-returns contrast |
-| M13–M15 (done), M16 | Executed notebook, LSTM methodology, report sections, final integrity checks |
+| M13–M16 (done) | Executed notebook, LSTM methodology, report sections, final audit |
 
 ## Reproducibility principles
 
