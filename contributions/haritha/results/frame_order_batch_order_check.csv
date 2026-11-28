@@ -1,0 +1,13 @@
+window_s,frames_T,seed,epoch1_batch_order_identical,epochs_2_to_30_identical,first_divergent_epoch
+0.5,2,0,True,0,2
+0.5,2,1,True,0,2
+0.5,2,2,True,0,2
+1,4,0,True,0,2
+1,4,1,True,0,2
+1,4,2,True,0,2
+2,8,0,True,0,2
+2,8,1,True,0,2
+2,8,2,True,0,2
+4,16,0,True,0,2
+4,16,1,True,0,2
+4,16,2,True,0,2
