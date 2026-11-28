@@ -42,11 +42,16 @@ contributions/haritha/
   verify/__init__.py              package for verification utilities
   verify/provenance.py            builds and checks the source-artifact manifest
   verify/artifacts.py             prediction-artifact inventory and integrity checks
+  verify/metrics.py               independent metric implementation (lexsort ranking)
+  verify/smoke_metrics.py         limited smoke check of the metrics on 3 real runs
+  tests/test_metrics.py           26 unittest cases for verify/metrics.py
+  docs/METRIC_VERIFICATION.md     metric definitions, test and smoke-check results
   docs/ARTIFACT_INTEGRITY_REPORT.md      M02 checks, float16 ties, sample-alignment limits
   results/source_artifact_manifest.csv   SHA-256 of 265 original team artifacts
   results/artifact_inventory.csv         one row per run (120): metadata, shapes, ties, status
   results/artifact_integrity_summary.json  grid counts and check outcomes
-  tests/  notebooks/  figures/    added in later milestones
+  results/metric_smoke_verification.csv    smoke-check comparisons (42 rows)
+  notebooks/  figures/            added in later milestones
 ```
 
 ## Status
@@ -59,14 +64,20 @@ the original team artifacts.
 - There are no FAIL results. The documented NOTE items are the tuning-record config hash, the absence of sample identifiers in the NPZ files, and the absence of checkpoints.
 - Float16 ties are counted. See [docs/ARTIFACT_INTEGRITY_REPORT.md](docs/ARTIFACT_INTEGRITY_REPORT.md).
 
-**Not yet done:** metric computation (M03 onward), Experiment A/B recomputation and every
-analysis listed in the scope document. No accuracy or recall results are reported yet.
+**Done (M03–M04):** the metric implementation in `verify/metrics.py` and its tests.
+- The module ranks with lexsort, sends ties to the lower class ID, keeps float16 ties as ties and excludes absent classes from class-mean recall.
+- `tests/test_metrics.py`: 26 of 26 tests pass.
+- Smoke check on 3 runs: matches the team's float16 class-mean Top-5 values 6/6 exactly, and the pre-serialization float32 run records 34/36. The 2 differences are explained by one float16 Top-1 tie.
+- See [docs/METRIC_VERIFICATION.md](docs/METRIC_VERIFICATION.md).
+
+**Not yet done:** Experiment A/B recomputation across the full grid (M05 onward) and every
+analysis listed in the scope document.
 
 ## Planned workflow
 
 | Milestones | Work |
 |---|---|
-| M02–M04 | Artifact inventory and integrity, my own metric code, tests with edge cases |
+| M02–M04 (done) | Artifact inventory and integrity, my own metric code, tests with edge cases |
 | M05–M08 | Experiment A verification, validation vs test, 2 s dip and seed consistency, sample-level flips |
 | M09–M11 | Experiment B verification, final-frame recency confound, per-class order sensitivity |
 | M12 | H2 diminishing-returns contrast |
@@ -77,7 +88,7 @@ analysis listed in the scope document. No accuracy or recall results are reporte
 - Original team files are read-only. `verify/provenance.py check` confirms they still match
   the recorded SHA-256 values.
 - Metrics are recomputed from saved probabilities, not copied from summary tables.
-- The ranking rule is stated explicitly: stable sort, so tied scores go to the lower class ID.
+- The ranking rule is stated explicitly: exact ties go to the lower class ID, with no score perturbation.
 - Analyses designed after seeing test results are labelled exploratory.
 - With three seeds, dependent test samples and many comparisons, intervals and counts are
   described, not presented as significance tests.
@@ -87,4 +98,6 @@ Reproduce from the repository root with the existing environment:
 ```bash
 .venv/bin/python -I contributions/haritha/verify/provenance.py check   # source files unchanged (standard library)
 .venv/bin/python -I contributions/haritha/verify/artifacts.py          # M02 inventory + integrity (NumPy, PyYAML)
+.venv/bin/python -I -B -m unittest discover -s contributions/haritha/tests -v   # M04 metric tests
+.venv/bin/python -I -B contributions/haritha/verify/smoke_metrics.py   # M03 real-artifact smoke check
 ```
