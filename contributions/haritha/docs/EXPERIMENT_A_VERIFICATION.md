@@ -49,12 +49,12 @@ means, SDs, gains, pooled SDs, threshold decisions, all 24 bootstrap intervals a
   - test: 17 class-mean Top-5, 17 Top-5 accuracy, 7 class-mean Top-1, 7 Top-1 accuracy;
   - validation: 5, 5, 5 and 4 respectively.
 
-  **All 67 are explained by float16 ties.** Rounding to float16 preserves order (a > b implies a16 ≥ b16), so a hit can only change where the true class ends up tied exactly at the Top-1 or 5th/6th boundary. There, the stored tie is resolved by the lower class ID.
+  **All 67 are consistent with float16 rounding and the boundary ties observed in the saved files.** Rounding to float16 preserves order (a > b implies a16 ≥ b16). So, if the record was computed from the same probabilities before rounding, a hit can only change where the true class ends up tied exactly at the Top-1 or 5th/6th boundary. There, the stored tie is resolved by the lower class ID. The original float32 probabilities were not saved, so this explanation cannot be confirmed directly: the check shows consistency, not proof.
   - Every one of the 67 differing values occurs in a run/split with at least one such tie (52 with one tie, 15 with two).
   - No accuracy difference implies more changed samples than there are ties.
   - The largest difference is 0.00357, in validation class-mean Top-5 of `main_lstm_w0.5_h0.5_ordered_s2`.
 
-  These match the team's float32-versus-float16 provenance finding (#13). Details are in `expA_discrepancies.csv`; no difference is unexplained.
+  This agrees with the team's float32-versus-float16 provenance finding (#13). Details are in `expA_discrepancies.csv`. No difference is *inconsistent* with this explanation.
 - **Configuration:** identical across windows in all 12 (horizon, seed) groups. The LSTM uses lr 1e-3 and dropout 0.5, the single-frame model lr 3e-4 and dropout 0.3 (`hparams.json`), with 30 epochs and the same config hash. The selected best epoch varies from 5 to 26 across LSTM runs.
 
 ## Results: verified Experiment A values (test, class-mean Top-5 recall)
@@ -110,9 +110,9 @@ contains zero in 17 and is below zero in 1. This verifies the team's Experiment 
 ## Limitations
 
 - **Saved predictions, not training.** This checks the saved predictions, not the training. No checkpoints exist, so neither inference nor training can be re-run.
-- **float16 values are canonical.** Results match the float16 values; they do not always match the float32 numbers in the run records (67 differences, all tie-explained).
+- **float16 values are canonical.** Results match the float16 values; they do not always match the float32 numbers in the run records (67 differences, all consistent with float16 rounding at observed ties; not directly provable without the float32 probabilities).
 - **Sample alignment is supported, not proven.** The NPZ files carry no sample identifiers. Labels are identical across all 60 runs and all splits, and every run indexes the same `SAMPLES` table in the code (M02). Identical labels alone do not prove identical samples.
-- **Dependent test samples.** The 2,810 test samples come from 7 videos, and samples within a video are dependent. The bootstrap resamples samples, not videos, so intervals are narrower than a video-level analysis would give. Video IDs are not in the NPZ files.
+- **Dependent test samples.** The 2,810 test samples come from 7 videos, and samples within a video are dependent. The bootstrap resamples samples, not videos, so the intervals may underestimate uncertainty. With only 7 videos, a video-level bootstrap would also be unreliable. Video IDs are not in the NPZ files.
 - **Small seed count.** With 3 seeds, an SD is estimated from 2 degrees of freedom. The pooled-SD rule is a descriptive threshold, not a test.
 - **Validation is not held out.** Validation values come from checkpoints selected on validation and are optimistically biased (M06 will treat them as such).
 

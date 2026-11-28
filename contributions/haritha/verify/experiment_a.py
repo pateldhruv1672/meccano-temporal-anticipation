@@ -292,20 +292,20 @@ def main() -> int:
             n = len(labels_ref[split])
             changed = round(c["abs_difference"] * n) if c["field"].endswith("_acc") else None
             if n_ties > 0 and (changed is None or changed <= n_ties):
-                cls = f"float32 record vs saved float16: explained by {n_ties} float16 tie(s) involving the true class"
+                cls = f"float32 record vs saved float16: consistent with {n_ties} observed float16 tie(s) involving the true class"
             else:
-                cls = "UNEXPLAINED"
+                cls = "INCONSISTENT with float16 tie explanation"
         elif c["within_tol"]:
             cls = "floating-point summation order (<= 1e-12)"
         else:
-            cls = "UNEXPLAINED"
+            cls = "UNCLASSIFIED"
         discrepancies.append({k: c[k] for k in ("source", "key", "field", "mine", "reference", "abs_difference")}
                              | {"classification": cls})
     if not discrepancies:
         discrepancies = [{"source": "", "key": "", "field": "", "mine": "", "reference": "", "abs_difference": "",
                           "classification": "no discrepancies"}]
-    unexplained = sum(d["classification"] == "UNEXPLAINED" for d in discrepancies)
-    checks.append(("no unexplained discrepancy", unexplained == 0))
+    unexplained = sum(d["classification"].startswith(("INCONSISTENT", "UNCLASSIFIED")) for d in discrepancies)
+    checks.append(("every discrepancy is classified and consistent with float16 rounding or summation order", unexplained == 0))
 
     OUT.mkdir(parents=True, exist_ok=True)
     write_csv(OUT / "expA_per_run_verification.csv", per_run)

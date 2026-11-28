@@ -84,9 +84,9 @@ Results:
 - Against the team's float16 values: 6/6 exact.
 - Against the float32 records: 34/36 exact. The full 42 rows are in `results/metric_smoke_verification.csv`.
 
-**The two differences are explained by one float16 tie.** In validation row 746 of the ordered LSTM:
+**The two differences are consistent with one float16 tie.** The original float32 probabilities were not saved, so this cannot be confirmed directly. In validation row 746 of the ordered LSTM:
 - True class 52 and class 18 both have the float16 score 0.1677.
-- The lower-ID rule ranks class 18 first, so the sample is a Top-1 miss in the saved file. The training-time float32 evaluation counted it as a hit.
+- The lower-ID rule ranks class 18 first, so the sample is a Top-1 miss in the saved file. The training-time float32 evaluation apparently counted it as a hit.
 - One sample out of 976 gives 1/976 = 0.0010246 in Top-1 accuracy.
 - One sample in a class of 30, among 56 present classes, gives 1/(30 × 56) = 0.0005952 in class-mean Top-1.
 
