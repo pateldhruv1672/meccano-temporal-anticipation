@@ -72,7 +72,7 @@ contributions/haritha/
   results/h2_*.csv                M12 contrasts per seed and per horizon
   tests/test_*.py                 60 unittest cases (metrics + analysis helpers)
   figures/*.png                   M06-M12 figures
-  notebooks/                      added in a later milestone
+  notebooks/expAB_verification.ipynb   M13 executed verification notebook (HARITHA-05)
 ```
 
 ## Status
@@ -116,7 +116,7 @@ the original team artifacts.
 **Done (M10):** frame-order methodology. The shuffle permutes all frames, including the most recent one; the latest frame stays last with probability 1/T (0.5, 0.25, 0.125, 0.0625), confirmed by replaying the code's random streams. Paired runs share their batch order only in epoch 1. **Experiment B therefore does not isolate order from final-frame recency.** A latest-frame-preserving control is described as future work. See [docs/FRAME_ORDER_METHODOLOGY.md](docs/FRAME_ORDER_METHODOLOGY.md).
 
 **Done (M11, HARITHA-04, exploratory):** per-class ordered-minus-shuffled Top-5 recall for all 60 classes × 16 conditions, with reporting criteria fixed in advance.
-- Strict three-seed sign agreement exceeds a permutation reference in 14/16 conditions.
+- Strict three-seed sign agreement exceeds the permutation mean in 14/16 conditions; at most 5% of permutations reach it in 11.
 - Several mid-frequency part-handling classes are reproducibly ordered-higher; the most frequent classes (`align_objects`, `take_bolt`, `take_partial_model`) are reproducibly shuffled-higher.
 - Reproducibility rises with test support.
 - No claim that any action inherently requires order. See [docs/PER_CLASS_ORDER_ANALYSIS.md](docs/PER_CLASS_ORDER_ANALYSIS.md).
@@ -128,7 +128,13 @@ the original team artifacts.
 - Diminishing returns hold only per added second, which the doubling design largely implies.
 - **H2 is neither confirmed nor refuted.** See [docs/HYPOTHESIS_H2_ANALYSIS.md](docs/HYPOTHESIS_H2_ANALYSIS.md).
 
-**Not yet done:** the executed notebook (M13) and the report sections (M14–M16).
+**Done (M13, HARITHA-05):** [notebooks/expAB_verification.ipynb](notebooks/expAB_verification.ipynb) is a fully executed notebook (24 Markdown + 13 code cells, 0 errors, about 1.6 MB).
+- **What it does:** it re-runs every verification module on the saved predictions and the full unit-test suite (60 tests).
+- **Asserts:** after each section it checks the key findings of M02–M12, so the text cannot drift from the computed values.
+- **Integrity check:** it confirms that the source fingerprints are unchanged and that every regenerated result table and figure is byte-identical to the committed version.
+- **Reproducibility:** a second clean execution reproduced all 38 outputs exactly.
+
+**Not yet done:** the LSTM methodology and Experiment A/B report sections (M14–M15) and the final checks (M16).
 
 ## Planned workflow
 
@@ -138,7 +144,7 @@ the original team artifacts.
 | M05–M08 (done) | Experiment A verification, validation vs test, 2 s dip and seed consistency, sample-level flips |
 | M09–M11 (done) | Experiment B verification, final-frame recency confound, per-class order sensitivity |
 | M12 (done) | H2 diminishing-returns contrast |
-| M13–M16 | Executed notebook, LSTM methodology, report sections, final integrity checks |
+| M13 (done)–M16 | Executed notebook, LSTM methodology, report sections, final integrity checks |
 
 ## Reproducibility principles
 
@@ -150,7 +156,13 @@ the original team artifacts.
 - With three seeds, dependent test samples and many comparisons, intervals and counts are
   described, not presented as significance tests.
 
-Reproduce from the repository root with the existing environment:
+Reproduce from the repository root with the existing environment. The notebook runs everything below and asserts the results (about 30 s on a laptop CPU):
+
+```bash
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace contributions/haritha/notebooks/expAB_verification.ipynb
+```
+
+Individual steps:
 
 ```bash
 .venv/bin/python -I contributions/haritha/verify/provenance.py check   # source files unchanged (standard library)
