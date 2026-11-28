@@ -41,7 +41,11 @@ contributions/haritha/
   docs/EVIDENCE_PROVENANCE.md     source artifacts, formats, known limitations
   verify/__init__.py              package for verification utilities
   verify/provenance.py            builds and checks the source-artifact manifest
+  verify/artifacts.py             prediction-artifact inventory and integrity checks
+  docs/ARTIFACT_INTEGRITY_REPORT.md      M02 checks, float16 ties, sample-alignment limits
   results/source_artifact_manifest.csv   SHA-256 of 265 original team artifacts
+  results/artifact_inventory.csv         one row per run (120): metadata, shapes, ties, status
+  results/artifact_integrity_summary.json  grid counts and check outcomes
   tests/  notebooks/  figures/    added in later milestones
 ```
 
@@ -50,8 +54,13 @@ contributions/haritha/
 **Done (M01):** directory structure, scope, evidence provenance, and SHA-256 fingerprints of
 the original team artifacts.
 
-**Not yet done:** metric verification, Experiment A/B recomputation and every
-analysis listed in the scope document. This directory reports no results yet.
+**Done (M02):** inventory and integrity checks of all 120 prediction archives and run records.
+- The grid is complete: 12 single-frame, 48 ordered-LSTM and 48 shuffled-LSTM main runs, plus 12 tuning runs.
+- There are no FAIL results. The documented NOTE items are the tuning-record config hash, the absence of sample identifiers in the NPZ files, and the absence of checkpoints.
+- Float16 ties are counted. See [docs/ARTIFACT_INTEGRITY_REPORT.md](docs/ARTIFACT_INTEGRITY_REPORT.md).
+
+**Not yet done:** metric computation (M03 onward), Experiment A/B recomputation and every
+analysis listed in the scope document. No accuracy or recall results are reported yet.
 
 ## Planned workflow
 
@@ -73,8 +82,9 @@ analysis listed in the scope document. This directory reports no results yet.
 - With three seeds, dependent test samples and many comparisons, intervals and counts are
   described, not presented as significance tests.
 
-Check the source artifacts (from the repository root, existing environment, standard library only):
+Reproduce from the repository root with the existing environment:
 
 ```bash
-.venv/bin/python -I contributions/haritha/verify/provenance.py check
+.venv/bin/python -I contributions/haritha/verify/provenance.py check   # source files unchanged (standard library)
+.venv/bin/python -I contributions/haritha/verify/artifacts.py          # M02 inventory + integrity (NumPy, PyYAML)
 ```
