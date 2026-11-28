@@ -6,7 +6,7 @@
 | Reference | Commit |
 |---|---|
 | Team base | `256368b` (= local `origin/main` at the last fetch) |
-| Last contribution commit audited | `466e16c` |
+| Last committed contribution audited before these corrections | `d63a04b` |
 
 The audit was run on 2026-11-28 with the existing CPU environment. There was no GPU, no training and no downloads.
 
@@ -19,12 +19,22 @@ The audit was run on 2026-11-28 with the existing CPU environment. There was no 
 | **HARITHA-03**: Experiment B verification | `verify/experiment_b.py`, `frame_order.py`; `results/expB_*` and `frame_order_*.csv`; `figures/expB_independent_comparison.png`; `docs/EXPERIMENT_B_VERIFICATION.md`, `FRAME_ORDER_METHODOLOGY.md` | 9–10 | `dd24139`, `6c524eb` (M09–M10) | Complete |
 | **HARITHA-04**: Per-class analysis and H2 | `verify/order_class_analysis.py`, `hypothesis_h2.py`; `results/expB_per_class_*`, `expB_class_*`, `h2_*.csv`; two figures; `docs/PER_CLASS_ORDER_ANALYSIS.md`, `HYPOTHESIS_H2_ANALYSIS.md` | 11–12 | `8125803`, `b4bf907` (M11–M12) | Complete (exploratory) |
 | **HARITHA-05**: Executed notebook | `notebooks/expAB_verification.ipynb` | 1–14 | `009be86` (M13) | Complete |
-| **HARITHA-06**: Report sections | `docs/LSTM_METHODOLOGY.md`, `docs/REPORT_EXPERIMENTS_A_B.md` | — | `6ddd5ad`, `466e16c` (M14–M15) | Complete; references to be added (see §5) |
+| **HARITHA-06**: Report sections | `docs/LSTM_METHODOLOGY.md`, `docs/REPORT_EXPERIMENTS_A_B.md` | — | `6ddd5ad`, `466e16c` (M14–M15) | Complete; verified references added in the final corrections |
 
 **Supporting foundation:**
 - M01 `b6508e4`: scope and SHA-256 provenance.
 - M02 `06ade39`: artifact integrity.
 - M03 `d1995ac` and M04 `5ffdc53`: independent metrics and tests.
+
+### Assignment-scope clarification
+
+The original project action plan assigned Haritha implementation ownership for the training pipeline,
+the LSTM baseline and Experiments A and B. Later, following Drashti's instructions, Viraat assigned the
+six operational responsibilities evaluated here and explicitly authorized verification from the existing
+saved predictions without retraining or downloading the dataset. He retained the single-frame baseline
+and reproducibility work and required this contribution to remain on a separate branch. The later team
+instructions define Haritha's updated individual scope. They do not imply that Haritha trained the
+original models; model implementation and training remain attributed to the team.
 
 ## 2. Reproducibility results (this audit)
 
@@ -75,10 +85,10 @@ All checks are read-only.
 | Check | Result |
 |---|---|
 | Branch | `feature/haritha-lstm-verification`, tracking `origin/feature/haritha-lstm-verification`, 0 ahead / 0 behind before this audit's edits |
-| Diff against base `256368b` | 71 files, +11,442 lines, **all under `contributions/haritha/`**; 0 team files changed |
+| Diff against base `256368b` | Final corrected working tree: 72 files, +11,647 lines, **all under `contributions/haritha/`**; 0 team files changed. The preceding committed head `d63a04b` contained 72 files and +11,594 lines. |
 | Size | 4.0 MB; largest file is the notebook (1.59 MB); no other file above 1 MB |
 | Hygiene | no secrets, personal machine paths, e-mail addresses, `__pycache__`, `.DS_Store` or checkpoints tracked |
-| Links | 30 relative Markdown links and figure paths resolve |
+| Links | 36 relative Markdown links and figure paths resolve; the added academic links use DOI or official publisher/CVF/OpenReview targets |
 | Task identifiers | only HARITHA-01 to HARITHA-06; no obsolete IDs |
 | Merge conflicts | none expected: every changed path is new and inside `contributions/haritha/` |
 
@@ -88,17 +98,20 @@ All checks are read-only.
 
 ## 5. Integration requirements for the team report
 
-**References.** The report sections cite no external literature. Before integration, the team should add:
+**References.** The methodology and Experiment A/B report sections now cite verified primary sources:
 
 | Reference | Status |
 |---|---|
-| **MECCANO** | already verified in the repository (`docs/DATA.md`): F. Ragusa, A. Furnari, G. M. Farinella. MECCANO: A multimodal egocentric dataset for humans behavior understanding in the industrial-like domain. *Computer Vision and Image Understanding*, 2023. doi:10.1016/j.cviu.2023.103764 |
-| **Class-mean Top-5 recall** as the anticipation metric | the team's notebook 02 attributes it to Furnari & Farinella (2019); a full reference is **not** in the repository |
-| **ResNet-50** and ImageNet pretraining | **not** in the repository |
-| **LSTM** | **not** in the repository |
-| **AdamW**, label smoothing and cosine schedule | optional; **not** in the repository |
+| **MECCANO** | Ragusa, Furnari and Farinella (2023), doi:10.1016/j.cviu.2023.103764; matches `docs/DATA.md` and the official dataset publication |
+| **Class-mean Top-5 recall** | Furnari, Battiato and Farinella, *ECCV Workshops* (2018/2019 proceedings), doi:10.1007/978-3-030-11021-5_24; the paper explicitly defines Top-*k* recall for egocentric action anticipation |
+| **ResNet-50** | He et al., CVPR 2016, doi:10.1109/CVPR.2016.90 |
+| **LSTM** | Hochreiter and Schmidhuber, *Neural Computation* 9(8), 1997, doi:10.1162/neco.1997.9.8.1735 |
+| **AdamW** | Loshchilov and Hutter, ICLR 2019, official OpenReview publication |
+| **Label smoothing and cosine annealing** | Szegedy et al., CVPR 2016; Loshchilov and Hutter, ICLR 2017; official CVF/OpenReview publications |
 
-These should come from the team's proposal bibliography. Citations were deliberately not invented here.
+Titles, authors, publication years and DOI or official publication links were checked against the
+publisher, CVF or OpenReview records. The metric citation was checked for direct support of Top-*k*
+recall rather than inferred from a paper that merely reports the metric.
 
 **Formatting.**
 - The sections are plain Markdown with LaTeX equations and relative figure paths (`../figures/…`).
@@ -126,6 +139,6 @@ These should come from the team's proposal bibliography. Citations were delibera
 - the team's 265 source artifacts are unchanged;
 - the executed notebook re-runs without error.
 
-**Remaining before final submission:**
-1. The team adds the external references above when integrating the report sections.
-2. Committing this audit and pushing it is a manual step.
+No implementation work remains within the six updated responsibilities. Committing and pushing these
+final corrections remain manual user actions; this document does not claim that the uncommitted working
+tree has already been pushed.

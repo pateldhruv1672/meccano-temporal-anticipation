@@ -7,9 +7,11 @@ The model and training are described in [LSTM_METHODOLOGY.md](LSTM_METHODOLOGY.m
 issues #10–#11). All numbers in these sections were **recomputed independently** from the team's saved
 predictions as part of my verification contribution (HARITHA-01 to HARITHA-05). Results labelled
 *exploratory* come from analyses I designed after the original test results were known.
+The experiments use the MECCANO dataset [2], frozen ResNet-50 features [3], an LSTM temporal model [4]
+and AdamW optimization [5].
 
 **Notation:**
-- **Primary metric:** class-mean Top-5 recall (cm-Top-5) on the 2,810 test samples (60 classes).
+- **Primary metric:** class-mean Top-5 recall (cm-Top-5) on the 2,810 test samples (60 classes). This follows the Top-*k* recall evaluation proposed for egocentric action anticipation by Furnari, Battiato and Farinella [1], with recall averaged over classes so each class has equal weight.
 - **Reported value:** the mean ± sample SD over three seeds.
 - **Pooled seed SD:** $\sqrt{(SD_a^2+SD_b^2)/2}$, the team's pre-declared *descriptive* threshold.
 - **Intervals:** "CI" is a descriptive 95% paired-bootstrap interval over test samples.
@@ -316,6 +318,14 @@ Reproduce, from the repository root, with no GPU, dataset or download:
 - more seeds;
 - annotation-level analysis of window content around the 2 s dip;
 - a video-level uncertainty analysis if more test videos become available.
+
+## References
+
+1. A. Furnari, S. Battiato, and G. M. Farinella, “Leveraging Uncertainty to Rethink Loss Functions and Evaluation Measures for Egocentric Action Anticipation,” in *Computer Vision – ECCV 2018 Workshops*, pp. 389–405, 2019. [doi:10.1007/978-3-030-11021-5_24](https://doi.org/10.1007/978-3-030-11021-5_24).
+2. F. Ragusa, A. Furnari, and G. M. Farinella, “MECCANO: A multimodal egocentric dataset for humans behavior understanding in the industrial-like domain,” *Computer Vision and Image Understanding*, vol. 235, art. 103764, 2023. [doi:10.1016/j.cviu.2023.103764](https://doi.org/10.1016/j.cviu.2023.103764).
+3. K. He, X. Zhang, S. Ren, and J. Sun, “Deep Residual Learning for Image Recognition,” in *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, pp. 770–778, 2016. [doi:10.1109/CVPR.2016.90](https://doi.org/10.1109/CVPR.2016.90).
+4. S. Hochreiter and J. Schmidhuber, “Long Short-Term Memory,” *Neural Computation*, vol. 9, no. 8, pp. 1735–1780, 1997. [doi:10.1162/neco.1997.9.8.1735](https://doi.org/10.1162/neco.1997.9.8.1735).
+5. I. Loshchilov and F. Hutter, “Decoupled Weight Decay Regularization,” in *International Conference on Learning Representations (ICLR)*, 2019. [Official OpenReview publication](https://openreview.net/forum?id=Bkg6RiCqY7).
 
 ## AI-assistance disclosure
 

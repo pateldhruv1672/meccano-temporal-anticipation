@@ -106,9 +106,10 @@ class Checks:
     def __init__(self):
         self.items = []
 
-    def add(self, name: str, ok: bool, detail, note_only: bool = False):
+    def add(self, name: str, ok: bool, detail, note_only: bool = False, note_name: str | None = None):
         status = "PASS" if ok else ("NOTE" if note_only else "FAIL")
-        self.items.append({"check": name, "status": status, "detail": detail})
+        display_name = note_name if status == "NOTE" and note_name else name
+        self.items.append({"check": display_name, "status": status, "detail": detail})
         return ok
 
 
@@ -278,7 +279,8 @@ def run() -> tuple[list[dict], dict]:
                all(r["config_hash_matches"] for r in rows if r["stage"] == "main"), config_sha)
     tuning_notes = sorted({r["issues"] for r in rows if r["status"] == "NOTE"})
     checks.add("tuning records match the current config hash and record a device",
-               not tuning_notes, tuning_notes, note_only=True)
+               not tuning_notes, tuning_notes, note_only=True,
+               note_name="tuning records retain documented legacy config/device metadata")
     listed = sorted(hparams["single"]["tuning_runs"] + hparams["lstm"]["tuning_runs"])
     checks.add("hparams.json tuning_runs list exactly the 12 tuning artifacts",
                listed == sorted(r for r in expected if expected[r][0] == "tune"), len(listed))
@@ -292,12 +294,14 @@ def run() -> tuple[list[dict], dict]:
                f"{sum(example_hits)}/{len(examples)} rows of results/error_analysis_examples.csv")
     id_like = sorted({k for r in rows for k in r["npz_keys"].split() if not k.endswith(("_probs", "_labels"))})
     checks.add("NPZ files contain sample/video/segment identifiers", bool(id_like),
-               "none: keys are only *_probs and *_labels", note_only=True)
+               "none: keys are only *_probs and *_labels", note_only=True,
+               note_name="NPZ files do not contain sample/video/segment identifiers")
 
     tracked = subprocess.run(["git", "ls-files"], cwd=REPO_ROOT, capture_output=True, text=True, check=True).stdout.split()
     ckpts = sorted(p for p in tracked if p.endswith(CHECKPOINT_SUFFIXES))
     checks.add("model checkpoints are present in the repository", bool(ckpts),
-               ckpts or "none tracked (.gitignore excludes *.pt; train_run keeps the best state in memory)", note_only=True)
+               ckpts or "none tracked (.gitignore excludes *.pt; train_run keeps the best state in memory)", note_only=True,
+               note_name="model checkpoints are not present in the repository")
 
     present = {split: sorted(int(c) for c in np.unique(reference_labels[split][1])) for split in reference_labels}
     support = np.bincount(test_labels.astype(np.int64), minlength=n_classes)

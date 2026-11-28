@@ -13,7 +13,7 @@ repository**. Every value below was read from the code, `configs/experiments.yam
 
 ## 1. Task
 
-**Data.** MECCANO consists of first-person videos of 20 participants assembling a toy motorbike. The team
+**Data.** MECCANO consists of first-person videos of 20 participants assembling a toy motorbike [1]. The team
 uses the RGB videos (1920 × 1080, 12 fps) and the action temporal annotations: **61 action classes**, each
 annotation giving a start and end frame. The published video-level split is used: 11 training, 2
 validation and 7 test videos, one participant per video.
@@ -59,7 +59,7 @@ The eligibility rule removes no class from any split in which it was annotated (
 
 Notebook 01 decodes **every** native frame:
 - **Preprocessing:** the full frame is resized to 400 × 224 (aspect ratio kept, no crop, so hands and parts at the frame edges stay visible), then normalised with ImageNet statistics.
-- **Encoder:** a frozen torchvision ResNet-50 (`IMAGENET1K_V2`, classifier removed).
+- **Encoder:** a frozen torchvision ResNet-50 (`IMAGENET1K_V2`, classifier removed) [2].
 - **Storage:** the 2048-dimensional global-average-pooled feature is stored as float16. In total, 301,054 frames from 20 videos are stored in `data/features/`, which is git-ignored and not used by my verification.
 - **No augmentation:** features are computed once, so image augmentation is not possible without re-running the encoder.
 
@@ -79,7 +79,7 @@ in how frames are combined.
 |---|---|---|
 | Input | $\tilde{x}_1,\dots,\tilde{x}_T$, shape (B, T, 2048) | $\tilde{x}_T$ only |
 | Projection (every frame) | Linear 2048 → 512, ReLU, Dropout(p) | same |
-| Temporal model | 1-layer unidirectional LSTM, input 512, hidden 512, `batch_first`; initial state $h_0 = c_0 = 0$ (PyTorch default) | none |
+| Temporal model | 1-layer unidirectional LSTM [3], input 512, hidden 512, `batch_first`; initial state $h_0 = c_0 = 0$ (PyTorch default) | none |
 | Aggregation | final hidden state $h_T$ (`h_n[-1]`) | projected last frame |
 | Classifier | Dropout(p), Linear 512 → 61 | same |
 | Output | softmax over 61 classes | same |
@@ -120,10 +120,10 @@ is the most recent input to the classified state. This matters for Experiment B 
 
 | Setting | Value |
 |---|---|
-| Loss | cross-entropy with label smoothing 0.1 |
-| Optimiser | AdamW, weight decay 0.01 |
+| Loss | cross-entropy with label smoothing 0.1 [5] |
+| Optimiser | AdamW, weight decay 0.01 [6] |
 | Learning rate, dropout *p* | LSTM **1e-3, 0.5**; single frame 3e-4, 0.3 (`results/hparams.json`) |
-| Schedule | per-step: linear warm-up over 1 epoch, then cosine decay to 0 |
+| Schedule | per-step: linear warm-up over 1 epoch, then cosine decay to 0; the cosine-annealing form follows [7], without warm restarts |
 | Batch size, epochs | 128, **30** (40 steps per epoch for 5,042 training samples); the same budget for every run |
 | Early stopping, gradient clipping | none |
 | Checkpoint | the epoch with the highest **validation class-mean Top-5 recall** (strict improvement, so the earliest epoch wins ties); kept in memory, not saved to disk |
@@ -158,7 +158,9 @@ For $N$ test samples with labels $y_i$, predicted probabilities $\hat{p}_i$, and
 $\mathcal{C}$ of classes present in the labels:
 
 - **Ranking.** Classes are sorted by decreasing probability, and exact ties go to the **lower class ID** (cell 15, `ranked`). Top-*k* hit: $h_i^{(k)} = \mathbb{1}[y_i \in \text{top-}k(\hat{p}_i)]$.
-- **Primary metric: class-mean Top-5 recall.**
+- **Primary metric: class-mean Top-5 recall.** Furnari, Battiato and Farinella introduced Top-*k*
+  recall for egocentric action anticipation to account for future uncertainty; averaging the per-class
+  recalls gives equal weight to each class [4].
 
   $$\text{cm-Top5} = \frac{1}{|\mathcal{C}|}\sum_{c\in\mathcal{C}}\frac{1}{n_c}\sum_{i:\,y_i=c} h_i^{(5)},$$
 
@@ -213,6 +215,16 @@ and in [FRAME_ORDER_METHODOLOGY.md](FRAME_ORDER_METHODOLOGY.md).
 | `train_run`, `predict`, `shuffle_frames` | cell 20 |
 | Tuning | cells 24 and 26; `results/tuning_*.csv`, `results/hparams.json` |
 | Main runs | cells 30 (Experiment A) and 37 (Experiment B); `results/runs/`, `results/predictions/` |
+
+## References
+
+1. F. Ragusa, A. Furnari, and G. M. Farinella, “MECCANO: A multimodal egocentric dataset for humans behavior understanding in the industrial-like domain,” *Computer Vision and Image Understanding*, vol. 235, art. 103764, 2023. [doi:10.1016/j.cviu.2023.103764](https://doi.org/10.1016/j.cviu.2023.103764).
+2. K. He, X. Zhang, S. Ren, and J. Sun, “Deep Residual Learning for Image Recognition,” in *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, pp. 770–778, 2016. [doi:10.1109/CVPR.2016.90](https://doi.org/10.1109/CVPR.2016.90).
+3. S. Hochreiter and J. Schmidhuber, “Long Short-Term Memory,” *Neural Computation*, vol. 9, no. 8, pp. 1735–1780, 1997. [doi:10.1162/neco.1997.9.8.1735](https://doi.org/10.1162/neco.1997.9.8.1735).
+4. A. Furnari, S. Battiato, and G. M. Farinella, “Leveraging Uncertainty to Rethink Loss Functions and Evaluation Measures for Egocentric Action Anticipation,” in *Computer Vision – ECCV 2018 Workshops*, pp. 389–405, 2019. [doi:10.1007/978-3-030-11021-5_24](https://doi.org/10.1007/978-3-030-11021-5_24).
+5. C. Szegedy, V. Vanhoucke, S. Ioffe, J. Shlens, and Z. Wojna, “Rethinking the Inception Architecture for Computer Vision,” in *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, pp. 2818–2826, 2016. [Official CVF publication](https://openaccess.thecvf.com/content_cvpr_2016/html/Szegedy_Rethinking_the_Inception_CVPR_2016_paper.html).
+6. I. Loshchilov and F. Hutter, “Decoupled Weight Decay Regularization,” in *International Conference on Learning Representations (ICLR)*, 2019. [Official OpenReview publication](https://openreview.net/forum?id=Bkg6RiCqY7).
+7. I. Loshchilov and F. Hutter, “SGDR: Stochastic Gradient Descent with Warm Restarts,” in *International Conference on Learning Representations (ICLR)*, 2017. [Official OpenReview publication](https://openreview.net/forum?id=Skq89Scxx).
 
 ## AI-assistance disclosure
 

@@ -55,7 +55,7 @@
    "status": "PASS"
   },
   {
-   "check": "tuning records match the current config hash and record a device",
+   "check": "tuning records retain documented legacy config/device metadata",
    "detail": [
     "older config hash than configs/experiments.yaml (documented in docs/HANDOFF.md, issue #15 notes); no top-level device field; env.train_device used"
    ],
@@ -72,12 +72,12 @@
    "status": "PASS"
   },
   {
-   "check": "NPZ files contain sample/video/segment identifiers",
+   "check": "NPZ files do not contain sample/video/segment identifiers",
    "detail": "none: keys are only *_probs and *_labels",
    "status": "NOTE"
   },
   {
-   "check": "model checkpoints are present in the repository",
+   "check": "model checkpoints are not present in the repository",
    "detail": "none tracked (.gitignore excludes *.pt; train_run keeps the best state in memory)",
    "status": "NOTE"
   }

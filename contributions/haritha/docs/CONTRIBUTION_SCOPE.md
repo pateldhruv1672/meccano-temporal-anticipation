@@ -2,6 +2,20 @@
 
 Reference commit: `256368b1ef1fb90e56e9764273f7b20401fdfdc4`. Status at M01: **planned; no analysis completed.**
 
+## Assignment record and scope clarification
+
+The original project action plan assigned Haritha implementation ownership for the training pipeline,
+the LSTM baseline and Experiments A and B. Later, following Drashti's instructions, Viraat assigned the
+six operational responsibilities documented below: independent verification of Experiments A and B,
+analysis of the 2 s dip and per-class/H2 findings, an executed verification notebook, and the LSTM and
+Experiment A/B report sections. Viraat explicitly authorized use of the existing saved predictions and
+said that retraining or downloading the dataset was unnecessary. He retained the single-frame baseline
+and reproducibility work and instructed Haritha to keep this work on a separate, unmerged branch.
+
+These later team instructions define this contribution. They supersede the earlier implementation
+ownership for Haritha's individual deliverables, but they do not change attribution: the original models
+and experiments were implemented and trained by the team, not by Haritha.
+
 ## What this contribution is, and is not
 
 - It **is** an independent recomputation of Experiments A and B from the team's saved
@@ -80,4 +94,4 @@ frame order, and a pre-defined diminishing-returns contrast for H2.**
 - **Objective:** an LSTM methodology section and Experiment A/B results sections for the final report.
 - **Source:** model and training code in notebook 02 (cell indices 19–20), `configs/experiments.yaml`, `results/hparams.json`, and my verified results.
 - **Limitations:** values are described as the ones actually used in the experiments; deviations from the proposal are stated.
-- **Done when:** every technical statement can be traced to a source cell, configuration value or verified result.
+- **Done when:** every technical statement can be traced to a source cell, configuration value or verified result, and the report sections include verified academic references.
