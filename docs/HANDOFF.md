@@ -2,7 +2,7 @@
 
 > **Keep this file current.** Update it in every PR (what changed, the current state, what comes next) and at the end of every work session, so the next session can continue without re-reading the history. Newest state first; keep it precise (paths, commits, numbers), not a diary.
 
-**Last updated:** 2026-11-23 · Issue #16 reproduction procedure prepared after `ac7570c`; genuine independent teammate execution is still pending
+**Last updated:** 2026-11-28 · Haritha's independent Experiment A/B verification and methodology review prepared for integration; Issue #16 Experiment C reproduction remains pending
 
 ## 1. Project in brief
 
@@ -59,11 +59,42 @@ DATA 255 (Section 22, Fall 2026) term project, Group 2: Drashti Shah, Viraat Cha
 | #9 LSTM baseline | PR for #9 | same grid at W = 2 s, τa = 1 s, seed 0, validation only; **frozen lr 1e-3, dropout 0.5** (val class-mean Top-5 0.256 at epoch 6; grid range 0.211–0.256; runner-up lr 3e-4 / dropout 0.5 at 0.251 is steadier); about 41 s per run; `results/tuning_lstm.csv`, `results/figures/tuning_lstm.png`. **All hyperparameters are now frozen in `results/hparams.json`.** |
 | #7 follow-up: train on the Apple GPU | PR (branch `issue-7-gpu-training`) | `train.device: mps` (falls back to cuda, then cpu); data order and frame shuffles still drawn on the CPU; best checkpoint copied to CPU; run records store `device`. Benchmark: LSTM 16 frames 0.94 s vs 2.49 s per 40-step epoch (2.5×), 8 frames 0.51 vs 1.27 s, single frame unchanged. Same-seed repeat on MPS is identical (0.1356 twice). |
 | #10 Experiment A | PR for #10 | 60 main runs on MPS (12 single frame + 48 ordered LSTM), 12.5 min. Canonical saved-prediction test class-mean Top-5: single frame 0.187 / 0.165 / 0.171 / 0.148 at τa 0.25 / 0.5 / 1 / 2 s; best LSTM 0.217 (4 s) / 0.188 (4 s, effectively tied with 1 s) / 0.181 (4 s) / 0.164 (2 s). Non-monotonic: the 2 s window dips at τa ≤ 1 s. H2: beyond about 1 s, gains are within seed SD at 3 of 4 horizons. Files: `results/summary.csv`, `expA_window_steps.csv`, `expA_window_pairs.csv`, `expA_saturation.csv`, `figures/expA_history_length.png`; statistics helpers `compare()`, `seed_rids()`, `test_hits()`. |
-| #11 Experiment B | PR for #11 | 48 shuffled-order LSTM runs on MPS, 12 min. Ordered beats shuffled by more than the pooled SD in 9/16 conditions (CI above 0 in 6, below 0 in 1: τa 0.5 s, W 0.5 s). At τa 0.25 s the gap widens with the window (+0.044 at 4 s), and the shuffled LSTM stays within ±0.02 of the single frame everywhere, so the gain over a single frame comes mainly from frame order. 16 uncorrected comparisons: descriptive. Files: `results/expB_order.csv`, `figures/expB_frame_order.png`. |
+| #11 Experiment B | PR for #11 | 48 shuffled-order LSTM runs on MPS, 12 min. Ordered beats shuffled by more than the pooled SD in 9/16 conditions (CI above 0 in 6, below 0 in 1: τa 0.5 s, W 0.5 s). At τa 0.25 s the gap widens with the window (+0.044 at 4 s), and the shuffled LSTM stays within ±0.02 of the single frame everywhere. This supports the usefulness of structured temporal context, but the full-shuffle design does not isolate chronological ordering alone (see the independent review below). 16 uncorrected comparisons: descriptive. Files: `results/expB_order.csv`, `figures/expB_frame_order.png`. |
 | #12 Experiment C | current work after `23bcb5d` | No new training: all 16 ordered-LSTM vs single-frame comparisons are recomputed from the saved float16 predictions. Gain exceeds pooled seed SD in 10/16 conditions; CI is above zero in 5 and below zero in 0. Best-window gains at τa 0.25 / 0.5 / 1 / 2 s are +0.029 / +0.022 / +0.010 / +0.016, so ordered history often helps but the gain does **not** grow with horizon. ResNet-50 at 400×224 is 14.698 GFLOPs/frame under the documented conv/linear convention. The verified full-notebook MPS comparison has full recomputation growing about 8.85→106.96 ms from 1→16 frames while streaming stays about 8.85–9.46 ms. CPU threads are pinned to 4; the nonlinear 16-frame CPU result is retained as the documented Apple/PyTorch NNPACK anomaly. Files: `results/expC_h1.csv`, `expC_cost.csv`, `expC_latency_raw.csv`, `figures/expC_horizon.png`, `figures/expC_accuracy_latency.png`. |
 | #13 Seed statistics and reliability | current work after `6e6ba3a` | Saved float16 NPZ predictions are now the canonical reproducible metric source; historical run JSON metrics remain unchanged. Test class-mean Top-5 differs in 24/108 main runs after float16 storage (15 by >0.0001; maximum 0.003194). Across 56 uncorrected comparisons, gains exceed pooled seed SD in 30; descriptive paired-bootstrap CIs are above/contain/below zero in 17/37/2. By experiment: A 11/24 above SD and 6/17/1 CI directions; B 9/16 and 6/9/1; C 10/16 and 5/11/0. No t-test or significance claim. Files: `results/metric_provenance.csv`, `seed_statistics.csv`, `bootstrap_reliability.csv`; canonical `summary.csv`, A/B figures and single-frame-relative columns were reconciled. |
 | #14 Error analysis | current work after `a4db4b2` | Canonical float16 predictions explain the non-monotonic W=2 s result without retraining. At τa=0.5 s, W=2 s is below W=1/W=4 s by 0.0130/0.0131 class-mean Top-5 and loses in 27/26 of 60 present classes; the five largest losses explain only 32.9%/35.2% of negative differences, so the dip is broad. Strong class imbalance can reverse conclusions from ordinary accuracy: at τa=0.25 s, single-frame sample Top-5 is 0.505 vs 0.402 for ordered W=4 s, while class-mean Top-5 is 0.187 vs 0.217. Frequent recurring confusions include `check_booklet ↔ align_objects`, `take_partial_model → check_booklet` and `plug_screw → align_objects/check_booklet`. Six examples were selected by a fixed seed-0 median-rank rule and visually checked against source frames; raw frames are deleted after creating the compact figure. Files: `results/error_analysis_per_class.csv`, `error_analysis_horizon_summary.csv`, `error_analysis_window_dip.csv`, `error_analysis_confusions.csv`, `error_analysis_examples.csv`, `figures/error_analysis_quantitative.png`, `figures/error_analysis_examples.png`. |
 | #15 Independent audit | current work after `f936905` | `notebooks/03_audit.ipynb` independently reconstructs annotations, samples, the 108-main/12-tuning run grid, 228 saved prediction splits, canonical metrics, A/B/C results, all 56 seed/bootstrap comparisons, cost-artifact identities, and principal error-analysis claims. Overall status: **PASS**. It performs no training, tuning, prediction generation, or timing benchmarks; all 120 run and 120 prediction hashes remain unchanged. Notes: this clone runs Python 3.11.15 rather than the original 3.12.6; historical CPU tuning records retain their pre-MPS config hash; one selected LSTM tuning row has tiny float32-vs-float16 secondary-metric deltas, while its primary selection metric is unchanged. Files: `notebooks/03_audit.ipynb`, `results/audit_summary.csv`. |
+
+### Independent Experiment A/B verification (Haritha)
+
+The original team trained the models; Haritha independently verified the saved predictions and performed
+the additional analyses below. Experiment A covered 60 runs (48 ordered LSTM and 12 single-frame
+references) and reproduced all 24 bootstrap intervals. Experiment B covered 96 LSTM runs in 48 matched
+ordered/shuffled pairs and reproduced all 16 intervals. There are 108 distinct main runs overall because
+the 48 ordered runs are shared by A and B. Canonical metrics derived from the saved float16 predictions
+were reproduced (aggregate differences were at most `1.1e-16` from summation order). Against the earlier
+float32 run records, 67/720 Experiment A and 77/1,152 Experiment B metric values differ; every difference
+is consistent with a true-class boundary tie after float16 serialization, but this cannot be proved because
+the original float32 probabilities were not saved.
+
+The Experiment B shuffle permutes every frame, so it changes both chronological order and whether the
+most recent frame is the LSTM's final input. Frame shuffling also consumes the generator used for training
+batch order: paired runs have the same minibatch order in epoch 1 and different orders in epochs 2–30.
+Experiment B therefore supports the usefulness of structured temporal context but does not isolate
+chronological ordering alone.
+
+The 2 s history-window investigation is exploratory: the dip is absent from validation seed means at every
+horizon and occurs against both neighbouring windows in all three test seeds only at the 0.5 s anticipation
+horizon. Between-window prediction-flip rates (13.8–25.1%, mean 18.4%) and within-window seed-churn rates
+(15.0–26.9%, mean 18.2%) are similar in size; this does not establish statistical equivalence or causality.
+The analysis has three seeds and seven test videos, samples within a video are dependent, and the saved
+archives have no sample identifiers. The [complete verification contribution](https://github.com/pateldhruv1672/meccano-temporal-anticipation/tree/8047fe49f1a8e2eef67c364114c14e833d69b908/contributions/haritha)
+retains the detailed methods, tests, tables and executed notebook.
+
+![Prediction flips between windows versus churn between seeds](../results/figures/prediction_flips_vs_seed_churn.png)
+
+*Exploratory comparison of sample-level Top-5 correctness flips caused by changing the history window
+with churn between seeds at a fixed window. Similar magnitudes are descriptive, not an equivalence test.*
 
 All branches are kept: `issue-1-environment`, `issue-3-features`, `issue-4-audit`, `issue-5-samples`, `issue-6-metrics`, `issue-7-training`, `issue-8-single-frame`, `issue-9-lstm`, `issue-7-gpu-training`, `issue-10-exp-a`, `issue-11-exp-b`.
 
