@@ -88,8 +88,7 @@ All branches are kept: `issue-1-environment`, `issue-3-features`, `issue-4-audit
   pooled seed SD 1.0593 percentage points. This is the independent evaluation
   check, not feature extraction.
 
-See [REPRODUCTION.md](REPRODUCTION.md) for the precise scope, links, and
-assistance disclosure. The [complete original contribution](https://github.com/pateldhruv1672/meccano-temporal-anticipation/tree/0f0c2e6c3c367bef506f2c5e6783a1dd00c0effc/contributions/viraat)
+See [REPRODUCTION.md](REPRODUCTION.md) for the precise scope and supporting evidence links. The [complete original contribution](https://github.com/pateldhruv1672/meccano-temporal-anticipation/tree/0f0c2e6c3c367bef506f2c5e6783a1dd00c0effc/contributions/viraat)
 retains both executed notebooks and detailed comparison artifacts.
 Only supplemental training checks and independent execution evidence are
 integrated here; the original models, results and canonical audit are unchanged.
