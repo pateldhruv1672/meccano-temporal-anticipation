@@ -85,7 +85,7 @@ All checks are read-only.
 | Check | Result |
 |---|---|
 | Branch | `feature/haritha-lstm-verification`, tracking `origin/feature/haritha-lstm-verification`, 0 ahead / 0 behind before this audit's edits |
-| Diff against base `256368b` | Final corrected working tree: 72 files, +11,647 lines, **all under `contributions/haritha/`**; 0 team files changed. The preceding committed head `d63a04b` contained 72 files and +11,594 lines. |
+| Diff against base `256368b` | Audited branch snapshot: 72 files, +11,647 lines, **all under `contributions/haritha/`**; 0 team files changed. These counts describe the snapshot audited for this document, not the current working tree or any later branch commit. |
 | Size | 4.0 MB; largest file is the notebook (1.59 MB); no other file above 1 MB |
 | Hygiene | no secrets, personal machine paths, e-mail addresses, `__pycache__`, `.DS_Store` or checkpoints tracked |
 | Links | 36 relative Markdown links and figure paths resolve; the added academic links use DOI or official publisher/CVF/OpenReview targets |
@@ -139,6 +139,5 @@ recall rather than inferred from a paper that merely reports the metric.
 - the team's 265 source artifacts are unchanged;
 - the executed notebook re-runs without error.
 
-No implementation work remains within the six updated responsibilities. Committing and pushing these
-final corrections remain manual user actions; this document does not claim that the uncommitted working
-tree has already been pushed.
+All six assigned responsibilities have been independently verified. The contribution is maintained on
+`feature/haritha-lstm-verification` and remains separate from, and unmerged into, `main`.
