@@ -2,7 +2,7 @@
 
 > **Keep this file current.** Update it in every PR (what changed, the current state, what comes next) and at the end of every work session, so the next session can continue without re-reading the history. Newest state first; keep it precise (paths, commits, numbers), not a diary.
 
-**Last updated:** 2026-11-28 · Haritha's independent Experiment A/B verification and methodology review prepared for integration; Issue #16 Experiment C reproduction remains pending
+**Last updated:** 2026-11-29 · Independent Experiment C evaluation reproduced (PASS); Viraat's single-frame checkpoint/retraining evidence and Haritha's independent Experiment A/B verification recorded
 
 ## 1. Project in brief
 
@@ -29,7 +29,8 @@ DATA 255 (Section 22, Fall 2026) term project, Group 2: Drashti Shah, Viraat Cha
 | Results | `results/` (audit tables, 120 run records and prediction files, canonical summary, Experiment A–C tables/figures, provenance, reliability, error-analysis artifacts, `audit_summary.csv`); `results_smoke/` is git-ignored |
 | Plan and tasks | `docs/ACTION_PLAN.md`, GitHub issues #1–#18 in milestones M1–M4 |
 | Data provenance | `docs/DATA.md` (sources, sizes, CRC-32, terms) |
-| Cross-member reproduction | `scripts/reproduce_expc_w4_h025.py`, instructions in `docs/REPRODUCTION.md`; prepared but **not yet independently executed** |
+| Cross-member reproduction | `scripts/reproduce_expc_w4_h025.py`, instructions in `docs/REPRODUCTION.md`; independent **PASS** log at `docs/reproduction/experiment_c_cross_member.txt` |
+| Single-frame supplemental verification | `scripts/verify_single_frame_training.py`, `results/reproducibility/single_frame/training_diagnostics.csv`, `results/figures/single_frame_training_diagnostics.png`; independent retraining report in `results/reproducibility/single_frame/retraining/` |
 
 **Machine:** MacBook Pro, Apple M5 (10 cores), 16 GB RAM, macOS 26.5.1, about 27 GB free disk. `ffmpeg` and `gh` (logged in as `pateldhruv1672`) are installed.
 
@@ -98,6 +99,31 @@ with churn between seeds at a fixed window. Similar magnitudes are descriptive, 
 
 All branches are kept: `issue-1-environment`, `issue-3-features`, `issue-4-audit`, `issue-5-samples`, `issue-6-metrics`, `issue-7-training`, `issue-8-single-frame`, `issue-9-lstm`, `issue-7-gpu-training`, `issue-10-exp-a`, `issue-11-exp-b`.
 
+### Independent single-frame verification and reproduction (Viraat)
+
+- **#8/#15 training checks:** All 18 baseline/tuning histories (540 epoch
+  records) use the earliest validation-selected maximum. Across 12 main
+  baseline runs, loss falls from first to final epoch in 12/12, checkpoints
+  occur at epochs 10–28, and selected validation recall exceeds final-epoch
+  recall by 0.81 percentage points on average. Descriptive, not a proof of
+  overfitting. Run `uv run --locked python scripts/verify_single_frame_training.py --check`.
+- **#15 retraining:** One fresh 30-epoch single-frame head at a 1 s horizon,
+  seed 0, on Apple M4 MPS with the original v1.0 frozen features. All 40
+  cache feature/metadata hashes verified. Same selected epoch (15), identical
+  saved prediction arrays, exact agreement of all eight validation/test
+  metrics and the recorded training curves. Test class-mean Top-5 is
+  17.0735%. The retraining report records the actual execution, not a new
+  canonical experiment or a comparison of historical weight-file bytes.
+- **#16 teammate evaluation:** The unchanged Experiment C script produced
+  PASS at `6b7ca1a` on Viraat's Mac; gain 2.9439 percentage points against
+  pooled seed SD 1.0593 percentage points. This is the independent evaluation
+  check, not feature extraction.
+
+See [REPRODUCTION.md](REPRODUCTION.md) for the precise scope and supporting evidence links. The [complete original contribution](https://github.com/pateldhruv1672/meccano-temporal-anticipation/tree/0f0c2e6c3c367bef506f2c5e6783a1dd00c0effc/contributions/viraat)
+retains both executed notebooks and detailed comparison artifacts.
+Only supplemental training checks and independent execution evidence are
+integrated here; the original models, results and canonical audit are unchanged.
+
 ## 5. Decisions and deviations to remember
 
 - **Input frames:** the full 1920×1080 frame is resized to 400×224 (aspect kept, no centre crop), so hands and parts at the frame edges stay visible.
@@ -122,16 +148,16 @@ All branches are kept: `issue-1-environment`, `issue-3-features`, `issue-4-audit
 - **Qualitative protocol (#14):** seed 0 and six contrast categories were fixed first; candidates were selected nearest the median ground-truth-rank contrast with a stable sample-index tie-break and a new video where possible. Manual visual fields are explicitly descriptive and non-causal. The six reviewed examples support fine-part ambiguity and occlusion in individual cases; only two show visible viewpoint change, which is insufficient for a systematic camera-motion claim.
 - **Independent audit (#15):** `03_audit.ipynb` is intentionally separate from notebook 02 and has no model, optimizer, training, tuning, prediction-writing, or timing code. It recomputes from annotations and saved float16 predictions, asserts all important invariants, and writes only `results/audit_summary.csv`.
 - **Audit provenance notes (#15):** all 108 main records match the current config hash. The 12 validation-only CPU tuning records preserve their older config hash and predate the top-level `device` field (`env.train_device` still records CPU). In one selected LSTM tuning row, historical float32 class-mean Top-1 and Top-1 accuracy differ from saved-float16 recomputation by −0.000330688 and −0.00102459; the class-mean Top-5 selection metric is identical, so model selection is unaffected. Issue #14 probability proxies match within `1e-7` float32 serialization tolerance.
-- **Issue #16 preparation is not reproduction:** the standalone script recomputes Experiment C at W=4 s, τa=0.25 s from six committed NPZ files, checks exact seed/aggregate values against canonical CSVs, needs no data/GPU/training, and passed a developer self-test in under one second. This does **not** satisfy the proposal until a teammate who did not write the component sends their identity, commit, environment, complete output, and PASS/FAIL.
+- **Issue #16 independent evaluation:** the standalone script recomputes Experiment C at W=4 s, τa=0.25 s from six committed NPZ files, checks exact seed/aggregate values against canonical CSVs, and needs no data/GPU/training. In addition to the original developer self-test, Viraat's actual independent PASS log now records the teammate, commit, environment and full output. See `docs/reproduction/experiment_c_cross_member.txt`; review the issue's broader checklist separately.
 
 ## 6. Next steps (in order)
 
-1. **#16 remains open:** give `docs/REPRODUCTION.md` and the exact committed revision to an eligible teammate; retain their genuine output.
-2. After independent reproduction succeeds, **#17** updates the README with final results and figures.
+1. Review the fresh retraining evidence for **#15**; record the independent evaluation sign-off for **#16** using the saved log. Reconcile #16's broader feature-extraction checklist before closing it.
+2. **#17** updates the README with final group results and figures; include the reproducibility findings and assistance disclosure in the report.
 3. **#18** only if time allows.
 
 ## 7. Open items
 
 - A Windows teammate should run `py scripts/download_meccano.py --videos 0009` and report on #2.
-- Cross-member reproduction (#16) is prepared but pending. The developer self-check is not acceptable evidence; completion requires an eligible teammate's genuine output.
+- Cross-member evaluation reproduction (#16) has an actual independent PASS log. The issue's requested sign-off and reconciliation of its additional feature-extraction task remain to be recorded; do not close it automatically.
 - **Full local reproduction passed (2026-11-23):** this Desktop clone reconstructed and CRC-verified all 20 videos, validated 8,857 annotations and 301,054 frames, regenerated all 20 float16 feature caches, then executed notebooks 01 and 02 end to end with the dedicated `.venv` kernel. All cells passed; all 120 run-record and 120 prediction hashes remained unchanged. The local `data/` cache and generated standardisation tensor remain git-ignored.

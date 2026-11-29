@@ -1,0 +1,188 @@
+{
+  "batch_size": 128,
+  "best_epoch": 15,
+  "branch": "viraat-baseline-reproduction",
+  "cache_manifest_canonical_sha256": "fec606d337e9a8e1ee7d34a700461f5a82e2dd65dcb77c435085786be38d10a2",
+  "cache_manifest_files_verified": 40,
+  "cache_provenance_note": "All 40 feature/metadata files match the published v1.0 manifest; the official annotation CSVs match their source hashes. The release README identifies v1.0 as the original experiment cache; historical run JSONs do not contain individual feature hashes.",
+  "cache_release": "dhruv1672/meccano-resnet50-features@v1.0",
+  "canonical_metrics_match": true,
+  "checkpoint_match": true,
+  "checkpoint_sha256": "e813445f1263ba6285c0a66f7d519905ddea5b3aab10ff86a3343057969b07c9",
+  "dropout": 0.3,
+  "eligible_samples": {
+    "test": 2810,
+    "train": 5042,
+    "val": 976
+  },
+  "environment": {
+    "cpu_threads": 10,
+    "device": "mps",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.12.12",
+    "torch": "2.15.0"
+  },
+  "epochs": 30,
+  "executed_utc": "2026-11-28T13:01:47.049172+00:00",
+  "execution_revision": "b0be4d06469c5e6e3d7741f056f762e57022125f",
+  "execution_status": "COMPLETE",
+  "historical_test_seed_sd": 0.002313206498807925,
+  "horizon_s": 1.0,
+  "learning_rate": 0.0003,
+  "local_checkpoint": "data/reproduction/viraat/single_frame_h1_s0.pt",
+  "local_input_sha256": {
+    "data/meccano-resnet50-features/annotations/MECCANO_test_actions.csv": "ce1ad6acb3f853903aac609ad4f3ed8100414bda9335376cee6b09ca09d1c06d",
+    "data/meccano-resnet50-features/annotations/MECCANO_train_actions.csv": "e6cd2766df75c92d32118a492b7f930d678bf3c3d98b4b0f5a6ba178d1eb799d",
+    "data/meccano-resnet50-features/annotations/MECCANO_val_actions.csv": "6bad842f8682889bd570e59f0e2afcef58005318e39903312b7b332362a24339",
+    "data/meccano-resnet50-features/features/0001.json": "de3a3df330f69135ea116103b15584a5e26ec5163951de3397e485e61d7c4edf",
+    "data/meccano-resnet50-features/features/0001.npy": "ca89e1b35824d40aabc58512923a0e5a9269e0a847145578d82301c7670c2442",
+    "data/meccano-resnet50-features/features/0002.json": "15792e4de07a07e8524a75e6999ed345bc8415b31e4c46de2d01de57eaa20b0e",
+    "data/meccano-resnet50-features/features/0002.npy": "7b1b5f65798575207b0490fcd3432f907da18bf5e52c9781dd5417bdb5ed4234",
+    "data/meccano-resnet50-features/features/0003.json": "dbf5e737f47f2b6f858b6b8520f769ee8969fbbe5ed4ee3a13e540fa1e0a28f7",
+    "data/meccano-resnet50-features/features/0003.npy": "f2d709a45928058e69662ee3bc5d5984c2cccc7b6c21f2af3975fe96ee51a8c2",
+    "data/meccano-resnet50-features/features/0004.json": "51186ae51e81c2e77ffbe2c5320d9062ec15738354ff6f538ccd25d738685a32",
+    "data/meccano-resnet50-features/features/0004.npy": "847c4c510af62418af6de06e9e8c996ba9bd2dfdbe89d148383b20616a09fbc3",
+    "data/meccano-resnet50-features/features/0005.json": "da4e50c83dd463a43f0a05c18efffb750c6ca3b9ab80a0e99f9154f4bc08711c",
+    "data/meccano-resnet50-features/features/0005.npy": "dbbc27f82361e52ee99d9fecfc5e4e27264d801be678aebae01f0fe4c3b0ad0a",
+    "data/meccano-resnet50-features/features/0006.json": "831b0821f344ae4047d82eebce5069f3c10d778ce60cbec746200ea8fc30f479",
+    "data/meccano-resnet50-features/features/0006.npy": "64bd6c399ed3f53ab950875f774b3b52ef3a90e1d0f63887cbaff7a6ef7bbeba",
+    "data/meccano-resnet50-features/features/0007.json": "41270012a5380091bd77c19d08f14a53de4a12583ddc62ce933a6e46aacf621b",
+    "data/meccano-resnet50-features/features/0007.npy": "abd258b47f1232ac5467b892c38c37102d49c820f01d7b46f9d0ca61d3dd5f02",
+    "data/meccano-resnet50-features/features/0008.json": "250e38f9f8b1a3d140bc8339b464e706679174454cdc269bfd6f6aecc8d8ffd7",
+    "data/meccano-resnet50-features/features/0008.npy": "de63a4d07e14d9681122d4630b4913ac4dfc8768732654e10a287704966bd467",
+    "data/meccano-resnet50-features/features/0009.json": "5b794ae0eff963146244c360b5adf84510d6b5ee4564e7fff68588c491fd2bb9",
+    "data/meccano-resnet50-features/features/0009.npy": "4a61e25eff3bba20a32d9e1a173723a4ddde0b252b1beb7cce9f873d224924d5",
+    "data/meccano-resnet50-features/features/0010.json": "14a322f22a90e3b218ecbe1bc34fe1c1845469d3788dfc6b41098d465a57c61d",
+    "data/meccano-resnet50-features/features/0010.npy": "84fa7233cb7924dbe72a56a085d433f3834b76fe6f2290970545f22c2588f416",
+    "data/meccano-resnet50-features/features/0011.json": "60f546dd397814568c83c6e9eaf32e9805552b94bfc01884128f072edf2e6d60",
+    "data/meccano-resnet50-features/features/0011.npy": "42177f4af16fbfa1dab9ac86303bc6edbfe62a4abbf673aad20b3af55a8a8386",
+    "data/meccano-resnet50-features/features/0012.json": "ab2be5f030dc6034fa506132bf715e113ee0851c07ce104db5148105ac31d07f",
+    "data/meccano-resnet50-features/features/0012.npy": "d08fd68912b5dc1633a5eec8ccbf440faf36ffa22ca0d5e2888ee209c594322d",
+    "data/meccano-resnet50-features/features/0013.json": "c7d0e47fa16c1ac7ee20cebc56a84aaf794e5e1294d08b7f4548109caa7e7f80",
+    "data/meccano-resnet50-features/features/0013.npy": "643d2aba5a906bf83900697aab95af81cfcc40c83b063eac9d3c1b7fb9ce04bf",
+    "data/meccano-resnet50-features/features/0014.json": "267629beccfb6d1970504e320e749158d45a5b6b6ce2819e38627eb010bba440",
+    "data/meccano-resnet50-features/features/0014.npy": "04d1421b15df2ae42fbcf47116a48ae9825bfad9e04fdb052e515835c6f72b1f",
+    "data/meccano-resnet50-features/features/0015.json": "14cee974ce6eb93769e09ce64969121717394c867d6c82ac1c5983d9aeeda9db",
+    "data/meccano-resnet50-features/features/0015.npy": "ed4ac1f1bb9c7c54291db91062cda8a0d7891213a3d6d41a1df481c98bfc249a",
+    "data/meccano-resnet50-features/features/0016.json": "67c0a1da0f8121db72ac1cf8ccc41fc0607dfb573872853d1312b0e83aa9ea5a",
+    "data/meccano-resnet50-features/features/0016.npy": "ece8c10ef05e3e2b8808a1a29ba71e50ebaf1111bb7a39b7d8feefffe77494e4",
+    "data/meccano-resnet50-features/features/0017.json": "97d19abee483da64d94bea2365d6d41bf4f628e66d96d296175c06de217c2bdf",
+    "data/meccano-resnet50-features/features/0017.npy": "5b11e5be75108314a5c42391cf445e8735ef97dad4562cbca46235b82d8b820a",
+    "data/meccano-resnet50-features/features/0018.json": "150b43f71939470ee3509be44bd6cc1b8dbd9fe13b57230976f5156555f18e40",
+    "data/meccano-resnet50-features/features/0018.npy": "00f0ae6ebecece9db741abcaa23f276b9768792c55d1ce13af9d999b9de8bf3b",
+    "data/meccano-resnet50-features/features/0019.json": "3c3083d0daa110e2cbd4a534da65dd5bdba0b7472cab225cde21870e424804c3",
+    "data/meccano-resnet50-features/features/0019.npy": "b7adbda900c41aff9ff37aeda4081a39c03fa7977adcdbc85b348008080460f7",
+    "data/meccano-resnet50-features/features/0020.json": "7f03cb64dd9937f459ecf5f44293f80ac9fd229d83414e904e5cde8848cc7b13",
+    "data/meccano-resnet50-features/features/0020.npy": "66cf324637d1b48180db10c6245453069de060649ff4f60cd2f5f23e8bf311a5",
+    "data/meccano-resnet50-features/manifest.json": "6229e7676c14c5c6ed95aeb9f6c13ceb915b904fc2ea2376e9a4cacf3d8470b2",
+    "data/meccano-resnet50-features/per_video.csv": "373b6088c594dc125ee05f1f98b8b2685f84c24e07f2b0248983904ab05c07b6",
+    "data/meccano-resnet50-features/splits.json": "c7f1b29352ead0f76e9c209512831500735b18d7300c5860b41300b9f1616c59"
+  },
+  "max_probability_abs_delta": {
+    "test": 0.0,
+    "val": 0.0
+  },
+  "original_artifacts_unchanged": true,
+  "primary_test_metric_match": true,
+  "reference_best_epoch": 15,
+  "reference_canonical_metrics": {
+    "test": {
+      "cm_top1_recall": 0.03562171790764402,
+      "cm_top5_recall": 0.17073460695782489,
+      "n_classes": 60,
+      "n_samples": 2810,
+      "top1_acc": 0.19750889679715303,
+      "top5_acc": 0.5220640569395018
+    },
+    "val": {
+      "cm_top1_recall": 0.033436450015922436,
+      "cm_top5_recall": 0.20143983282388978,
+      "n_classes": 56,
+      "n_samples": 976,
+      "top1_acc": 0.16290983606557377,
+      "top5_acc": 0.4661885245901639
+    }
+  },
+  "reference_environment": {
+    "config_sha256": "bd422d4edfea31ea6becd227f57d4747ae6a848729eb8d5eba7bc407edb66399",
+    "git_commit": "a002d48",
+    "mps_available": true,
+    "numpy": "2.5.5",
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "processor": "arm",
+    "python": "3.12.6",
+    "smoke": false,
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "train_device": "mps"
+  },
+  "reference_run_id": "main_single_last_h1.0_ordered_s0",
+  "reference_train_seconds": 4.3,
+  "reproduction_outcome": "IDENTICAL_SAVED_PREDICTIONS_AND_CHECKPOINT",
+  "retrained_canonical_metrics": {
+    "test": {
+      "cm_top1_recall": 0.03562171790764402,
+      "cm_top5_recall": 0.17073460695782489,
+      "n_classes": 60,
+      "n_samples": 2810,
+      "top1_acc": 0.19750889679715303,
+      "top5_acc": 0.5220640569395018
+    },
+    "val": {
+      "cm_top1_recall": 0.033436450015922436,
+      "cm_top5_recall": 0.20143983282388978,
+      "n_classes": 56,
+      "n_samples": 976,
+      "top1_acc": 0.16290983606557377,
+      "top5_acc": 0.4661885245901639
+    }
+  },
+  "retrained_pre_quantization_metrics": {
+    "test": {
+      "cm_top1_recall": 0.03562171790764402,
+      "cm_top5_recall": 0.17073460695782489,
+      "n_classes": 60,
+      "n_samples": 2810,
+      "top1_acc": 0.19750889679715303,
+      "top5_acc": 0.5220640569395018
+    },
+    "val": {
+      "cm_top1_recall": 0.033436450015922436,
+      "cm_top5_recall": 0.20143983282388978,
+      "n_classes": 56,
+      "n_samples": 976,
+      "top1_acc": 0.16290983606557377,
+      "top5_acc": 0.4661885245901639
+    }
+  },
+  "retrained_prediction_sha256": "b9486a048dbe088a1c0c2cb50dec995cf9ae6023b2d9fa28ed56a508debed113",
+  "saved_prediction_bit_identical": {
+    "test": true,
+    "val": true
+  },
+  "seed": 0,
+  "source_artifact_sha256": {
+    "configs/experiments.yaml": "bd422d4edfea31ea6becd227f57d4747ae6a848729eb8d5eba7bc407edb66399",
+    "notebooks/02_experiments.ipynb": "d849b5136eca3cc5c383ef3c9b76c2ce31b3c03d4ae7b105256599f98cc40ebd",
+    "results/audit/class_counts.csv": "8f40ffb477482aa94b31d2b515a865f62b0560013268e668bd9e27dae59099a2",
+    "results/audit/sample_counts.csv": "1581846e7f252ccc250f498449d8bca24d5d33159a7a76455e881912b0a8ee38",
+    "results/feature_extraction/per_video.csv": "373b6088c594dc125ee05f1f98b8b2685f84c24e07f2b0248983904ab05c07b6",
+    "results/hparams.json": "961008dc031dfa71ca0666325dd3fb29a4317656be1f10aab6f3de2be8f0cd52",
+    "results/predictions/main_single_last_h1.0_ordered_s0.npz": "b9486a048dbe088a1c0c2cb50dec995cf9ae6023b2d9fa28ed56a508debed113",
+    "results/runs/main_single_last_h1.0_ordered_s0.json": "9e01955f6dad2732886a067a44144fd678e2d63554c0430b168e308d929b0a5d",
+    "results/summary.csv": "0c8c9d48d6a7f93ce814f81739e7a1aace26272e5fcba1d23929bcc2b26eb372"
+  },
+  "source_revision": "256368b1ef1fb90e56e9764273f7b20401fdfdc4",
+  "test_primary_delta": 0.0,
+  "train_seconds": 3.9932105829939246,
+  "trainable_parameters": 1080381,
+  "training_curve_max_abs_delta": {
+    "train_loss": 0.0,
+    "val_cm_top5": 0.0,
+    "val_top1": 0.0
+  },
+  "training_standardization_frames": 170327
+}
