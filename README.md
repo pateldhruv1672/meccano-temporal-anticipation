@@ -14,7 +14,7 @@ How do the amount and temporal structure of past visual observations affect futu
 
 **Action anticipation** scores the next action from observations that end before the action begins. **Action recognition** classifies an action from observations that overlap or include the action interval. This project studies anticipation on recorded MECCANO egocentric assembly videos. It does not evaluate live systems and does not establish deployment readiness.
 
-Primary metric: class-mean Top-5 recall on a shared eligible test set (stable descending score ranking; lower class ID wins ties). Settings live in [`configs/experiments.yaml`](configs/experiments.yaml); frozen learning rates and dropout in [`results/hparams.json`](results/hparams.json).
+Primary metric: class-mean Top-5 recall on a shared eligible test set (stable descending score ranking; lower class ID wins ties). Settings live in [`configs/experiments.yaml`](configs/experiments.yaml); frozen learning rates and dropout in [`results/hparams.json`](results/hparams.json). Methodological decisions, profiling protocol and statistical limitations are documented in [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md).
 
 ## Method overview
 
