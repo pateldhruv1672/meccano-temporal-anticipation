@@ -20,6 +20,8 @@ Haritha’s independent review notes that the dip is absent from validation seed
 
 **Interpretation.** Additional temporal context is not uniformly beneficial. These results do **not** establish a consistent diminishing-returns threshold (H2). No causal explanation for the intermediate-window dip is claimed.
 
+Two complementary H2 readings appear in notebook 02 and the Experiment A tables: (1) a pre-registered step rule that stops at the first non-improving window step, which the 2 s dip can make misleading; (2) a proposal-faithful reading based on the shortest window that no longer window beats by more than pooled seed SD ([`results/expA_saturation.csv`](../results/expA_saturation.csv), [`results/expA_window_steps.csv`](../results/expA_window_steps.csv)). Neither replaces the other.
+
 ## Experiment B: frame structure
 
 Ordered and fully shuffled LSTM runs share the same architecture and hyperparameters. Full shuffling permutes every frame in the window, so it changes both chronological order and **which frame occupies the final LSTM input position**. Shuffle draws also consume the training RNG used for minibatch order: paired ordered/shuffled runs share epoch-1 batch order and diverge in epochs 2–30.
@@ -61,5 +63,9 @@ All intervals are uncorrected and descriptive. Within-video dependence, three se
 - No external-dataset generalization study; no deployment-readiness claim
 - Tuning runs (#8, #9) were trained on CPU before MPS main runs; device is recorded per run
 - LSTM hyperparameter choice wins on a sharp validation peak; the runner-up is within noise of a two-video validation set—the pre-declared selection rule was kept
+
+**Audit notebook notes** ([`notebooks/03_audit.ipynb`](../notebooks/03_audit.ipynb)). All 108 main run records match the current config hash. The 12 validation-only CPU tuning records retain an older pre-MPS config hash (`env.train_device` still records CPU). In one selected LSTM tuning row, historical float32 class-mean Top-1 and Top-1 accuracy differ from float16 recomputation by about −0.000330688 and −0.00102459; the class-mean Top-5 selection metric is identical, so model selection is unaffected. Issue #14 probability proxies match within `1e-7` float32 serialization tolerance.
+
+**Error-analysis conventions.** Quantitative error tables average metrics over the three saved seed runs (not probability ensembles). Frequency bins use eligible training counts: rare &lt;20, medium 20–99, common ≥100. Qualitative examples used a fixed seed-0 median-rank protocol; manual visual fields are descriptive and non-causal ([`results/error_analysis_*.csv`](../results/), [`results/figures/error_analysis_quantitative.png`](../results/figures/error_analysis_quantitative.png)).
 
 Responsible use of MECCANO (no redistribution of raw videos or feature caches in this repository) is stated in [DATA.md](DATA.md) and the README.

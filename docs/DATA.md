@@ -2,7 +2,7 @@
 
 ## Source
 
-- Official page: https://iplab.dmi.unict.it/MECCANO/ (the HyperAI listing cited in the proposal mirrors the same files)
+- Official page: https://iplab.dmi.unict.it/MECCANO/
 - RGB videos: `https://iplab.dmi.unict.it/sharing/MECCANO/MECCANO_RGB_Videos.zip` (one zip, 11,920,575,383 bytes, DEFLATE members, HTTP range requests supported)
 - Action annotations: `https://iplab.dmi.unict.it/sharing/MECCANO/MECCANO_action_annotations.zip` (64,921 bytes)
 - Download: `scripts/download_meccano.py` (see the README). It records what it fetched in `data/download_manifest.json`.
