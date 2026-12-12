@@ -195,7 +195,7 @@ Required inputs: [`results/test_sample_video_mapping.csv`](results/test_sample_v
 | Viraat Chaudhary | Independent Experiment C reproduction, single-frame training verification, checkpoint diagnostics, and independent baseline retraining |
 | Naga Sai Haritha Gottumukkala | Independent Experiment A/B verification, history-duration analysis, prediction-instability analysis, and identification of frame-shuffling methodological limitations |
 
-Original implementation and later independent verification are distinct roles in the table above.
+Original implementation and later independent verification are distinct roles in the table above. A permanent contribution and peer-review record is maintained in [`docs/CONTRIBUTIONS.md`](docs/CONTRIBUTIONS.md).
 
 ## References and assistance disclosure
 
