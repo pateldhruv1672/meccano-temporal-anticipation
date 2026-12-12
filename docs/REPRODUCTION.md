@@ -167,3 +167,88 @@ Keep data, annotations, cached features, and checkpoints out of Git.
 The fresh-training comparison addresses the retraining item in
 [issue #15](https://github.com/pateldhruv1672/meccano-temporal-anticipation/issues/15);
 the team should review the remaining issue requirements before closing it.
+
+## Video-grouped bootstrap (supplementary reliability)
+
+The sample-index paired bootstrap in `results/bootstrap_reliability.csv`
+resamples the 2,810 eligible test actions independently. Those actions come
+from only seven test videos, so within-video dependence is ignored. The
+supplementary procedure in `scripts/video_grouped_bootstrap.py` instead
+resamples **videos** and recomputes all 56 Experiment A/B/C comparisons.
+
+### Method
+
+- Resampling unit: one of the seven test video IDs
+  (`0008`, `0009`, `0010`, `0011`, `0012`, `0019`, `0020`).
+- For each of 10,000 replicates, draw seven video IDs with replacement
+  (NumPy RNG seed `20261211`).
+- When a video is drawn more than once, include all of its observations with
+  that multiplicity.
+- Use the same video draw for both sides of a comparison and for all three
+  training seeds (0, 1, 2). Seeds are not resampled.
+- On each replicate, recompute class-mean Top-5 recall under the frozen
+  definition (stable descending score ranking; lower class ID wins ties;
+  unweighted mean over classes present in that replicate).
+- Report the mean seed-averaged gain A−B and the 2.5th / 97.5th percentiles
+  of the replicate differences. No p-value and no multiple-comparison
+  correction; intervals are descriptive.
+
+### Required inputs
+
+No MECCANO download, feature cache, GPU, training, or prediction regeneration:
+
+- `results/test_sample_video_mapping.csv` — columns `sample_index`, `video_id`, `label` (2,810 rows)
+- `results/predictions/main_*.npz` — the 108 main float16 prediction files
+- `configs/experiments.yaml` — windows, horizons, seeds, Top-5
+- `results/seed_statistics.csv` — used to confirm seed-level scores before bootstrapping
+
+### Run
+
+From the repository root, after `uv sync` (or an equivalent environment with
+NumPy, pandas and PyYAML):
+
+```bash
+uv run python scripts/video_grouped_bootstrap.py --from-mapping
+```
+
+Expected runtime is on the order of one to two minutes on an ordinary CPU.
+The script overwrites `results/video_grouped_bootstrap.csv`.
+
+### Expected results
+
+Successful output includes:
+
+```text
+loaded mapping from results/test_sample_video_mapping.csv (2810 rows)
+loaded hit arrays for 108 prediction files
+all 56 canonical seed-level comparison scores reproduced
+wrote results/video_grouped_bootstrap.csv (56 rows)
+class coverage across replicates: min=48, median=59.0, max=60
+grouped CI directions: above_zero=23, contains_zero=31, below_zero=2
+```
+
+Direction counts across all 56 comparisons: **23** intervals wholly above
+zero, **31** containing zero, **2** wholly below zero. Relative to the
+sample-index bootstrap (17 / 37 / 2), eight comparison direction categories
+change. Selected Table VII values (proportions; percentage points in
+parentheses) include:
+
+| Comparison | Mean gain | Grouped 95% CI |
+|---|---|---|
+| A, τa=0.5 s, W=2−W=1 | −0.0130 (−1.30 pp) | −0.0267 to −0.0001 (−2.67 to −0.01 pp) |
+| B, τa=0.25 s, W=4, ordered−shuffled | +0.0437 (+4.37 pp) | +0.0243 to +0.0753 (+2.43 to +7.53 pp) |
+| B, τa=0.5 s, W=0.5, ordered−shuffled | −0.0144 (−1.44 pp) | −0.0247 to −0.0065 (−2.47 to −0.65 pp) |
+| C, τa=0.25 s, W=4 vs single | +0.0294 (+2.94 pp) | +0.0088 to +0.0708 (+0.88 to +7.08 pp) |
+| C, τa=0.5 s, W=4 vs single | +0.0225 (+2.25 pp) | −0.0024 to +0.0575 (−0.24 to +5.75 pp) |
+| C, τa=1 s, W=4 vs single | +0.0104 (+1.04 pp) | −0.0054 to +0.0325 (−0.54 to +3.25 pp) |
+| C, τa=2 s, W=2 vs single | +0.0158 (+1.58 pp) | +0.0085 to +0.0272 (+0.85 to +2.72 pp) |
+
+### Statistical limitations
+
+- Only seven video groups: intervals remain wide and descriptive.
+- Present-class averages omit classes absent from a replicate (about 48–60
+  classes per replicate; median 59).
+- Training-seed variation is not bootstrapped; seeds stay fixed.
+- The 56 comparisons are uncorrected; do not treat interval coverage as a
+  family-wise significance statement.
+- This check does not retrain models or regenerate predictions.
