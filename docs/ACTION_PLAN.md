@@ -43,7 +43,7 @@ Every task is a GitHub issue. Milestones follow the proposal's four phases. Impl
 | #14 | Error analysis and qualitative examples | M3 | Dhruvkumar Patel | #13 |
 | #15 | Audit notebook: recompute every reported number; independent single-frame retraining evidence recorded | M4 | Dhruvkumar Patel | #13, #14 |
 | #16 | Cross-member reproduction of a key result (**independent evaluation PASS recorded; review remaining checklist**) | M4 | A member who did not write the component (proposal: Resources) | #15 |
-| #17 | Figures, README results, report and presentation | M4 | All members | #13, #14, #15 |
+| #17 | Figures, README results, report and presentation (**README + reproduction docs updated for video-grouped bootstrap; report/presentation still pending**) | M4 | All members | #13, #14, #15 |
 | #18 | Stretch: lightweight Transformer over the window | M4 | Any member, only if time allows | #10 |
 
 ## Fixed rules (set before any test result is seen)
@@ -53,7 +53,7 @@ Every task is a GitHub issue. Milestones follow the proposal's four phases. Impl
 - **Same budget:** frozen ResNet-50 features, same projection, optimiser, schedule, epochs and batch size for every run.
 - **Selection:** learning rate and dropout chosen on validation at τa = 1 s, seed 0, then frozen. Checkpoint = best validation class-mean Top-5 recall.
 - **Primary metric:** class-mean Top-5 recall. Secondary: Top-1/Top-5 accuracy, per-class recall, confusion matrices.
-- **Reliability:** 3 seeds; a gain counts when it exceeds the pooled seed SD; 95% paired-bootstrap CIs for differences. No significance claims without a suitable test.
+- **Reliability:** 3 seeds; a gain counts when it exceeds the pooled seed SD; 95% paired-bootstrap CIs for differences (sample-index bootstrap in the main notebook; supplementary video-grouped bootstrap over the seven test videos). No significance claims without a suitable test.
 - **Test set:** scored once, after the rules above are frozen.
 
 ## Experiment grid
@@ -71,10 +71,12 @@ Every task is a GitHub issue. Milestones follow the proposal's four phases. Impl
 - `notebooks/02_experiments.ipynb`: audit, samples, models, all experiments, statistics, cost and error analysis, every table and figure as output
 - `notebooks/03_audit.ipynb`: independently recomputes reported results from frozen artifacts; it never trains, tunes, or rewrites predictions
 - `scripts/reproduce_expc_w4_h025.py` + `docs/REPRODUCTION.md`: fast no-data Experiment C evaluation reproduction; independent execution PASS retained in `docs/reproduction/experiment_c_cross_member.txt`
+- `scripts/video_grouped_bootstrap.py` + `results/test_sample_video_mapping.csv` + `results/video_grouped_bootstrap.csv`: supplementary video-grouped paired bootstrap for all 56 A/B/C comparisons (10,000 replicates, RNG seed 20261211); no-data path via `--from-mapping`
 - `scripts/verify_single_frame_training.py`: supplemental checkpoint and training-history check (18 runs, 540 epoch records); outputs in `results/reproducibility/single_frame/training_diagnostics.csv` and `results/figures/single_frame_training_diagnostics.png`
 - `results/reproducibility/single_frame/retraining/single_frame_h1_s0_retraining_report.json`: independent 30-epoch single-frame head retraining comparison and actual execution provenance; full evidence linked from `docs/REPRODUCTION.md`
 - `configs/experiments.yaml`: the single source of experiment settings
-- `results/`: run records, predictions, `summary.csv`, figures
+- `results/hparams.json`: frozen learning rate and dropout for single-frame and LSTM families
+- `results/`: run records, predictions, `summary.csv`, figures under `results/figures/`
 
 ## Risks
 

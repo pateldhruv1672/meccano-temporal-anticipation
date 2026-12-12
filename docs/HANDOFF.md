@@ -2,7 +2,7 @@
 
 > **Keep this file current.** Update it in every PR (what changed, the current state, what comes next) and at the end of every work session, so the next session can continue without re-reading the history. Newest state first; keep it precise (paths, commits, numbers), not a diary.
 
-**Last updated:** 2026-11-29 · Independent Experiment C evaluation reproduced (PASS); Viraat's single-frame checkpoint/retraining evidence and Haritha's independent Experiment A/B verification recorded
+**Last updated:** 2026-12-12 · Video-grouped bootstrap supplementary analysis implemented locally on `verify-video-grouped-bootstrap` (awaiting human Git integration); scientific experiments and prior independent reproductions remain complete
 
 ## 1. Project in brief
 
@@ -30,6 +30,7 @@ DATA 255 (Section 22, Fall 2026) term project, Group 2: Drashti Shah, Viraat Cha
 | Plan and tasks | `docs/ACTION_PLAN.md`, GitHub issues #1–#18 in milestones M1–M4 |
 | Data provenance | `docs/DATA.md` (sources, sizes, CRC-32, terms) |
 | Cross-member reproduction | `scripts/reproduce_expc_w4_h025.py`, instructions in `docs/REPRODUCTION.md`; independent **PASS** log at `docs/reproduction/experiment_c_cross_member.txt` |
+| Video-grouped bootstrap | `scripts/video_grouped_bootstrap.py`, `results/test_sample_video_mapping.csv` (`sample_index`, `video_id`, `label`), `results/video_grouped_bootstrap.csv`; method and limitations in `docs/REPRODUCTION.md` |
 | Single-frame supplemental verification | `scripts/verify_single_frame_training.py`, `results/reproducibility/single_frame/training_diagnostics.csv`, `results/figures/single_frame_training_diagnostics.png`; independent retraining report in `results/reproducibility/single_frame/retraining/` |
 
 **Machine:** MacBook Pro, Apple M5 (10 cores), 16 GB RAM, macOS 26.5.1, about 27 GB free disk. `ffmpeg` and `gh` (logged in as `pateldhruv1672`) are installed.
@@ -150,11 +151,23 @@ integrated here; the original models, results and canonical audit are unchanged.
 - **Audit provenance notes (#15):** all 108 main records match the current config hash. The 12 validation-only CPU tuning records preserve their older config hash and predate the top-level `device` field (`env.train_device` still records CPU). In one selected LSTM tuning row, historical float32 class-mean Top-1 and Top-1 accuracy differ from saved-float16 recomputation by −0.000330688 and −0.00102459; the class-mean Top-5 selection metric is identical, so model selection is unaffected. Issue #14 probability proxies match within `1e-7` float32 serialization tolerance.
 - **Issue #16 independent evaluation:** the standalone script recomputes Experiment C at W=4 s, τa=0.25 s from six committed NPZ files, checks exact seed/aggregate values against canonical CSVs, and needs no data/GPU/training. In addition to the original developer self-test, Viraat's actual independent PASS log now records the teammate, commit, environment and full output. See `docs/reproduction/experiment_c_cross_member.txt`; review the issue's broader checklist separately.
 
+### Video-grouped bootstrap (supplementary statistical analysis)
+
+Local implementation on branch `verify-video-grouped-bootstrap` (not yet staged/committed by the agent; human owns Git integration):
+
+- Reconstructs the canonical 2,810-row test mapping; committed mapping keeps only `sample_index`, `video_id`, `label`.
+- Runs 10,000 video-level paired bootstrap replicates (RNG seed `20261211`) for all 56 A/B/C comparisons.
+- Direction counts: **23** above zero / **31** containing zero / **2** below zero; eight direction categories change versus the sample-index bootstrap.
+- Present-class coverage across replicates: min 48, median 59, max 60.
+- Does not retrain, regenerate predictions, or alter existing A/B/C CSVs, run records, or prediction NPZs.
+- Reproduce without MECCANO data: `uv run python scripts/video_grouped_bootstrap.py --from-mapping`.
+
 ## 6. Next steps (in order)
 
-1. Review the fresh retraining evidence for **#15**; record the independent evaluation sign-off for **#16** using the saved log. Reconcile #16's broader feature-extraction checklist before closing it.
-2. **#17** updates the README with final group results and figures; include the reproducibility findings and assistance disclosure in the report.
-3. **#18** only if time allows.
+1. Human Git integration of the video-grouped bootstrap artifacts and documentation updates on this branch (agent does not stage/commit/push).
+2. Review the fresh retraining evidence for **#15**; record the independent evaluation sign-off for **#16** using the saved log. Reconcile #16's broader feature-extraction checklist before closing it.
+3. Finish **#17** packaging: final report/presentation updates (report and slides not modified in this local integration pass), assistance disclosure.
+4. **#18** only if time allows.
 
 ## 7. Open items
 
